@@ -56,3 +56,5 @@ window.MURDEVRIJ={
  // opgeloste zaken worden in de browser bewaard onder deze sleutel
  opgelostSleutel:'murdevrij-opgelost'
 };
+// volgorde in het boek en van de vorige/volgende-knoppen: van makkelijk naar moeilijk, per niveau in huisvolgorde
+window.MURDEVRIJ.zaken.sort((a,b)=>a.niveau-b.niveau);

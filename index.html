@@ -69,7 +69,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let opg=[];try{opg=JSON.parse(localStorage.getItem(M.opgelostSleutel))||[]}catch(e){}
 const huizen=M.huizen.filter(h=>M.zaken.some(z=>z.huis==h.id&&z.bestand));
 const rest=M.huizen.filter(h=>!huizen.includes(h));
-const kaart=z=>`<a class="k" href="${esc(z.bestand)}"><span class="zn">Zaak ${esc(z.nr)} · niveau ${z.niveau}, ${M.niveaus[z.niveau].toLowerCase()}</span>
+const kaart=z=>`<a class="k" href="${esc(z.bestand)}"><span class="zn">Zaak ${esc(z.nr)} · ${esc(huis(z))}</span>
  ${opg.includes(z.id)?'<span class="stamp">OPGELOST</span>':''}<h3>${esc(z.titel)}</h3><p>${esc(z.sub)}</p>
  <div class="go">${opg.includes(z.id)?'Nog eens spelen':'Speel'} →</div></a>`;
 const klaar=M.zaken.filter(z=>z.bestand),n=klaar.filter(z=>opg.includes(z.id)).length;
@@ -78,13 +78,14 @@ P.push(`<h2>Zo werkt het</h2><p>Bij elke zaak lees je wat de verdachten zeggen. 
  <ol class="reg"><li>Precies één persoon per rij en per kolom.</li><li>Niet op tafels, kasten, planten en dergelijke.</li><li>De dader is de enige die alleen met het slachtoffer in een kamer was.</li></ol>
  <p><a class="knop zacht" href="uitleg.html">Lees alle spelregels</a></p>`);
 P.push('INH');
-huizen.forEach(h=>{const zs=M.zaken.filter(z=>z.huis==h.id&&z.bestand);start[h.id]=P.length;
- P.push(`<h2>${esc(h.naam)}${h.plaats?', '+esc(h.plaats):''}</h2><p class="mute">Hier ${/ en /.test(h.bewoners)?'wonen':'woont'} ${esc(h.bewoners)}.</p>${zs.slice(0,2).map(kaart).join('')}`);
- P.push(`<h2 class="vervolg">Meer zaken</h2><p class="mute">${esc(h.naam)}, vervolg</p>${zs.slice(2).map(kaart).join('')}`)});
+const huis=z=>M.huizen.find(h=>h.id==z.huis).naam,niv=[1,2,3,4].filter(n=>klaar.some(z=>z.niveau==n));
+niv.forEach(n=>{const zs=klaar.filter(z=>z.niveau==n);start[n]=P.length;
+ for(let j=0;j<zs.length;j+=2)P.push(`<h2>${M.niveaus[n]}</h2><p class="mute">Niveau ${n}${j?', vervolg':''}</p>${zs.slice(j,j+2).map(kaart).join('')}`);
+ if(P.length%2)P.push('')});
 start.rest=P.length;
 if(rest.length)P.push(`<h2>Binnenkort</h2><p class="mute">Deze huizen krijgen later hun eigen zaken.</p><ul class="inh">${rest.map(h=>`<li><button disabled><span>${esc(h.naam)}</span><span>in de maak</span></button></li>`).join('')}</ul>`);
 P[1]=`<h2>Inhoud</h2><p class="mute">Opgelost: ${n} van ${klaar.length}</p><ul class="inh">
- ${huizen.map(h=>`<li><button data-p="${start[h.id]}"><span>${esc(h.naam)}${h.plaats?', '+esc(h.plaats):''}</span><span>blz. ${start[h.id]+1}</span></button></li>`).join('')}
+ ${niv.map(n=>{const zs=klaar.filter(z=>z.niveau==n);return`<li><button data-p="${start[n]}"><span>${M.niveaus[n]}</span><span>${zs.filter(z=>opg.includes(z.id)).length} van ${zs.length} opgelost · blz. ${start[n]+1}</span></button></li>`}).join('')}
  ${rest.length?`<li><button data-p="${start.rest}"><span>Binnenkort</span><span>blz. ${start.rest+1}</span></button></li>`:''}</ul>
  <p class="mute">Je voortgang blijft in deze browser bewaard.</p>`;
 const tot=P.length,smal=()=>innerWidth<=760;
