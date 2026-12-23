@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spelregels Murdevrij</title>
+<link rel="stylesheet" href="lettertypen.css">
+<style>
+:root{--ink:#2b2023;--wine:#5e1630;--mute:#6f6168}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#d9cdb9;font:16px/1.55 Nunito,system-ui,sans-serif;color:var(--ink);padding:20px 12px 40px}
+main{max-width:760px;margin:0 auto;background:#fbf6ec;border-radius:8px;padding:32px 28px;box-shadow:0 18px 40px rgba(60,40,20,.3)}
+h1{font:900 36px/1.1 Nunito,sans-serif;color:var(--wine);margin:0 0 8px}
+h2{font:800 22px Nunito,sans-serif;color:var(--wine);margin:28px 0 8px}
+a{color:var(--wine);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid rgba(60,40,20,.2);vertical-align:top}
+th{color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+li{margin:6px 0}.mute{color:var(--mute)}
+.tw{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<p><a href="index.html">← Terug naar het boek</a></p>
+<h1>Spelregels</h1>
+<p class="mute">Murdoku is een logische puzzel: sudoku met een moordzaak. Je plaatst verdachten en het slachtoffer op een plattegrond, en de dader is degene die alleen met het slachtoffer in een kamer was.</p>
+<h2>Waar je op moet letten</h2>
+<ol>
+<li><b>Raster.</b> Het speelveld is een vierkant raster, verdeeld in kamers met dikke muren. Vakjes buiten het huis tellen niet mee. Het aantal personen is gelijk aan het aantal rijen.</li>
+<li><b>Eén per rij en kolom.</b> In elke rij en in elke kolom staat precies één persoon. Wie geplaatst is, blokkeert zijn hele rij en kolom voor de rest.</li>
+<li><b>Alleen op vrije vakjes.</b> Je staat op een leeg vakje of op iets waar je op kunt staan of zitten. Nooit op een geblokkeerd voorwerp, zie de tabel hieronder.</li>
+<li><b>Alle aanwijzingen zijn waar.</b> Bij elke verdachte staat een zin over waar die persoon was. Gebruik de woordenlijst hieronder.</li>
+<li><b>Het slachtoffer komt als laatste.</b> Het slachtoffer staat op het enige vakje dat overblijft, tenzij een aanwijzing iets anders zegt.</li>
+<li><b>De dader</b> is de enige verdachte die <i>alleen</i> met het slachtoffer in dezelfde kamer was. Dat is altijd precies één persoon.</li>
+<li><b>Eén oplossing.</b> Elke puzzel heeft precies één juiste oplossing, met logica te vinden. Gokken is nooit nodig.</li>
+</ol>
+<h2>Voorwerpen en vakjes</h2>
+<div class="tw"><table><tr><th>Voorwerp</th><th>Mag iemand erop?</th></tr>
+<tr><td>Leeg vakje</td><td>Ja</td></tr><tr><td>Bed</td><td>Ja</td></tr><tr><td>Stoel, bank</td><td>Ja</td></tr><tr><td>Tapijt, kleed</td><td>Ja</td></tr>
+<tr><td>Tafel, tv, plant</td><td>Nee</td></tr><tr><td>Kast, aanrecht, kachel, auto</td><td>Nee</td></tr><tr><td>Raam</td><td>Zit op de muur, niet op een vakje</td></tr></table></div>
+<p class="mute">Een groot voorwerp, zoals een bed, kan meerdere vakjes beslaan. “Bij het raam” betekent op een vakje dat aan het raam grenst.</p>
+<h2>Woordenlijst</h2>
+<div class="tw"><table><tr><th>Woord</th><th>Betekenis</th></tr>
+<tr><td>Naast</td><td>Direct boven, onder, links of rechts, in dezelfde kamer. Schuin telt niet.</td></tr>
+<tr><td>Op</td><td>Op hetzelfde vakje als het voorwerp.</td></tr>
+<tr><td>In (kamer)</td><td>Ergens binnen die kamer.</td></tr>
+<tr><td>Bij het raam</td><td>Op een vakje dat aan het raam grenst.</td></tr>
+<tr><td>In de hoek</td><td>Op een vakje waar twee muren van de kamer samenkomen.</td></tr>
+<tr><td>Noord / zuid / oost / west van</td><td>Ergens strikt boven / onder / rechts / links, hoe ver ook.</td></tr>
+<tr><td>Precies N rijen of kolommen</td><td>Exact zoveel rijen of kolommen verschil.</td></tr>
+<tr><td>Diagonaal</td><td>Evenveel rijen als kolommen verschil.</td></tr>
+<tr><td>Eerste of laatste rij/kolom</td><td>Bovenste of onderste rij, linker of rechter kolom.</td></tr>
+<tr><td>Alleen</td><td>Niemand anders in de kamer, ook het slachtoffer niet.</td></tr>
+<tr><td>Alleen met X</td><td>Precies deze twee personen in de kamer.</td></tr>
+<tr><td>Leeg</td><td>Niemand in de kamer.</td></tr>
+<tr><td>Minstens N</td><td>De kamer had N of meer personen.</td></tr>
+<tr><td>De enige</td><td>Niemand anders voldoet hieraan.</td></tr></table></div>
+<h2>Opgelost</h2>
+<p>Een zaak is opgelost als alle personen goed in het raster staan en je de dader hebt aangewezen.</p>
+<p><a href="index.html">← Terug naar het boek</a></p>
+</main>
+</body>
+</html>

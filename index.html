@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murdevrij: het moordboek van de familie</title>
+<meta name="claude:search" content="Een moordboek met acht speelbare Murdoku-puzzels, een logische raadsel- en sudoku-achtige puzzel. Je klapt het boek open, kiest een zaak, plaatst de personen in het plattegrondraster en vindt de dader. Rustige papieren boekstijl met een uitlegpagina met de spelregels.">
+<link rel="stylesheet" href="lettertypen.css">
+<style>
+:root{--desk:#d9cdb9;--paper:#fbf6ec;--ink:#2b2023;--mute:#6f6168;--wine:#5e1630;--gold:#e0a526;
+ --hand:'Patrick Hand','Comic Sans MS',cursive;--sans:Nunito,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 var(--sans);min-height:100vh;
+ display:flex;flex-direction:column;align-items:center;padding:20px 12px 40px}
+.boek{width:100%;max-width:1040px;position:relative}
+.cover{background:var(--wine);color:#f6e7c8;border-radius:10px;padding:60px 28px;text-align:center;
+ box-shadow:0 18px 40px rgba(60,40,20,.35),inset 0 0 0 8px rgba(224,165,38,.25)}
+.cover h1{font:900 clamp(44px,9vw,84px)/1 var(--sans);margin:0 0 12px;letter-spacing:-1px}
+.cover p{font:italic 500 19px var(--sans);margin:0 auto 32px;max-width:420px}
+.knop{font:800 17px var(--sans);background:var(--gold);color:#3b2300;border:0;border-radius:8px;padding:12px 26px;cursor:pointer;text-decoration:none;display:inline-block}
+.knop.zacht{background:transparent;border:2px solid currentColor;color:var(--wine)}
+.spread{display:none;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:8px;
+ box-shadow:0 18px 40px rgba(60,40,20,.3);position:relative;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:rotateY(-14deg)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.spread{animation:none}}
+.spread::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:36px;margin-left:-18px;pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(60,40,20,.13) 50%,transparent)}
+.pg{padding:36px 36px 40px;min-height:480px}
+.pg+.pg{border-left:1px solid rgba(60,40,20,.12)}
+@media(max-width:760px){.spread{grid-template-columns:1fr}.spread::after{display:none}.pg{padding:26px 20px;min-height:0}.pg+.pg{border-left:0;border-top:2px dashed rgba(60,40,20,.2)}}
+h2{font:900 30px/1.1 var(--sans);color:var(--wine);margin:0 0 6px}
+h3{font:800 19px var(--sans);margin:0}
+.k{display:block;color:inherit;text-decoration:none;background:#fffdf8;border:1px solid rgba(60,40,20,.15);border-radius:6px;padding:12px 14px;margin:12px 0;box-shadow:0 2px 5px rgba(60,40,20,.12);position:relative}
+a.k:hover,a.k:focus-visible{box-shadow:0 4px 12px rgba(60,40,20,.25)}
+.k .zn{font:15px var(--hand);color:var(--mute)}
+.k p{margin:4px 0 0;font-size:14.5px}.k .go{margin-top:8px;font-weight:800;color:var(--wine);font-size:14px}
+.k.leeg{opacity:.55}
+.stamp{position:absolute;right:10px;top:8px;border:2px solid #2d7a3e;color:#2d7a3e;font:800 12px var(--sans);padding:2px 7px;border-radius:4px;transform:rotate(6deg)}
+.nav[hidden]{display:none}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
+.nav button{font:800 15px var(--sans);background:var(--paper);border:1px solid rgba(60,40,20,.25);border-radius:8px;padding:9px 16px;cursor:pointer;color:var(--ink)}
+.nav button:disabled{opacity:.35;cursor:default}.nav{position:sticky;bottom:0;background:linear-gradient(transparent,var(--desk) 30%);padding:14px 0 6px}
+.nav button{min-height:48px}
+@media(max-width:760px){body{font-size:17px}.k{padding:16px}.k p{font-size:16px}.k .go{font-size:16px}h2{font-size:28px}.nav button{padding:10px 18px}}
+.nav .p{font:15px var(--hand);color:var(--mute)}
+ul.inh{list-style:none;padding:0;margin:14px 0}
+ul.inh li{margin:0}ul.inh button{all:unset;cursor:pointer;display:flex;justify-content:space-between;width:100%;padding:10px 4px;border-bottom:1px dotted rgba(60,40,20,.35);font-weight:700}
+.mute{color:var(--mute);font-size:14.5px}
+.reg li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="boek" id="boek">
+ <section class="cover" id="cover">
+  <h1>Murdevrij</h1>
+  <p>Moordzaken in de huizen van de familie. Klap het boek open en zoek de dader.</p>
+  <button class="knop" id="open">Open het boek</button>
+ </section>
+ <div id="spreads"></div>
+ <nav class="nav" id="nav" hidden aria-label="Bladeren">
+  <button id="prev">← Vorige</button><span class="p" id="pn"></span><button id="next">Volgende →</button>
+ </nav>
+</div>
+<script src="zaken.js"></script>
+<script>
+{
+const M=window.MURDEVRIJ,$=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let opg=[];try{opg=JSON.parse(localStorage.getItem(M.opgelostSleutel))||[]}catch(e){}
+const huizen=M.huizen.filter(h=>M.zaken.some(z=>z.huis==h.id&&z.bestand));
+const rest=M.huizen.filter(h=>!huizen.includes(h));
+const kaart=z=>`<a class="k" href="${esc(z.bestand)}"><span class="zn">Zaak ${esc(z.nr)} · niveau ${z.niveau}, ${M.niveaus[z.niveau].toLowerCase()}</span>
+ ${opg.includes(z.id)?'<span class="stamp">OPGELOST</span>':''}<h3>${esc(z.titel)}</h3><p>${esc(z.sub)}</p>
+ <div class="go">${opg.includes(z.id)?'Nog eens spelen':'Speel'} →</div></a>`;
+const klaar=M.zaken.filter(z=>z.bestand),n=klaar.filter(z=>opg.includes(z.id)).length;
+const P=[],start={};
+P.push(`<h2>Zo werkt het</h2><p>Bij elke zaak lees je wat de verdachten zeggen. Daarmee zet je iedereen op de plattegrond.</p>
+ <ol class="reg"><li>Precies één persoon per rij en per kolom.</li><li>Niet op tafels, kasten, planten en dergelijke.</li><li>De dader is de enige die alleen met het slachtoffer in een kamer was.</li></ol>
+ <p><a class="knop zacht" href="uitleg.html">Lees alle spelregels</a></p>`);
+P.push('INH');
+huizen.forEach(h=>{const zs=M.zaken.filter(z=>z.huis==h.id&&z.bestand);start[h.id]=P.length;
+ P.push(`<h2>${esc(h.naam)}${h.plaats?', '+esc(h.plaats):''}</h2><p class="mute">Hier ${/ en /.test(h.bewoners)?'wonen':'woont'} ${esc(h.bewoners)}.</p>${zs.slice(0,2).map(kaart).join('')}`);
+ P.push(`<h2 class="vervolg">Meer zaken</h2><p class="mute">${esc(h.naam)}, vervolg</p>${zs.slice(2).map(kaart).join('')}`)});
+start.rest=P.length;
+P.push(`<h2>Binnenkort</h2><p class="mute">Deze huizen krijgen later hun eigen zaken.</p><ul class="inh">${rest.map(h=>`<li><button disabled><span>${esc(h.naam)}</span><span>in de maak</span></button></li>`).join('')}</ul>
+ <p class="mute">Je voortgang blijft in deze browser bewaard.</p>`);
+P[1]=`<h2>Inhoud</h2><p class="mute">Opgelost: ${n} van ${klaar.length}</p><ul class="inh">
+ ${huizen.map(h=>`<li><button data-p="${start[h.id]}"><span>${esc(h.naam)}${h.plaats?', '+esc(h.plaats):''}</span><span>blz. ${start[h.id]+1}</span></button></li>`).join('')}
+ <li><button data-p="${start.rest}"><span>Binnenkort</span><span>blz. ${start.rest+1}</span></button></li></ul>`;
+const tot=P.length,smal=()=>innerWidth<=760;
+let cur=-1; // -1 = kaft; anders index van linker (of enige) pagina
+function toon(i){
+ if(i>=0){i=Math.max(0,Math.min(tot-1,i));if(!smal())i-=i%2}
+ cur=i;$('cover').style.display=i<0?'':'none';$('nav').hidden=i<0;
+ const sp=$('spreads');
+ if(i<0){sp.innerHTML='';}
+ else{const ps=smal()?[i]:[i,i+1].filter(x=>x<tot);
+  sp.innerHTML=`<section class="spread" style="display:grid">${ps.map(x=>`<div class="pg">${P[x]}</div>`).join('')}</section>`;
+  $('pn').textContent=smal()?`Blz. ${i+1} van ${tot}`:`Blz. ${i+1}–${Math.min(i+2,tot)} van ${tot}`;
+  $('prev').disabled=false;$('prev').textContent=i==0?'← Kaft':'← Vorige';
+  $('next').disabled=i+(smal()?1:2)>=tot;try{sessionStorage.setItem('mv-blz',i)}catch(e){}}
+ scrollTo(0,0)}
+const stap=()=>smal()?1:2;
+$('open').onclick=()=>toon(0);
+$('prev').onclick=()=>toon(cur==0?-1:cur-stap());$('next').onclick=()=>toon(cur+stap());
+$('spreads').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)toon(+b.dataset.p)});
+addEventListener('keydown',e=>{if(cur<0)return;if(e.key=='ArrowRight'&&!$('next').disabled)toon(cur+stap());if(e.key=='ArrowLeft')$('prev').click()});
+let x0=null,y0=0;
+addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(x0===null||cur<0)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+ if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2){if(dx<0&&!$('next').disabled)toon(cur+stap());else if(dx>0)$('prev').click()}},{passive:true});
+let w=smal();addEventListener('resize',()=>{if(smal()!==w){w=smal();toon(cur)}});
+let b=-1;try{const v=sessionStorage.getItem('mv-blz');if(v!==null)b=+v}catch(e){}toon(b);
+}
+</script>
+</body>
+</html>
