@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Murdevrij: het moordboek van de familie</title>
-<meta name="claude:search" content="Een moordboek met acht speelbare Murdoku-puzzels, een logische raadsel- en sudoku-achtige puzzel. Je klapt het boek open, kiest een zaak, plaatst de personen in het plattegrondraster en vindt de dader. Rustige papieren boekstijl met een uitlegpagina met de spelregels.">
+<meta name="claude:search" content="Een moordboek met 32 speelbare Murdoku-puzzels, een logische raadsel- en sudoku-achtige puzzel. Je klapt het boek open, kiest een zaak, plaatst de personen in het plattegrondraster en vindt de dader. Rustige papieren boekstijl met een uitlegpagina met de spelregels.">
 <link rel="stylesheet" href="lettertypen.css">
 <style>
 :root{--desk:#d9cdb9;--paper:#fbf6ec;--ink:#2b2023;--mute:#6f6168;--wine:#5e1630;--gold:#e0a526;
@@ -82,11 +82,11 @@ huizen.forEach(h=>{const zs=M.zaken.filter(z=>z.huis==h.id&&z.bestand);start[h.i
  P.push(`<h2>${esc(h.naam)}${h.plaats?', '+esc(h.plaats):''}</h2><p class="mute">Hier ${/ en /.test(h.bewoners)?'wonen':'woont'} ${esc(h.bewoners)}.</p>${zs.slice(0,2).map(kaart).join('')}`);
  P.push(`<h2 class="vervolg">Meer zaken</h2><p class="mute">${esc(h.naam)}, vervolg</p>${zs.slice(2).map(kaart).join('')}`)});
 start.rest=P.length;
-P.push(`<h2>Binnenkort</h2><p class="mute">Deze huizen krijgen later hun eigen zaken.</p><ul class="inh">${rest.map(h=>`<li><button disabled><span>${esc(h.naam)}</span><span>in de maak</span></button></li>`).join('')}</ul>
- <p class="mute">Je voortgang blijft in deze browser bewaard.</p>`);
+if(rest.length)P.push(`<h2>Binnenkort</h2><p class="mute">Deze huizen krijgen later hun eigen zaken.</p><ul class="inh">${rest.map(h=>`<li><button disabled><span>${esc(h.naam)}</span><span>in de maak</span></button></li>`).join('')}</ul>`);
 P[1]=`<h2>Inhoud</h2><p class="mute">Opgelost: ${n} van ${klaar.length}</p><ul class="inh">
  ${huizen.map(h=>`<li><button data-p="${start[h.id]}"><span>${esc(h.naam)}${h.plaats?', '+esc(h.plaats):''}</span><span>blz. ${start[h.id]+1}</span></button></li>`).join('')}
- <li><button data-p="${start.rest}"><span>Binnenkort</span><span>blz. ${start.rest+1}</span></button></li></ul>`;
+ ${rest.length?`<li><button data-p="${start.rest}"><span>Binnenkort</span><span>blz. ${start.rest+1}</span></button></li>`:''}</ul>
+ <p class="mute">Je voortgang blijft in deze browser bewaard.</p>`;
 const tot=P.length,smal=()=>innerWidth<=760;
 let cur=-1; // -1 = kaft; anders index van linker (of enige) pagina
 function toon(i){

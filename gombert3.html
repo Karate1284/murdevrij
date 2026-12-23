@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Murdoku familie: zaak 11</title>
-<meta name="claude:search" content="Familie-Murdoku, zaak 11: Een weekendje Zwolle aan de Gombertstraat in Zwolle. Een moordmysterie als logische puzzel op een plattegrond van 6 bij 6. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
+<meta name="claude:search" content="Familie-Murdoku, zaak 11: Een weekendje Zwolle (Gombertstraat). Een moordmysterie als logische puzzel op een plattegrond van 6 bij 6. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
 <link rel="stylesheet" href="lettertypen.css">
 <style>
 /* ===== Murdevrij huisstijl (zie STIJL.md) ===== */
@@ -106,6 +106,19 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 .spoiler summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:800}
 .spoiler summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .spoiler ul{margin:6px auto 0;max-width:340px;padding-left:20px;color:var(--ink)}
+/* spelregels: op de computer gewoon onder de personen, op de telefoon een uitklapmenu boven de personen */
+.spel>summary{display:none}
+@media(max-width:980px){
+ .page.l{display:flex;flex-direction:column;padding-bottom:0}.page.r{padding-top:6px}
+ .sub{margin-bottom:14px}
+ .spel{order:1;margin:0 0 22px;border:2px solid var(--line);border-radius:10px;background:#fff}
+ .cast{order:2}
+ .spel>summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;cursor:pointer;font:800 16px var(--sans);list-style:none}
+ .spel>summary::-webkit-details-marker{display:none}
+ .spel>summary::after{content:"+";font:900 24px/1 var(--sans);color:var(--wine)}
+ .spel[open]>summary::after{content:"\2013"}
+ .spel>summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+ .spel .gloss{margin:4px 12px 0;gap:10px}.spel .rules{margin:14px 16px 16px;font-size:15px}}
 </style>
 </head>
 <body>
@@ -115,8 +128,11 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
  <h1 id="ttl"></h1>
  <p class="sub" id="sub"></p>
  <div class="cast" id="cast"></div>
+ <details class="spel" id="spel" open><summary>Spelregels</summary>
  <div class="gloss" id="gloss"></div>
  <p class="rules" id="rules"></p>
+ </details>
+ <script>{const m=matchMedia('(max-width:980px)'),z=()=>{document.getElementById('spel').open=!m.matches};z();m.addEventListener('change',z)}</script>
 </section>
 <section class="page r">
  <div class="board"><svg id="map" role="img"></svg></div>
@@ -143,37 +159,38 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 /* ===================== NAMEN =====================
    Spelling van alle namen staat alleen hier. Pas je een naam aan, dan verandert
    hij overal: polaroids, aanwijzingen, plattegrond, kladraster en uitslag. */
-const NAAM={lennart:'Lennart',thomas:'Thomas',tymen:'Tymen',judith:'Judith',peter:'Peter',kelly:'Kelly'};
+const NAAM={lennart:"Lennart",thomas:"Thomas",tymen:"Tymen",judith:"Judith",peter:"Peter",kelly:"Kelly"};
 
 /* ===================== ZAAKGEGEVENS =====================
    Alleen dit blok verschilt per zaak. Rijen en kolommen tellen vanaf 0.
-   Gecontroleerd met tools/gombert.py: precies één oplossing, één dader. */
+   Gemaakt met tools/bouw_site.py: precies één oplossing, één dader. */
 const ZAAK={
- id:'gb3',nr:11,titel:'Een weekendje Zwolle',
- sub:'Gombertstraat, Zwolle. Een gezellig logeerweekend, tot Kelly niet meer naar beneden kwam.',
+ id:'gb3',nr:11,titel:"Een weekendje Zwolle",
+ sub:"Gombertstraat, Zwolle. Een gezellig logeerweekend, tot Kelly niet meer naar beneden kwam.",
  N:6,
  // kamer per vakje, rij voor rij (letter = kamer, punt = buiten het huis)
- kaart:['WWWKKK', 'WWWKKK', 'WWKKKK', 'SSSLLL', 'SSSLLL', '.SSLL.'],
- kamers:{W:{n:'Woonkamer',f:'#f7cdb8',l:[2,1]},K:{n:'Keuken',f:'#f8e7a5',l:[2,3]},S:{n:'Slaapkamer',f:'#dccbee',l:[5,1]},L:{n:'Logeerkamer',f:'#f4c7cf',l:[5,4]}},
- dingen:[{t:'tv',r:0,c:0},{t:'bank',r:1,c:0,w:2},{t:'kleed',r:1,c:2},{t:'plant',r:2,c:0},{t:'aanrecht',r:0,c:4,w:2},{t:'stoel',r:0,c:3},{t:'eettafel',r:1,c:4},{t:'stoel',r:1,c:5},{t:'stoel',r:2,c:4},{t:'bed',r:3,c:0,h:2},{t:'kast',r:3,c:2},{t:'kleed',r:4,c:1},{t:'slaapbank',r:3,c:3,w:2},{t:'bureau',r:4,c:5},{t:'plant',r:5,c:3}],
+ kaart:["WWWKKK", "WWWKKK", "WWKKKK", "SSSLLL", "SSSLLL", ".SSLL."],
+ kamers:{W:{n:'Woonkamer',f:'#f7cdb8',l:[0,1.5]},K:{n:'Keuken',f:'#f8e7a5',l:[2,2.5]},S:{n:'Slaapkamer',f:'#dccbee',l:[5,1.5]},L:{n:'Logeerkamer',f:'#f4c7cf',l:[4,3.5]}},
+ dingen:[{t:'tv',r:0,c:0},{t:'stoel',r:0,c:3},{t:'aanrecht',r:0,c:4,w:2},{t:'bank',r:1,c:0,w:2},{t:'kleed',r:1,c:2},{t:'eettafel',r:1,c:4},{t:'stoel',r:1,c:5},{t:'plant',r:2,c:0},{t:'stoel',r:2,c:4},{t:'bed',r:3,c:0,h:2},{t:'kast',r:3,c:2},{t:'slaapbank',r:3,c:3,w:2},{t:'kleed',r:4,c:1},{t:'bureau',r:4,c:5},{t:'plant',r:5,c:3}],
  ramen:[[0,0,'W'],[0,3,'N'],[0,5,'E'],[2,0,'W'],[3,5,'E'],[4,5,'S'],[5,1,'S'],[5,4,'S']],
- deuren:[[0,2,'E'],[2,1,'S'],[2,3,'S'],[4,2,'E']],
+ deuren:[[2,1,'E'],[2,1,'S'],[2,5,'S'],[4,2,'E']],
  mensen:[
-  {n:NAAM.lennart,t:`${NAAM.lennart} stond <b>naast de kledingkast.</b>`,bg:'#a3a64a',look:{skin:'#f1c8a4',hair:'#d9b45a',st:'short',shirt:'#27406b',glasses:'rect',beard:'#c9a24e'}},
-  {n:NAAM.thomas,kort:'Th',t:`${NAAM.thomas} stond <b>precies drie rijen boven ${NAAM.kelly}.</b>`,bg:'#e6bf55',look:{skin:'#e7b48e',hair:'#2f2320',st:'short',shirt:'#e8872b'}},
-  {n:NAAM.tymen,kort:'Ty',t:`${NAAM.tymen} stond <b>naast de plant.</b>`,bg:'#5cc6c2',look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#4f8f4f',kid:1,cap:'#c0392b'}},
-  {n:NAAM.judith,t:`${NAAM.judith} stond <b>precies drie kolommen rechts van ${NAAM.lennart}.</b>`,bg:'#dd8a6f',look:{skin:'#f3c7a8',hair:'#a8432c',st:'bob',shirt:'#7a2f45',ring:'dot'}},
-  {n:NAAM.peter,t:`${NAAM.peter} stond <b>diagonaal naast ${NAAM.thomas}.</b>`,bg:'#94a5b2',look:{skin:'#ecc4a2',hair:'#b9b9bd',st:'short',shirt:'#2c3f5f',glasses:'round',older:1}},
+  {n:NAAM.lennart,t:`${NAAM.lennart} stond <b>precies 2 kolommen rechts van ${NAAM.peter}.</b>`,bg:'#a3a64a',look:{skin:'#f1c8a4',hair:'#d9b45a',st:'short',shirt:'#27406b',glasses:'rect',beard:'#c9a24e'}},
+  {n:NAAM.thomas,t:`${NAAM.thomas} stond <b>precies 5 rijen boven ${NAAM.tymen}.</b>`,bg:'#e6bf55',look:{skin:'#e7b48e',hair:'#2f2320',st:'short',shirt:'#e8872b'}},
+  {n:NAAM.tymen,t:`${NAAM.tymen} stond <b>ten westen van de vrouw met het roodbruine haar.</b>`,bg:'#5cc6c2',look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#4f8f4f',kid:1,cap:'#c0392b'}},
+  {n:NAAM.judith,t:`${NAAM.judith} stond <b>precies 2 rijen boven ${NAAM.lennart}.</b>`,bg:'#dd8a6f',look:{skin:'#f3c7a8',hair:'#a8432c',st:'bob',shirt:'#c0392b',ring:'dot'}},
+  {n:NAAM.peter,t:`${NAAM.peter} stond <b>ten westen van ${NAAM.kelly}.</b> ${NAAM.peter} was <b>in dezelfde kamer als de man in het oranje shirt.</b>`,bg:'#94a5b2',look:{skin:'#ecc4a2',hair:'#b9b9bd',st:'short',shirt:'#2c3f5f',glasses:'round',older:1}},
   {n:NAAM.kelly,t:`<b>Het slachtoffer.</b><br>${NAAM.kelly} lag op het laatste vakje dat overbleef.`,bg:'#f28f80',look:{skin:'#f4cdb0',hair:'#e3c26b',st:'side',tail:1,shirt:'#f3f0ea',ring:'gold'},v:1}],
  woorden:[
-  {k:'naast',t:'direct boven, onder, links of rechts, in dezelfde kamer',v:[[0, 1, 0], [1, 2, 1], [0, 1, 0]]},
-  {k:'precies twee rijen onder',t:'twee rijen lager dan die persoon, in welke kolom dan ook (ook: drie rijen, of boven)',v:[[0, 2, 0], [0, 0, 0], [0, 1, 0]]},
-  {k:'precies twee kolommen rechts van',t:'twee kolommen verderop, in welke rij dan ook (ook: drie kolommen, of links)',v:[[2, 0, 1], [0, 0, 0], [0, 0, 0]]},
-  {k:'diagonaal naast',t:'schuin boven of onder die persoon, ook als dat in een andere kamer is',v:[[1, 0, 1], [0, 2, 0], [1, 0, 1]]}],
- regels:'<b>Regels:</b> één persoon per rij en per kolom. Je mag op de bank, het bed, het kleed, de slaapbank en de stoelen staan, maar niet op het aanrecht, het bureau, de eettafel, de kledingkast, de plant of de tv. De gearceerde vakjes buiten het huis tellen niet mee. De moordenaar was als enige alleen met het slachtoffer in een kamer.',
+  {k:"ten westen van",t:"ergens links van die persoon, in een kolom verder naar links, in welke rij of kamer dan ook",v:[[1, 0, 0], [1, 2, 0], [1, 0, 0]]},
+  {k:"precies N kolommen",t:"van kolom 1 naar kolom 3 is precies 2 kolommen. In welke rij dan ook; links of rechts staat erbij",v:[[0, 0, 1], [2, 0, 1], [0, 0, 1]]},
+  {k:"precies N rijen",t:"van rij 1 naar rij 3 is precies 2 rijen. In welke kolom dan ook; boven of onder staat erbij",v:[[1, 1, 1], [0, 0, 0], [0, 2, 0]]},
+  {k:"in dezelfde kamer als",t:"ergens in de kamer waar die persoon ook is"},
+  {k:"kenmerk",t:"iemand wordt omschreven, bijvoorbeeld 'de man in het oranje shirt'. Kijk op de foto wie dat is"}],
+ regels:"<b>Regels:</b> één persoon per rij en per kolom. Je mag op de bank, het bed, de kleden, de slaapbank en de stoelen staan, maar niet op het aanrecht, het bureau, de eettafel, de kledingkast, de planten of de tv. De gearceerde vakjes buiten het huis tellen niet mee. De moordenaar was als enige alleen met het slachtoffer in een kamer.",
  sol:'WzQsMiwwLDEsNSw0LDIsNSwxLDAsMywzXQ==',dader:'Mg==',
  kamerDader:'de logeerkamer'};
-const NIETOP=new Set(['aanrecht', 'bad', 'barbecue', 'bureau', 'eettafel', 'fietsenrek', 'kast', 'koelkast', 'plant', 'plantenbak', 'salontafel', 'toilet', 'tv']);
+const NIETOP=new Set(["aanrecht", "barbecue", "bureau", "dressoir", "droogrek", "eettafel", "fietsenrek", "kapstok", "kast", "koelkast", "kookeiland", "paraplubak", "parasol", "plant", "plantenbak", "salontafel", "schoenenrek", "schuurtje", "speelgoedkist", "staandeklok", "trampolinetuin", "tv", "wasmachine"]);
 
 /* ===================== PAGINA ===================== */
 {
@@ -184,6 +201,7 @@ $('ttl').textContent=Z.nr+'. '+Z.titel;$('sub').textContent=Z.sub;$('rules').inn
 const room=(r,c)=>Z.kaart[r]?.[c]??'.',binnen=(r,c)=>room(r,c)!='.',buiten=(r,c)=>!binnen(r,c)||!!Z.kamers[room(r,c)].buiten;
 const vrij=k=>{const [r,c]=k.split(',').map(Number);return binnen(r,c)&&!NIETOP.has(at[k])};
 const at={};for(const d of Z.dingen)for(let i=0;i<(d.h||1);i++)for(let j=0;j<(d.w||1);j++)at[(d.r+i)+','+(d.c+j)]=d.t;
+for(const d of Z.dingen)for(const x of d.cel||[])at[x.join(',')]=d.t;
 const sol=JSON.parse(atob(Z.sol)),dader=+atob(Z.dader);
 let st={};try{st=JSON.parse(localStorage.getItem(Z.id+'v2'))||{}}catch(e){}
 let pos=st.pos||{},xs=new Set(st.xs||[]),gok=st.gok??'',cur=0,xm=false;
@@ -217,22 +235,56 @@ function face(p,uid){
 }
 
 function xtra(L){let s='';
+ if(L.krul){const c=L.st=='long'?[[25,34],[21,46],[21,59],[23,72],[27,84],[75,34],[79,46],[79,59],[77,72],[73,84]]:[[26,34],[22,45],[23,57],[28,66],[74,34],[78,45],[77,57],[72,66]];
+  s+=c.concat([[32,24],[42,18],[54,17],[66,22]]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7.5" fill="${L.hair}"/>`).join('')}
+ if(L.band)s+=`<path d="M28 33 Q50 14 72 33 L70 26 Q50 7 30 26Z" fill="${L.band}" stroke="#3b2d30" stroke-width="1.5"/>`;
+ if(L.zon)s+=`<g fill="#1d1d22" stroke="#d9d9de" stroke-width="1.6"><rect x="31" y="21" width="17" height="11" rx="5"/><rect x="52" y="21" width="17" height="11" rx="5"/><path d="M48 25h4" stroke-width="2.5"/></g>`;
+ if(L.sjaal)s+=`<path d="M31 72 Q50 84 69 72 L73 84 Q50 96 27 84Z" fill="#d8434e" stroke="#3b2d30" stroke-width="1.5"/><path d="M37 76l-2 11M46 79l-1 12M55 79l1 12M64 76l2 11" stroke="#fff" stroke-width="4"/>`;
+ if(L.lip)s+=`<path d="M42 60 Q50 57 58 60 Q50 69 42 60Z" fill="#c9202f"/>`;
+ if(L.stip)s+=[[26,90],[36,84],[44,93],[56,93],[64,84],[74,90]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#3f6fb5"/>`).join('');
  if(L.tail)s+=`<path d="M66 24 Q94 22 88 62 Q86 44 68 36Z" fill="${L.hair}"/>`;
  if(L.beard)s+=`<path d="M29 52 Q30 74 50 76 Q70 74 71 52 Q67 65 50 66 Q33 65 29 52Z" fill="${L.beard}"/><path d="M42 60 Q50 67 58 60 Q50 63 42 60Z" fill="#fff" stroke="#8a3a33" stroke-width="1.6" stroke-linejoin="round"/>`;
  if(L.cap)s+=`<path d="M28 36 Q28 11 50 11 Q72 11 72 36 Q50 29 28 36Z" fill="${L.cap}" stroke="#3b2d30" stroke-width="2"/><path d="M24 38 Q50 44 76 36 L72 31 Q50 36 28 33Z" fill="${shade(L.cap)}" stroke="#3b2d30" stroke-width="2"/>`;
  if(L.ring=='gold')s+=`<circle cx="28" cy="60" r="5" fill="none" stroke="#e0a526" stroke-width="3"/><circle cx="72" cy="60" r="5" fill="none" stroke="#e0a526" stroke-width="3"/>`;
  if(L.ring=='dot')s+=`<circle cx="28" cy="58" r="2.8" fill="#e0a526"/><circle cx="72" cy="58" r="2.8" fill="#e0a526"/>`;
  if(L.glasses=='rect')s+=`<g fill="none" stroke="#1a1a1a" stroke-width="2.4"><rect x="32" y="42" width="16" height="12" rx="3"/><rect x="52" y="42" width="16" height="12" rx="3"/><path d="M48 47h4M32 46l-5-2M68 46l5-2"/></g>`;
- if(L.glasses=='round')s+=`<g fill="none" stroke="#1a1a1a" stroke-width="2.4"><circle cx="41" cy="48" r="8"/><circle cx="59" cy="48" r="8"/><path d="M49 47h2M33 46l-5-2M67 46l5-2"/></g>`;
+ if(L.glasses=='round')s+=`<g fill="none" stroke="${L.mont||'#1a1a1a'}" stroke-width="2.4"><circle cx="41" cy="48" r="8"/><circle cx="59" cy="48" r="8"/><path d="M49 47h2M33 46l-5-2M67 46l5-2"/></g>`;
  if(L.dino)s+=`<g stroke="#2b5a33" stroke-width="1.5"><ellipse cx="50" cy="91" rx="11" ry="6" fill="#4fa05a"/><circle cx="60" cy="84" r="5" fill="#4fa05a"/><path d="M42 85l3-4l3 4l3-4l3 4" fill="none"/></g>`;
  return s}
 function shade(hex){const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.round(v*.62));
  return '#'+[n>>16,(n>>8)&255,n&255].map(f).map(v=>v.toString(16).padStart(2,'0')).join('')}
 
+
+/* hoekbank: een bank over meerdere vakjes, ook om de hoek */
+function hoek(cel){const m=([r,c])=>[X0+c*S+S/2,Y0+r*S+S/2];let d='';
+ cel.forEach((a,i)=>cel.slice(i+1).forEach(b=>{if(Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])==1)d+=`M${m(a)}L${m(b)}`}));
+ return [['#3b2d30',66],['#41689a',62],['#3b2d30',42],['#5b88bf',39]].map(([k,w])=>`<path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" stroke-linecap="square" stroke-linejoin="round"/>`).join('')+cel.map(a=>{const [x,y]=m(a);return`<rect x="${x-13}" y="${y-13}" width="26" height="26" rx="5" fill="#7aa3d4" stroke="#3b2d30" stroke-width="1.5"/>`}).join('')}
+
 /* --- meubels --- */
 function icon(t,x,y,w,h){
  const cx=x+w/2,cy=y+h/2,o='stroke="#3b2d30" stroke-width="2"';
  switch(t){
+ case'eettafel':if(w>S||h>S)return`<g ${o}><rect x="${x+8}" y="${y+14}" width="${w-16}" height="${h-28}" rx="6" fill="#b07a4b"/><rect x="${x+14}" y="${y+20}" width="${w-28}" height="${h-40}" rx="4" fill="#c48d5a" stroke="none"/>${Array.from({length:Math.round(w/S)},(_,i)=>`<circle cx="${x+S*i+S/2}" cy="${cy}" r="11" fill="#fff"/><circle cx="${x+S*i+S/2}" cy="${cy}" r="6" fill="#f2e6d2" stroke-width="1"/>`).join('')}</g>`;
+  return`<g ${o}><rect x="${cx-30}" y="${cy-16}" width="60" height="12" rx="2" fill="#b07a4b"/><path d="M${cx-25} ${cy-4}v30M${cx+25} ${cy-4}v30" stroke-width="6"/><path d="M${cx-25} ${cy-4}v30M${cx+25} ${cy-4}v30" stroke="#94643a" stroke-width="4"/></g>`;
+ case'zitzak':return`<g ${o}><path d="M${cx-28} ${cy+22}q-6-22 10-34q4-14 18-14t18 14q16 12 10 34q-28 10-56 0z" fill="#6aa84f"/><path d="M${cx-14} ${cy-6}q14 10 28 0M${cx} ${cy-2}v20" fill="none" stroke="#467a33"/></g>`;
+ case'barkruk':return`<g ${o}><path d="M${cx-10} ${cy-10}l-8 38M${cx+10} ${cy-10}l8 38M${cx-15} ${cy+12}h30" stroke-width="4"/><ellipse cx="${cx}" cy="${cy-14}" rx="20" ry="9" fill="#b07a4b"/></g>`;
+ case'bankje':return`<g ${o}><path d="M${cx-24} ${cy+4}v24M${cx+24} ${cy+4}v24" stroke-width="5"/><rect x="${cx-32}" y="${cy-24}" width="64" height="8" rx="2" fill="#b9733f"/><rect x="${cx-32}" y="${cy-12}" width="64" height="8" rx="2" fill="#b9733f"/><rect x="${cx-34}" y="${cy+2}" width="68" height="10" rx="2" fill="#c98850"/></g>`;
+ case'trampoline':case'trampolinetuin':return`<g ${o}><path d="M${cx-24} ${cy+6}v20M${cx+24} ${cy+6}v20M${cx} ${cy+16}v14" stroke-width="4"/><ellipse cx="${cx}" cy="${cy}" rx="34" ry="20" fill="#3f7fc4"/><ellipse cx="${cx}" cy="${cy}" rx="24" ry="13" fill="#2f2b2e"/></g>`;
+ case'stapelbed':return icon('bed',x,y,w,h).replace(/#8f6bb8/g,'#3f7fc4').replace(/#a585cc/g,'#6ba3dd')+`<path d="M${x+w-16} ${y+44}v${h-60}M${x+w-4} ${y+44}v${h-60}M${x+w-16} ${y+60}h12M${x+w-16} ${y+80}h12M${x+w-16} ${y+100}h12M${x+w-16} ${y+120}h12" stroke="#6e4627" stroke-width="4"/>`;
+ case'logeerbed':return icon('bed',x,y,w,h).replace(/#8f6bb8/g,'#d98a5b').replace(/#a585cc/g,'#f3c9a5')+`<path d="M${x+16} ${y+84}h${w-32}M${x+16} ${y+104}h${w-32}M${x+16} ${y+124}h${w-32}" stroke="#fff" stroke-width="5"/>`;
+ case'speelkleed':return`<g ${o}><rect x="${cx-30}" y="${cy-28}" width="60" height="56" rx="6" fill="#7cc4a0"/><path d="M${cx-30} ${cy}h60M${cx} ${cy-28}v56" stroke="#fff" stroke-width="4"/><circle cx="${cx-15}" cy="${cy-14}" r="7" fill="#e0573b"/><rect x="${cx+8}" y="${cy-21}" width="14" height="14" fill="#f7d35c"/><path d="M${cx-15} ${cy+7}l8 14h-16z" fill="#5b88bf"/><circle cx="${cx+15}" cy="${cy+14}" r="7" fill="#b49ad6"/></g>`;
+ case'deurmat':return`<g ${o}><rect x="${cx-30}" y="${cy-17}" width="60" height="34" rx="3" fill="#a5794d"/><rect x="${cx-24}" y="${cy-11}" width="48" height="22" fill="none" stroke="#6e4627" stroke-dasharray="4 3"/></g>`;
+ case'traptrede':return`<g ${o}><path d="M${cx-30} ${cy+22}v-14h20v-14h20v-14h20v42z" fill="#c48d5a"/><path d="M${cx-10} ${cy+8}h40M${cx+10} ${cy-6}h20" stroke="#8a5a33"/></g>`;
+ case'dressoir':return`<g ${o}><rect x="${cx-34}" y="${cy-16}" width="68" height="36" rx="3" fill="#a87849"/><path d="M${cx-11} ${cy-16}v36M${cx+11} ${cy-16}v36M${cx-28} ${cy+20}v8M${cx+28} ${cy+20}v8"/><circle cx="${cx-16}" cy="${cy+2}" r="2" fill="#3b2d30"/><circle cx="${cx}" cy="${cy+2}" r="2" fill="#3b2d30"/><circle cx="${cx+16}" cy="${cy+2}" r="2" fill="#3b2d30"/><path d="M${cx+14} ${cy-16}v-10q8-8 8 0v10" fill="#e88aa0"/></g>`;
+ case'staandeklok':return`<g ${o}><path d="M${cx-17} ${y+20}q17-18 34 0v${h-28}h-34z" fill="#8a5a33"/><circle cx="${cx}" cy="${y+28}" r="11" fill="#fff"/><path d="M${cx} ${y+28}v-7M${cx} ${y+28}h5"/><rect x="${cx-8}" y="${y+44}" width="16" height="24" fill="#e9d3ae"/><path d="M${cx} ${y+44}v14"/><circle cx="${cx}" cy="${y+60}" r="4" fill="#e0a526"/></g>`;
+ case'kookeiland':return`<g ${o}><rect x="${x+12}" y="${y+12}" width="${w-24}" height="${h-24}" rx="5" fill="#cfc9c2"/><rect x="${cx-20}" y="${cy-20}" width="40" height="40" rx="4" fill="#2f2b2e"/><g fill="none" stroke="#e0573b"><circle cx="${cx-9}" cy="${cy-9}" r="6"/><circle cx="${cx+9}" cy="${cy-9}" r="6"/><circle cx="${cx-9}" cy="${cy+9}" r="6"/><circle cx="${cx+9}" cy="${cy+9}" r="6"/></g></g>`;
+ case'schuurtje':return`<g ${o}><rect x="${cx-26}" y="${cy-10}" width="52" height="38" fill="#b9733f"/><path d="M${cx-33} ${cy-8}L${cx} ${cy-32}L${cx+33} ${cy-8}z" fill="#7a3b34"/><rect x="${cx-9}" y="${cy+4}" width="18" height="24" fill="#8a5a33"/><circle cx="${cx+5}" cy="${cy+16}" r="1.8" fill="#e0a526"/></g>`;
+ case'parasol':return`<g ${o}><path d="M${cx} ${cy-32}v58" stroke-width="4"/><path d="M${cx} ${cy-34}q-13 26-8 42h16q5-16-8-42z" fill="#e0573b"/><path d="M${cx} ${cy-34}v42" stroke="#fff"/><rect x="${cx-16}" y="${cy+22}" width="32" height="8" rx="3" fill="#7d7478"/></g>`;
+ case'speelgoedkist':return`<g ${o}><circle cx="${cx-12}" cy="${cy-10}" r="9" fill="#e0573b"/><rect x="${cx+2}" y="${cy-20}" width="16" height="16" fill="#5b88bf"/><rect x="${cx-28}" y="${cy-6}" width="56" height="32" rx="3" fill="#c48d5a"/><path d="M${cx-28} ${cy+4}h56"/><rect x="${cx-5}" y="${cy}" width="10" height="9" fill="#e0a526"/></g>`;
+ case'wasmachine':return`<g ${o}><rect x="${cx-25}" y="${cy-30}" width="50" height="60" rx="4" fill="#f4f7f8"/><path d="M${cx-25} ${cy-16}h50"/><circle cx="${cx}" cy="${cy+7}" r="16" fill="#cfd8dc"/><circle cx="${cx}" cy="${cy+7}" r="10" fill="#8cbdd0"/><circle cx="${cx+16}" cy="${cy-23}" r="3" fill="#e0573b"/></g>`;
+ case'droogrek':return`<g ${o}><path d="M${cx-30} ${cy-14}h60M${cx-22} ${cy-14}l40 42M${cx+22} ${cy-14}l-40 42" fill="none" stroke="#8d8189" stroke-width="3"/><rect x="${cx-26}" y="${cy-14}" width="15" height="22" fill="#e88aa0"/><rect x="${cx-7}" y="${cy-14}" width="15" height="17" fill="#5b88bf"/><rect x="${cx+12}" y="${cy-14}" width="13" height="24" fill="#f7d35c"/></g>`;
+ case'kapstok':return`<g ${o}><rect x="${cx-32}" y="${cy-28}" width="64" height="9" rx="2" fill="#a87849"/><path d="M${cx-27} ${cy-17}h18l4 36h-26z" fill="#c8453e"/><path d="M${cx+7} ${cy-17}h18l4 42h-26z" fill="#41689a"/><path d="M${cx-18} ${cy-17}v34M${cx+16} ${cy-17}v40"/></g>`;
+ case'schoenenrek':return`<g ${o}><path d="M${cx-30} ${cy-20}v48M${cx+30} ${cy-20}v48M${cx-30} ${cy}h60M${cx-30} ${cy+22}h60" stroke-width="4"/><path d="M${cx-24} ${cy-3}v-9h8l10 9zM${cx+4} ${cy-3}v-9h8l10 9z" fill="#c8453e"/><path d="M${cx-24} ${cy+19}v-9h8l10 9zM${cx+4} ${cy+19}v-9h8l10 9z" fill="#41689a"/></g>`;
  case'plant':return`<g ${o}><path d="M${cx} ${cy+6} q-4-22-22-26 q8 16 22 26 q2-30 0-40 q-8 18 0 40 q4-22 22-26 q-14 4-22 26 q-12-10-26-6 q14 0 26 6 q12-10 26-6 q-14 0-26 6" fill="#5f9f4c"/><path d="M${cx-15} ${cy+4} h30 l-4 22 h-22z" fill="#c8693e"/><rect x="${cx-17}" y="${cy+1}" width="34" height="7" rx="2" fill="#d97c4f"/></g>`;
  case'fauteuil':return`<g ${o}><rect x="${cx-24}" y="${cy-24}" width="48" height="36" rx="12" fill="#c8453e"/><rect x="${cx-30}" y="${cy-6}" width="13" height="28" rx="6" fill="#b23b35"/><rect x="${cx+17}" y="${cy-6}" width="13" height="28" rx="6" fill="#b23b35"/><rect x="${cx-17}" y="${cy+4}" width="34" height="16" rx="5" fill="#de6156"/><path d="M${cx-24} ${cy+22}v6M${cx+24} ${cy+22}v6"/></g>`;
  case'bank':return`<g ${o}><rect x="${x+12}" y="${y+8}" width="20" height="${h-16}" rx="8" fill="#41689a"/><rect x="${x+26}" y="${y+10}" width="${w-42}" height="${h-20}" rx="6" fill="#5b88bf"/><rect x="${x+22}" y="${y+4}" width="${w-30}" height="14" rx="7" fill="#41689a"/><rect x="${x+22}" y="${y+h-18}" width="${w-30}" height="14" rx="7" fill="#41689a"/><path d="M${x+30} ${cy}h${w-50}" opacity=".5"/></g>`;
@@ -266,11 +318,11 @@ function drawMap(){
  // vloer (vakjes buiten het huis blijven papier)
  for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(!binnen(r,c)){h+=`<rect x="${px(c)}" y="${py(r)}" width="${S}" height="${S}" fill="url(#arc)" opacity=".55"/>`;continue}
   h+=`<rect x="${px(c)}" y="${py(r)}" width="${S}" height="${S}" fill="${Z.kamers[room(r,c)].f}" stroke="rgba(255,255,255,.75)" stroke-width="2"/>`;
-  if(Z.kamers[room(r,c)].buiten)h+=`<path d="M${px(c)+16} ${py(r)+22}l3-7l3 7M${px(c)+58} ${py(r)+60}l3-7l3 7M${px(c)+30} ${py(r)+70}l3-7l3 7M${px(c)+62} ${py(r)+18}l3-7l3 7" stroke="#8dbb6a" stroke-width="2" fill="none" stroke-linecap="round"/>`}
+  if(Z.kamers[room(r,c)].buiten==1)h+=`<path d="M${px(c)+16} ${py(r)+22}l3-7l3 7M${px(c)+58} ${py(r)+60}l3-7l3 7M${px(c)+30} ${py(r)+70}l3-7l3 7M${px(c)+62} ${py(r)+18}l3-7l3 7" stroke="#8dbb6a" stroke-width="2" fill="none" stroke-linecap="round"/>`}
  // meubels
- for(const d of Z.dingen)h+=icon(d.t,px(d.c),py(d.r),S*(d.w||1),S*(d.h||1));
+ for(const d of Z.dingen)h+=d.cel?hoek(d.cel):icon(d.t,px(d.c),py(d.r),S*(d.w||1),S*(d.h||1));
  // muren: tussen twee kamers een binnenmuur, rond het huis een dikke buitenmuur, rond de tuin een heg
- const door=new Set(Z.deuren.map(d=>d.join(',')));let wl='',ow='',hg='';
+ const door=new Set(Z.deuren.map(d=>d.join(',')));let wl='',ow='',hg='',rl='';
  const seg=(r,c,s)=>{const x=px(c),y=py(r);
   if(s=='E')return door.has(r+','+c+',E')?`M${x+S} ${y}v${S*.3}M${x+S} ${y+S*.7}v${S*.3}`:`M${x+S} ${y}v${S}`;
   if(s=='S')return door.has(r+','+c+',S')?`M${x} ${y+S}h${S*.3}M${x+S*.7} ${y+S}h${S*.3}`:`M${x} ${y+S}h${S}`;
@@ -280,8 +332,9 @@ function drawMap(){
   for(const s in D){const [dr,dc]=D[s],r2=r+dr,c2=c+dc;
    if(binnen(r2,c2)){if((s=='E'||s=='S')&&room(r,c)!=room(r2,c2)){
      if(buiten(r,c)&&buiten(r2,c2))hg+=seg(r,c,s);else wl+=seg(r,c,s)}}
-   else if(buiten(r,c))hg+=seg(r,c,s);else ow+=seg(r,c,s)}}
+   else if(Z.kamers[room(r,c)].buiten==2)rl+=seg(r,c,s);else if(buiten(r,c))hg+=seg(r,c,s);else ow+=seg(r,c,s)}}
  h+=`<path d="${hg}" stroke="#5f8f45" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 13"/><path d="${hg}" stroke="#7aa85a" stroke-width="4" stroke-linecap="round"/>`;
+ h+=`<path d="${rl}" stroke="#6d7780" stroke-width="7" stroke-linecap="round"/><path d="${rl}" stroke="#fff" stroke-width="3" stroke-dasharray="2 8"/>`;
  h+=`<path d="${wl}" stroke="#4a3631" stroke-width="9" stroke-linecap="square"/>`;
  h+=`<path d="${ow}" stroke="#4a3631" stroke-width="14" stroke-linecap="square"/>`;
  for(const [r,c,s] of Z.ramen){let x,y,w,hh;
@@ -314,10 +367,10 @@ function drawCast(){
  <div class="bub">${p.t}</div></button>`).join('');
 }
 function drawGloss(){
- $('gloss').innerHTML=Z.woorden.map(g=>{let s='';g.v.forEach((row,r)=>row.forEach((v,c)=>{const x=1+c*20,y=1+r*20;
+ $('gloss').innerHTML=Z.woorden.map(g=>{let s='';(g.v||[]).forEach((row,r)=>row.forEach((v,c)=>{const x=1+c*20,y=1+r*20;
   s+=`<rect x="${x}" y="${y}" width="20" height="20" fill="${v==2?'#e6d6c0':'#fff'}" stroke="#8d8189"/>`;
   if(v==1)s+=`<path d="M${x+5} ${y+10}l4 4l7-8" stroke="#3d8a4f" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}));
-  return`<div class="gb"><div><h3>${g.k}</h3><p>${g.t}</p></div><svg viewBox="0 0 62 62" aria-hidden="true">${s}</svg></div>`}).join('');
+  return`<div class="gb"><div><h3>${g.k}</h3><p>${g.t}</p></div>${s?`<svg viewBox="0 0 62 62" aria-hidden="true">${s}</svg>`:''}</div>`}).join('');
 }
 function drawMini(){
  let h='<span></span>';for(let c=0;c<N;c++)h+=`<span>${c+1}</span>`;
