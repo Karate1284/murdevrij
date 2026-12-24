@@ -12,7 +12,8 @@ window.MURDEVRIJ={
   {id:'oker',naam:'De Oker',bewoners:'Rob en Judith',kleur:'#f4c7cf'},
   {id:'brink',naam:'Brinkstraat',bewoners:'Michiel en Sam',kleur:'#cfe0f3'},
   {id:'niekpatty',naam:'Bij Niek en Patty',bewoners:'Niek en Patty',kleur:'#d9e8bf'},
-  {id:'barentsz',naam:'Barentszstraat',bewoners:'Dionne',kleur:'#f9dcb4'}
+  {id:'barentsz',naam:'Barentszstraat',bewoners:'Dionne',kleur:'#f9dcb4'},
+  {id:'tiny',naam:'Tiny house',bewoners:'Karen',kleur:'#efe08a'}
  ],
  zaken:[
   {huis:'spiegel',niveau:1,nr:1,id:'md1',bestand:'zaak1.html',titel:'Het verjaardagsfeestje',
@@ -50,7 +51,25 @@ window.MURDEVRIJ={
   {huis:'barentsz',niveau:1,nr:29,id:'md29',bestand:'zaak29.html',titel:"De koffiemiddag",sub:"Het koekje bij de koffie bleef onaangeroerd liggen.",slachtoffer:"Kelly"},
   {huis:'barentsz',niveau:2,nr:30,id:'md30',bestand:'zaak30.html',titel:"Het kinderfeestje",sub:"De ballonnen knapten één voor één, en niemand schrok nog van een knal.",slachtoffer:"Peter"},
   {huis:'barentsz',niveau:3,nr:31,id:'md31',bestand:'zaak31.html',titel:"De buurtbarbecue",sub:"De hele buurt rook het vlees, maar niemand rook onraad.",slachtoffer:"Michiel"},
-  {huis:'barentsz',niveau:4,nr:32,id:'md32',bestand:'zaak32.html',titel:"De lange tafel",sub:"Er was voor iedereen gedekt, maar één bord bleef leeg.",slachtoffer:"Dionne"}
+  {huis:'barentsz',niveau:4,nr:32,id:'md32',bestand:'zaak32.html',titel:"De lange tafel",sub:"Er was voor iedereen gedekt, maar één bord bleef leeg.",slachtoffer:"Dionne"},
+  {huis:'brink',niveau:1,nr:33,id:'md33',bestand:'zaak33.html',titel:"De filmavond",sub:"De popcorn was op voordat de film begon, en toen ging het licht uit.",slachtoffer:"Rob"},
+  {huis:'brink',niveau:2,nr:34,id:'md34',bestand:'zaak34.html',titel:"De pubquiz",sub:"Op de laatste vraag wist niemand het antwoord: wie heeft het gedaan?",slachtoffer:"Patty"},
+  {huis:'brink',niveau:3,nr:35,id:'md35',bestand:'zaak35.html',titel:"De moestuin",sub:"De courgettes groeiden hard, en ineens lag er iemand tussen.",slachtoffer:"Marijn"},
+  {huis:'brink',niveau:4,nr:36,id:'md36',bestand:'zaak36.html',titel:"De stroomstoring",sub:"Het licht was maar vijf minuten weg, en dat was lang genoeg.",slachtoffer:"Dionne"},
+  {huis:'niekpatty',niveau:1,nr:37,id:'md37',bestand:'zaak37.html',titel:"De high tea",sub:"De scones waren nog warm, de sfeer was al ijskoud.",slachtoffer:"Judith"},
+  {huis:'niekpatty',niveau:2,nr:38,id:'md38',bestand:'zaak38.html',titel:"De karaokeavond",sub:"Er werd vals gezongen, en daarna werd er nog valser gespeeld.",slachtoffer:"Lennart"},
+  {huis:'niekpatty',niveau:3,nr:39,id:'md39',bestand:'zaak39.html',titel:"De kaasproeverij",sub:"Bij het laatste blokje kaas werd het ineens heel stil.",slachtoffer:"Thomas"},
+  {huis:'niekpatty',niveau:4,nr:40,id:'md40',bestand:'zaak40.html',titel:"De rommelmarkt",sub:"Alles moest weg, en ineens was er ook een gast weg.",slachtoffer:"Rintje"},
+  {huis:'tiny',niveau:1,nr:41,id:'md41',bestand:'zaak41.html',titel:"Het eerste bezoek",sub:"Er pasten precies vier mensen naar binnen, en één kwam er niet meer uit.",slachtoffer:"Rob"},
+  {huis:'tiny',niveau:1,nr:42,id:'md42',bestand:'zaak42.html',titel:"De picknick",sub:"Het kleed lag klaar, de mieren waren er al, en één gast stond niet meer op.",slachtoffer:"Thomas"},
+  {huis:'tiny',niveau:1,nr:43,id:'md43',bestand:'zaak43.html',titel:"De regenachtige middag",sub:"Het tikte zachtjes op het dak, en daarna werd het doodstil.",slachtoffer:"Kelly"},
+  {huis:'tiny',niveau:2,nr:44,id:'md44',bestand:'zaak44.html',titel:"De afwas",sub:"Eén gast waste, één gast droogde af, en één gast was er geweest.",slachtoffer:"Niek"},
+  {huis:'tiny',niveau:2,nr:45,id:'md45',bestand:'zaak45.html',titel:"De tuinborrel",sub:"De bitterballen waren gloeiend heet, de stemming werd ijzig.",slachtoffer:"Michiel"},
+  {huis:'tiny',niveau:2,nr:46,id:'md46',bestand:'zaak46.html',titel:"De logeerpartij",sub:"Er was één bed te weinig, tot er ineens een plek vrijkwam.",slachtoffer:"Judith"},
+  {huis:'tiny',niveau:3,nr:47,id:'md47',bestand:'zaak47.html',titel:"De grote klusdag",sub:"Alles was keurig waterpas, behalve het verhaal van één klusser.",slachtoffer:"Marijn"},
+  {huis:'tiny',niveau:3,nr:48,id:'md48',bestand:'zaak48.html',titel:"Aftellen in het klein",sub:"Tien, negen, acht, en bij zeven telde er iemand niet meer mee.",slachtoffer:"Rintje"},
+  {huis:'tiny',niveau:4,nr:49,id:'md49',bestand:'zaak49.html',titel:"Verstoppertje",sub:"Er was maar één goede verstopplek, en die was al bezet.",slachtoffer:"Dionne"},
+  {huis:'tiny',niveau:4,nr:50,id:'md50',bestand:'zaak50.html',titel:"Het familiefeest",sub:"Iedereen paste precies naar binnen, maar bij het toosten ontbrak Karen.",slachtoffer:"Karen"}
  ],
  niveaus:['','Makkelijk','Gemiddeld','Moeilijk','Expert'],
  // opgeloste zaken worden in de browser bewaard onder deze sleutel
@@ -58,5 +77,5 @@ window.MURDEVRIJ={
 };
 // volgorde in het boek en van de vorige/volgende-knoppen: van makkelijk naar moeilijk, per niveau in huisvolgorde
 window.MURDEVRIJ.zaken.sort((a,b)=>a.niveau-b.niveau);
-// het nummer dat spelers zien: puzzel 1 t/m 32 in deze volgorde (nr blijft het zaaknummer uit de prompts)
+// het nummer dat spelers zien: puzzel 1 t/m 50 in deze volgorde (nr blijft het zaaknummer uit de prompts)
 window.MURDEVRIJ.zaken.forEach((z,i)=>z.puzzel=i+1);
