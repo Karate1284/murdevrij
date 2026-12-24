@@ -125,7 +125,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 </style>
 </head>
 <body>
-<nav class="znav" aria-label="Zaken"><a class="home" href="index.html">← Alle zaken</a><a href="uitleg.html">Alle spelregels</a></nav>
+<nav class="znav" aria-label="Zaken"><a class="home" href="index.html">← Alle puzzels</a><a href="uitleg.html">Alle spelregels</a></nav>
 <div class="book">
 <section class="page l">
  <div class="kopje"><h1>Oefenpuzzel</h1>
@@ -168,7 +168,7 @@ const STAPPEN=[
  {zet:2,kop:'Nog een keer',tekst:'“Marijn stond op een kleed.” Er liggen twee kleden in de slaapkamer. Op één ervan kan Marijn niet staan.',doe:'Tik op het goede kleed.',licht:['2,2','3,1'],hulp:'Kies het kleed zonder kruisje.'},
  {zet:3,kop:'Het slachtoffer komt als laatste',tekst:'Rob krijgt het enige vakje dat nog over is. Nu licht er niets op.',doe:'Zoek het laatste vakje zonder kruisje en tik erop.',hulp:'Welke rij en welke kolom zijn nog leeg? Kijk in rij 4 en kolom 1.'},
  {wie:1,kop:'Wie is de moordenaar?',tekst:'De moordenaar was als enige alleen met het slachtoffer in een kamer. Kijk in welke kamer Rob ligt en wie daar ook is.',doe:'Wie is het?'},
- {klaar:1,kop:'Opgelost! Het was Marijn.',tekst:'Marijn was alleen met Rob in de slaapkamer. Thomas was in de woonkamer en Judith in de keuken.',extra:'Zo werkt elke zaak. Begin altijd met de aanwijzing die maar op één plek past.'}];
+ {klaar:1,kop:'Opgelost! Het was Marijn.',tekst:'Marijn was alleen met Rob in de slaapkamer. Thomas was in de woonkamer en Judith in de keuken.',extra:'Zo werkt elke puzzel. Begin altijd met de aanwijzing die maar op één plek past.'}];
 /* ===================== PAGINA ===================== */
 {
 const Z=ZAAK,N=Z.N,S=84,X0=46,Y0=46,END=X0+S*N;
@@ -286,7 +286,7 @@ function drawStap(){
  let k=stap&&!s.klaar?'<button data-a="terug">← Terug</button>':'';
  if(s.knop)k+=`<button class="main" data-a="verder">${s.knop}</button>`;
  if(s.wie)k+=Z.mensen.map((p,i)=>p.v?'':`<button data-wie="${i}">${p.n}</button>`).join('');
- if(s.klaar)k='<a href="zaak1.html">Speel zaak 1 →</a><button data-a="opnieuw">Nog eens oefenen</button>';
+ if(s.klaar)k='<a href="zaak1.html">Begin met puzzel 1 →</a><button data-a="opnieuw">Nog eens oefenen</button>';
  $('stap').innerHTML=`<div class="kop"><span>Stap ${stap+1} van ${STAPPEN.length}</span></div>
  <div class="rij">${p?`<svg viewBox="0 0 100 100" aria-hidden="true">${face(p)}</svg>`:''}<div><h2>${s.kop}</h2><p>${s.tekst}</p>${s.extra?`<p>${s.extra}</p>`:''}${s.doe?`<p class="doe">${s.doe}</p>`:''}</div></div>
  <p class="fout">${fout}</p>${k?`<div class="tools">${k}</div>`:''}`;
