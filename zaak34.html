@@ -168,7 +168,7 @@ const ZAAK={
  ramen:[[1,5,'N'],[2,5,'E'],[4,0,'W'],[4,5,'E'],[5,1,'S'],[5,3,'E']],
  deuren:[[1,2,'S'],[1,3,'S'],[3,2,'E']],
  mensen:[
-  {n:NAAM.michiel,t:`${NAAM.michiel} was <b>in dezelfde ruimte als ${NAAM.rintje}.</b>`,bg:'#dcc7a0',look:{skin:'#ecc3a0',hair:'#2b211d',st:'short',shirt:'#5f7f9f',beard:'#3a2b24',cap:'#8d9297'}},
+  {n:NAAM.michiel,t:`${NAAM.michiel} was <b>in dezelfde ruimte als ${NAAM.rintje}.</b>`,bg:'#d8c3a0',look:{skin:'#f1c4a0',hair:'#3a2a22',st:'short',shirt:'#6f8fb0',cap:'#8d9096',beard:'#3a2a22'}},
   {n:NAAM.sam,t:`${NAAM.sam} was <b>in kolom 4.</b>`,bg:'#f6bf98',look:{skin:'#f4cdb0',hair:'#7a4526',st:'bob',krul:1,shirt:'#d9a321',glasses:'round',mont:'#8a5a2b'}},
   {n:NAAM.lennart,t:`${NAAM.lennart} was <b>in dezelfde ruimte als ${NAAM.rintje}.</b>`,bg:'#a3a64a',look:{skin:'#f1c8a4',hair:'#d9b45a',st:'short',shirt:'#27406b',glasses:'rect',beard:'#c9a24e'}},
   {n:NAAM.kelly,t:`${NAAM.kelly} was <b>onder ${NAAM.lennart}.</b>`,bg:'#f28f80',look:{skin:'#f4cdb0',hair:'#e3c26b',st:'side',tail:1,shirt:'#f3f0ea',ring:'gold'}},
@@ -237,10 +237,10 @@ function xtra(L){let s='';
  if(L.lip)s+=`<path d="M42 60 Q50 57 58 60 Q50 69 42 60Z" fill="#c9202f"/>`;
  if(L.stip)s+=[[26,90],[36,84],[44,93],[56,93],[64,84],[74,90]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#3f6fb5"/>`).join('');
  if(L.tail)s+=`<path d="M66 24 Q94 22 88 62 Q86 44 68 36Z" fill="${L.hair}"/>`;
- if(L.beard)s+=`<path d="M29 52 Q30 74 50 76 Q70 74 71 52 Q67 65 50 66 Q33 65 29 52Z" fill="${L.beard}"/><path d="M42 60 Q50 67 58 60 Q50 63 42 60Z" fill="#fff" stroke="#8a3a33" stroke-width="1.6" stroke-linejoin="round"/>`;
- if(L.cap)s+=`<path d="M28 36 Q28 11 50 11 Q72 11 72 36 Q50 29 28 36Z" fill="${L.cap}" stroke="#3b2d30" stroke-width="2"/><path d="M24 38 Q50 44 76 36 L72 31 Q50 36 28 33Z" fill="${shade(L.cap)}" stroke="#3b2d30" stroke-width="2"/>`;
+ if(L.beard)s+=`<path d="${L.cap?'M30 52Q31 76 50 78Q69 76 70 52Q66 62 58 61Q50 65 42 61Q34 62 30 52Z':'M29 52 Q30 74 50 76 Q70 74 71 52 Q67 65 50 66 Q33 65 29 52Z'}" fill="${L.beard}"/><path d="M42 60 Q50 67 58 60 Q50 63 42 60Z" fill="#fff" stroke="#8a3a33" stroke-width="1.6" stroke-linejoin="round"/>`;
+ if(L.cap)s+=`<path d="M28 41Q29 14 50 14Q71 14 72 41Q50 33 28 41Z" fill="${L.cap}" stroke="${shade(L.cap)}" stroke-width="1.5"/><path d="M26 42Q50 34 74 42L84 45Q50 38 24 46Z" fill="${shade(L.cap)}"/>`;
  if(L.ring=='gold')s+=`<circle cx="28" cy="60" r="5" fill="none" stroke="#e0a526" stroke-width="3"/><circle cx="72" cy="60" r="5" fill="none" stroke="#e0a526" stroke-width="3"/>`;
- if(L.ring=='dot')s+=`<circle cx="28" cy="58" r="2.8" fill="#e0a526"/><circle cx="72" cy="58" r="2.8" fill="#e0a526"/>`;
+ if(L.ring=='dot')s+=`<circle cx="29" cy="58" r="3.4" fill="#e0a526" stroke="#8a6212"/><circle cx="71" cy="58" r="3.4" fill="#e0a526" stroke="#8a6212"/>`;
  if(L.glasses=='rect')s+=`<g fill="none" stroke="#1a1a1a" stroke-width="2.4"><rect x="32" y="42" width="16" height="12" rx="3"/><rect x="52" y="42" width="16" height="12" rx="3"/><path d="M48 47h4M32 46l-5-2M68 46l5-2"/></g>`;
  if(L.glasses=='round')s+=`<g fill="none" stroke="${L.mont||'#1a1a1a'}" stroke-width="2.4"><circle cx="41" cy="48" r="8"/><circle cx="59" cy="48" r="8"/><path d="M49 47h2M33 46l-5-2M67 46l5-2"/></g>`;
  if(L.dino)s+=`<g stroke="#2b5a33" stroke-width="1.5"><ellipse cx="50" cy="91" rx="11" ry="6" fill="#4fa05a"/><circle cx="60" cy="84" r="5" fill="#4fa05a"/><path d="M42 85l3-4l3 4l3-4l3 4" fill="none"/></g>`;
