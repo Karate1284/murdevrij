@@ -37,6 +37,16 @@ h3{font:800 20px/1.2 var(--sans);margin:0}
 .go{font:800 15px var(--sans);color:var(--wine);white-space:nowrap}
 .k.op .go{color:var(--groen)}
 @media(max-width:440px){.k{grid-template-columns:50px minmax(0,1fr);gap:12px}.nr{width:50px;height:50px;font-size:22px}.go{grid-column:2}}
+/* tabjes: alle puzzels en kerstpuzzels */
+.tabs{max-width:720px;margin:20px auto 0;padding:0 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tab{font:800 17px/1.2 var(--sans);min-height:54px;padding:8px 10px;border-radius:12px;border:2px solid var(--wine);background:var(--paper);color:var(--wine);cursor:pointer}
+.tab[aria-selected=true]{background:var(--wine);color:#f6e7c8}
+#tab-kerst{border-color:#1f6b3a;color:#1f6b3a}
+#tab-kerst[aria-selected=true]{background:#1f6b3a;color:#fff}
+.tab:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.kerst h2{color:#1f6b3a}.kerst .nr{background:#b3282d;color:#fff}.kerst .k.op .nr{background:var(--groen)}
+.kerst .intro{margin:22px 4px 0}
+.slinger svg{display:block;width:100%;height:44px;margin-top:14px}
 footer{text-align:center;color:var(--mute);font-size:15px;padding:0 20px 36px}
 </style>
 </head>
@@ -48,20 +58,36 @@ footer{text-align:center;color:var(--mute);font-size:15px;padding:0 20px 36px}
  <div class="balk"><i id="balk" style="width:0"></i></div>
  <small id="stand"></small>
 </header>
-<main id="lijst"></main>
+<div class="tabs" role="tablist" aria-label="Soort puzzels">
+ <button class="tab" role="tab" id="tab-alle" aria-controls="lijst" aria-selected="true">Alle puzzels</button>
+ <button class="tab" role="tab" id="tab-kerst" aria-controls="lijst" aria-selected="false" tabindex="-1">🎄 Kerstpuzzels</button>
+</div>
+<main id="lijst" role="tabpanel" aria-labelledby="tab-alle"></main>
 <footer>Je voortgang blijft in deze browser bewaard.</footer>
 <script src="zaken.js"></script>
+<script src="spel.js"></script>
+<script src="kerst.js"></script>
+<script src="kersttekening.js"></script>
 <script>
 {
 const M=window.MURDEVRIJ,$=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let opg=[];try{opg=JSON.parse(localStorage.getItem(M.opgelostSleutel))||[]}catch(e){}
-const L=M.zaken.filter(z=>z.bestand),op=z=>opg.includes(z.id),huis=z=>M.huizen.find(h=>h.id==z.huis).naam,n=L.filter(op).length,nu=L.find(z=>!op(z));
-$('stand').textContent=`${n} van ${L.length} opgelost`;$('balk').style.width=100*n/L.length+'%';
-if(nu&&n){$('start').href=nu.bestand;$('start').textContent='Verder met puzzel '+nu.puzzel}
-if(!nu)$('start').textContent='Alles opgelost! Nog eens?';
-$('lijst').innerHTML=[1,2,3,4].map(v=>{const zs=L.filter(z=>z.niveau==v);return zs.length?`<h2>${M.niveaus[v]}<span>puzzel ${zs[0].puzzel} t/m ${zs.at(-1).puzzel}</span></h2>`+zs.map(z=>
+const op=z=>opg.includes(z.id),huis=z=>M.huizen.find(h=>h.id==z.huis).naam;
+// een tabje tonen: de gewone puzzels of de kerstpuzzels, elk met een eigen stand en startknop
+function toon(kerst){
+ const L=(kerst?M.kerst:M.zaken).filter(z=>z.bestand),n=L.filter(op).length,nu=L.find(z=>!op(z)),w=kerst?'kerstpuzzel':'puzzel';
+ for(const [id,aan] of [['tab-alle',!kerst],['tab-kerst',kerst]]){$(id).setAttribute('aria-selected',aan);$(id).tabIndex=aan?0:-1}
+ $('stand').textContent=`${n} van ${L.length} ${kerst?'kerstpuzzels ':''}opgelost`;$('balk').style.width=100*n/L.length+'%';
+ $('start').href=(nu||L[0]).bestand;$('start').textContent=!nu?'Alles opgelost! Nog eens?':(n?'Verder met ':'Begin met ')+w+' '+nu.puzzel;
+ $('lijst').className=kerst?'kerst':'';$('lijst').setAttribute('aria-labelledby',kerst?'tab-kerst':'tab-alle');
+ $('lijst').innerHTML=(kerst?`<div class="slinger" aria-hidden="true">${KERST.slinger()}</div><p class="intro">Twintig moorden rond de kerstboom. De tafels zijn gedekt, de kaarsen branden, en er is altijd één gast te weinig.</p>`:'')+[1,2,3,4].map(v=>{const zs=L.filter(z=>z.niveau==v);return zs.length?`<h2>${M.niveaus[v]}<span>${w} ${zs[0].puzzel} t/m ${zs.at(-1).puzzel}</span></h2>`+zs.map(z=>
  `<a class="k${op(z)?' op':''}${z==nu?' nu':''}" id="${esc(z.id)}" href="${esc(z.bestand)}"><span class="nr">${z.puzzel}</span><span><h3>${esc(z.titel)}</h3><p class="huis">${esc(huis(z))}</p><p>${esc(z.sub)}</p></span><span class="go">${op(z)?'✓ Opgelost':'Speel →'}</span></a>`).join(''):''}).join('');
+}
+const kies=kerst=>{toon(kerst);history.replaceState(null,'',kerst?'#kerst':location.pathname)};
+$('tab-alle').addEventListener('click',()=>kies(false));$('tab-kerst').addEventListener('click',()=>kies(true));
+document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key!='ArrowLeft'&&e.key!='ArrowRight')return;const k=$('tab-alle').tabIndex==0;kies(k);$(k?'tab-kerst':'tab-alle').focus()});
+toon(/^#(kerst|ks\d+)$/.test(location.hash));
 if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'center'});
 }
 </script>
