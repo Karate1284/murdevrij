@@ -181,12 +181,12 @@ const ZAAK={
   {n:NAAM.tymen,t:`${NAAM.tymen} was <b>precies 4 rijen onder de man met het bruine jasje.</b>`,bg:'#6fcfcb',look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#3f9a5a',kid:1,cap:'#c8453e'}},
   {n:NAAM.theo,t:`<b>Het slachtoffer.</b><br>${NAAM.theo} lag op het laatste vakje dat overbleef.`,bg:'#f2a063',look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#f3efe4',kid:1,dino:1},v:1}],
  woorden:[
-  {k:"naast",t:"direct boven, onder, links of rechts, in dezelfde ruimte",v:[[0, 1, 0], [1, 2, 1], [0, 1, 0]]},
-  {k:"links van",t:"ergens links van die persoon, hoe ver ook, in welke rij of ruimte dan ook",v:[[1, 0, 0], [1, 2, 0], [1, 0, 0]]},
+  {k:"naast",t:"direct boven, onder, links of rechts en in dezelfde ruimte",v:[[0, 1, 0], [1, 2, 1], [0, 1, 0]]},
+  {k:"links van",t:"in een kolom verder naar links, niet per se in dezelfde ruimte",v:[[1, 0, 0], [1, 2, 0], [1, 0, 0]]},
   {k:"precies N kolommen",t:"van kolom 1 naar kolom 3 is precies 2 kolommen. In welke rij dan ook; links of rechts staat erbij",v:[[0, 0, 1], [2, 0, 1], [0, 0, 1]]},
   {k:"precies N rijen",t:"van rij 1 naar rij 3 is precies 2 rijen. In welke kolom dan ook; boven of onder staat erbij",v:[[1, 1, 1], [0, 0, 0], [0, 2, 0]]},
   {k:"kenmerk",t:"iemand wordt omschreven, bijvoorbeeld 'de vrouw met het lange zwarte haar'. Kijk op de foto wie dat is"}],
- regels:"<b>Regels:</b> één persoon per rij en per kolom. Je mag op de bank, het bankje, het bed, de fauteuil, het kleed en de stoelen staan, maar niet op het aanrecht, de eettafel, de kerstboom, de kledingkast, de koelkast, de plantenbak of de stapel cadeaus. De gearceerde vakjes buiten het huis tellen niet mee. De moordenaar was als enige alleen met het slachtoffer in een ruimte.",
+ regels:"<b>Regels:</b> elke persoon bevond zich in een andere rij en kolom. Je mag op de bank, het bankje, het bed, de fauteuil, het kleed en de stoelen staan, maar niet op het aanrecht, de eettafel, de kerstboom, de kledingkast, de koelkast, de plantenbak of de stapel cadeaus. De gearceerde vakjes buiten het huis tellen niet mee. Wie alleen met het slachtoffer in dezelfde ruimte was, is de moordenaar.",
  sol:'WzAsMiwxLDUsMiwzLDQsMSw1LDAsMyw0XQ==',dader:'MQ==',
  kamerDader:'de keuken'};
 const NIETOP=new Set(["aanrecht", "barbecue", "bureau", "dressoir", "droogrek", "eettafel", "fietsenrek", "kapstok", "kast", "kerstboom", "koelkast", "kookeiland", "paraplubak", "parasol", "plant", "plantenbak", "rendier", "salontafel", "schoenenrek", "schuurtje", "sneeuwpop", "speelgoedkist", "staandeklok", "stapelcadeaus", "trampolinetuin", "tv", "vuurkorf", "wasmachine"]);

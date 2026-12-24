@@ -178,12 +178,12 @@ const ZAAK={
   {n:NAAM.lennart,t:`<b>Het slachtoffer.</b><br>${NAAM.lennart} lag <b>precies één kolom rechts van ${NAAM.ting}.</b>`,bg:'#a3a64a',look:{skin:'#f1c8a4',hair:'#d9b45a',st:'short',shirt:'#27406b',glasses:'rect',beard:'#c9a24e'},v:1}],
  woorden:[
   {k:'rij en kolom',t:'de nummers staan boven en links van de plattegrond',v:[[0, 0, 0], [0, 1, 0], [0, 0, 0]]},
-  {k:'rechts van',t:"ergens rechts van die persoon, hoe ver ook, in welke rij of ruimte dan ook",v:[[0, 0, 1], [0, 2, 1], [0, 0, 1]]},
-  {k:'onder',t:"ergens lager op de plattegrond dan die persoon, hoe ver ook, in welke kolom of ruimte dan ook",v:[[0, 0, 0], [0, 2, 0], [1, 1, 1]]},
+  {k:'rechts van',t:"in een kolom verder naar rechts, niet per se in dezelfde ruimte",v:[[0, 0, 1], [0, 2, 1], [0, 0, 1]]},
+  {k:'onder',t:"in een lagere rij, niet per se in dezelfde ruimte",v:[[0, 0, 0], [0, 2, 0], [1, 1, 1]]},
   {k:'precies N kolommen',t:'twee kolommen verderop, in welke rij dan ook (ook: drie kolommen, of links)',v:[[2, 0, 1], [0, 0, 0], [0, 0, 0]]},
   {k:'in dezelfde ruimte als',t:'ergens in de ruimte waar die persoon ook is',v:[[1, 1, 1], [1, 2, 1], [1, 1, 1]]},
   {k:'precies N rijen',t:'twee rijen lager dan die persoon, in welke kolom dan ook (ook: drie rijen, of boven)',v:[[0, 2, 0], [0, 0, 0], [0, 1, 0]]}],
- regels:'<b>Regels:</b> één persoon per rij en per kolom. Je mag op de bank, het bed, het kleed, de loungebank, de slaapbank en de stoelen staan, maar niet op het aanrecht, het bureau, de eettafel, het fietsenrek, de kledingkast, de plant, de plantenbak of de tv. De gearceerde vakjes buiten het huis tellen niet mee. De tuin is ook een ruimte. De moordenaar was als enige alleen met het slachtoffer in een ruimte.',
+ regels:'<b>Regels:</b> elke persoon bevond zich in een andere rij en kolom. Je mag op de bank, het bed, het kleed, de loungebank, de slaapbank en de stoelen staan, maar niet op het aanrecht, het bureau, de eettafel, het fietsenrek, de kledingkast, de plant, de plantenbak of de tv. De gearceerde vakjes buiten het huis tellen niet mee. De tuin is ook een ruimte. Wie alleen met het slachtoffer in dezelfde ruimte was, is de moordenaar.',
  sol:'WzEsNCw2LDEsMyw1LDIsMyw1LDYsNCwwLDAsMl0=',dader:'Mw==',
  kamerDader:'de woonkamer'};
 const NIETOP=new Set(['aanrecht', 'bad', 'barbecue', 'bureau', 'eettafel', 'fietsenrek', 'kast', 'koelkast', 'plant', 'plantenbak', 'salontafel', 'toilet', 'tv']);

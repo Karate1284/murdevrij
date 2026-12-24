@@ -154,21 +154,21 @@ const ZAAK={
   {n:'Judith',t:'Judith stond<br><b>naast de koelkast.</b>',bg:'#dd8a6f',look:{skin:'#f3c7a8',hair:'#a8432c',st:'bob',shirt:'#7a2f45'}},
   {n:'Marijn',t:'Marijn stond<br><b>op een kleed.</b>',bg:'#8fb3d9',look:{skin:'#f4c9a6',hair:'#d9822b',st:'short',shirt:'#3f6fb5'}},
   {n:'Rob',t:'<b>Het slachtoffer.</b><br>Rob lag op het laatste vakje dat overbleef.',bg:'#f2c4cc',v:1,look:{skin:'#eec19e',hair:'#7d7a78',st:'side',shirt:'#3c7a4e',older:1}}],
- woorden:[{k:'naast',t:'direct boven, onder, links of rechts, in dezelfde kamer',v:[[0,1,0],[1,2,1],[0,1,0]]},
+ woorden:[{k:'naast',t:'direct boven, onder, links of rechts en in dezelfde ruimte',v:[[0,1,0],[1,2,1],[0,1,0]]},
   {k:'op',t:'op hetzelfde vakje als het voorwerp',v:[[0,0,0],[0,1,0],[0,0,0]]}],
- regels:'<b>Regels:</b> één persoon per rij en per kolom. Je mag op stoelen, bedden en kleden staan, maar niet op tafels, planten of de koelkast. De moordenaar was als enige alleen met het slachtoffer in een kamer.',
+ regels:'<b>Regels:</b> elke persoon bevond zich in een andere rij en kolom. Je mag op stoelen, bedden en kleden staan, maar niet op tafels, planten of de koelkast. Wie alleen met het slachtoffer in dezelfde ruimte was, is de moordenaar.',
  sol:['0,1','1,3','2,2','3,0'],dader:2};
 const NIETOP=new Set(['plant','eettafel','koelkast']);
 /* ===================== STAPPEN =====================
    zet = persoon die je in deze stap plaatst, licht = vakjes die oplichten */
 const STAPPEN=[
- {kop:'Wat moet je doen?',tekst:'Er is een moord gepleegd en Rob is het slachtoffer. Zoek uit waar iedereen was. Dan weet je ook wie de dader is.',extra:'In elke rij en in elke kolom staat precies één persoon.',knop:'Begin'},
+ {kop:'Wat moet je doen?',tekst:'Er is een moord gepleegd en Rob is het slachtoffer. Zoek uit waar iedereen was. Dan weet je ook wie de dader is.',extra:'Elke persoon bevond zich in een andere rij en kolom.',knop:'Begin'},
  {zet:0,kop:'Begin met wat je zeker weet',tekst:'“Thomas zat in de fauteuil.” Er is maar één fauteuil, dus deze is meteen raak.',doe:'Tik op de fauteuil.',licht:['0,1'],hulp:'De fauteuil is de rode stoel in de woonkamer.'},
  {kop:'Rij en kolom zijn nu bezet',tekst:'Thomas staat in rij 1 en kolom 2. Daar mag niemand anders meer staan. Daarom staan er nu kruisjes.',knop:'Snap ik'},
- {zet:1,kop:'Streep weg wat niet kan',tekst:'“Judith stond naast de koelkast.” Er zijn twee vakjes naast de koelkast, maar op één daarvan staat een kruisje.',doe:'Tik op het vakje dat overblijft.',licht:['0,2','1,3'],hulp:'Naast betekent direct links, rechts, boven of onder. Links van de koelkast staat een kruisje. Kijk dus eronder.'},
+ {zet:1,kop:'Streep weg wat niet kan',tekst:'“Judith stond naast de koelkast.” Er zijn twee vakjes naast de koelkast, maar op één daarvan staat een kruisje.',doe:'Tik op het vakje dat overblijft.',licht:['0,2','1,3'],hulp:'Naast betekent direct boven, onder, links of rechts en in dezelfde ruimte. Links van de koelkast staat een kruisje. Kijk dus eronder.'},
  {zet:2,kop:'Nog een keer',tekst:'“Marijn stond op een kleed.” Er liggen twee kleden in de slaapkamer. Op één ervan kan Marijn niet staan.',doe:'Tik op het goede kleed.',licht:['2,2','3,1'],hulp:'Kies het kleed zonder kruisje.'},
- {zet:3,kop:'Het slachtoffer komt als laatste',tekst:'Rob krijgt het enige vakje dat nog over is. Nu licht er niets op.',doe:'Zoek het laatste vakje zonder kruisje en tik erop.',hulp:'Welke rij en welke kolom zijn nog leeg? Kijk in rij 4 en kolom 1.'},
- {wie:1,kop:'Wie is de moordenaar?',tekst:'De moordenaar was als enige alleen met het slachtoffer in een kamer. Kijk in welke kamer Rob ligt en wie daar ook is.',doe:'Wie is het?'},
+ {zet:3,kop:'Het slachtoffer ligt in het laatst overgebleven vak',tekst:'Rob krijgt het enige vakje dat nog over is. Nu licht er niets op.',doe:'Zoek het laatste vakje zonder kruisje en tik erop.',hulp:'Welke rij en welke kolom zijn nog leeg? Kijk in rij 4 en kolom 1.'},
+ {wie:1,kop:'Wie is de moordenaar?',tekst:'Wie alleen met het slachtoffer in dezelfde ruimte was, is de moordenaar. Kijk in welke ruimte Rob ligt en wie daar ook is.',doe:'Wie is het?'},
  {klaar:1,kop:'Opgelost! Het was Marijn.',tekst:'Marijn was alleen met Rob in de slaapkamer. Thomas was in de woonkamer en Judith in de keuken.',extra:'Zo werkt elke puzzel. Begin altijd met de aanwijzing die maar op één plek past.'}];
 /* ===================== PAGINA ===================== */
 {

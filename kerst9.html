@@ -181,10 +181,10 @@ const ZAAK={
   {n:NAAM.thomas,t:`${NAAM.thomas} was <b>boven ${NAAM.sam}.</b>`,bg:'#e6bf55',look:{skin:'#e7b48e',hair:'#2f2320',st:'short',shirt:'#c98a1c'}},
   {n:NAAM.tymen,t:`<b>Het slachtoffer.</b><br>${NAAM.tymen} lag op het laatste vakje dat overbleef.`,bg:'#6fcfcb',look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#3f9a5a',kid:1,cap:'#c8453e'},v:1}],
  woorden:[
-  {k:"naast",t:"direct boven, onder, links of rechts, in dezelfde ruimte",v:[[0, 1, 0], [1, 2, 1], [0, 1, 0]]},
-  {k:"boven",t:"ergens hoger op de plattegrond dan die persoon, hoe ver ook, in welke kolom of ruimte dan ook",v:[[1, 1, 1], [0, 2, 0], [0, 0, 0]]},
-  {k:"onder",t:"ergens lager op de plattegrond dan die persoon, hoe ver ook, in welke kolom of ruimte dan ook",v:[[0, 0, 0], [0, 2, 0], [1, 1, 1]]}],
- regels:"<b>Regels:</b> één persoon per rij en per kolom. Je mag op de bank, het bed, de stoelen en de tuinstoel staan, maar niet op het aanrecht, de eettafel, de kerstboom, de kledingkast, de salontafel, de sneeuwpop, de stapel cadeaus, de tv of de vuurkorf. De gearceerde vakjes buiten het huis tellen niet mee. De tuin is ook een ruimte. De moordenaar was als enige alleen met het slachtoffer in een ruimte.",
+  {k:"naast",t:"direct boven, onder, links of rechts en in dezelfde ruimte",v:[[0, 1, 0], [1, 2, 1], [0, 1, 0]]},
+  {k:"boven",t:"in een hogere rij, niet per se in dezelfde ruimte",v:[[1, 1, 1], [0, 2, 0], [0, 0, 0]]},
+  {k:"onder",t:"in een lagere rij, niet per se in dezelfde ruimte",v:[[0, 0, 0], [0, 2, 0], [1, 1, 1]]}],
+ regels:"<b>Regels:</b> elke persoon bevond zich in een andere rij en kolom. Je mag op de bank, het bed, de stoelen en de tuinstoel staan, maar niet op het aanrecht, de eettafel, de kerstboom, de kledingkast, de salontafel, de sneeuwpop, de stapel cadeaus, de tv of de vuurkorf. De gearceerde vakjes buiten het huis tellen niet mee. De tuin is ook een ruimte. Wie alleen met het slachtoffer in dezelfde ruimte was, is de moordenaar.",
  sol:'WzUsNCwzLDEsMSwzLDIsMCwwLDUsNCwyXQ==',dader:'MQ==',
  kamerDader:'de slaapkamer'};
 const NIETOP=new Set(["aanrecht", "barbecue", "bureau", "dressoir", "droogrek", "eettafel", "fietsenrek", "kapstok", "kast", "kerstboom", "koelkast", "kookeiland", "paraplubak", "parasol", "plant", "plantenbak", "rendier", "salontafel", "schoenenrek", "schuurtje", "sneeuwpop", "speelgoedkist", "staandeklok", "stapelcadeaus", "trampolinetuin", "tv", "vuurkorf", "wasmachine"]);

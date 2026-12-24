@@ -181,9 +181,9 @@ const ZAAK={
   {k:"precies 2 kolommen",t:"het aantal kolommen tussen jullie, in welke rij dan ook (links of rechts staat erbij)",v:[[1, 0, 0], [1, 0, 2], [1, 0, 0]]},
   {k:"minstens N personen",t:"in de ruimte staan zoveel personen of meer. Jij zelf en het slachtoffer tellen ook mee",v:[[1, 1, 0], [1, 0, 0], [0, 0, 0]]},
   {k:"niet in dezelfde ruimte als",t:"in een andere ruimte dan die persoon",v:[[0, 0, 0], [0, 2, 0], [0, 0, 0]]},
-  {k:"rechts van",t:"ergens rechts van die persoon, hoe ver ook, in welke rij of ruimte dan ook",v:[[0, 0, 1], [0, 2, 1], [0, 0, 1]]},
+  {k:"rechts van",t:"in een kolom verder naar rechts, niet per se in dezelfde ruimte",v:[[0, 0, 1], [0, 2, 1], [0, 0, 1]]},
   {k:"op dezelfde diagonaal",t:"schuin vanaf die persoon, hoe ver ook, in welke ruimte dan ook",v:[[1, 0, 1], [0, 2, 0], [1, 0, 1]]}],
- regels:'<b>Regels:</b> één persoon per rij en per kolom. Je mag op de stoelen, de bank, het bed, het kleed, de deurmat en de tuinstoelen staan, maar niet op de kledingkast, de kapstok, de koelkast, de tafels, de tv, de plant, de vuurwerkbatterij, de vuurkorf of de plantenbak. De gearceerde vakjes buiten het huis tellen niet mee. De tuin is ook een ruimte. De moordenaar was als enige alleen met het slachtoffer in een ruimte.',
+ regels:'<b>Regels:</b> elke persoon bevond zich in een andere rij en kolom. Je mag op de stoelen, de bank, het bed, het kleed, de deurmat en de tuinstoelen staan, maar niet op de kledingkast, de kapstok, de koelkast, de tafels, de tv, de plant, de vuurwerkbatterij, de vuurkorf of de plantenbak. De gearceerde vakjes buiten het huis tellen niet mee. De tuin is ook een ruimte. Wie alleen met het slachtoffer in dezelfde ruimte was, is de moordenaar.',
  sol:'WzUsMywyLDEsMCw0LDEsMCwzLDIsNCw1LDYsNl0=',dader:'MA==',
  kamerDader:'de tuin'};
 const NIETOP=new Set(['plant','salontafel','eettafel','tv','koelkast','kast','bad','toilet','barbecue','plantenbak','ladder','verfemmer','werkbank','kist','kapstok','vuurwerk','tafel']);

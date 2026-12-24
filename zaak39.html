@@ -176,13 +176,13 @@ const ZAAK={
   {n:NAAM.rob,t:`${NAAM.rob} was <b>precies 3 rijen onder ${NAAM.michiel}.</b>`,bg:'#9cc79a',look:{skin:'#eec19e',hair:'#7d7a78',st:'side',shirt:'#3c7a4e',older:1}},
   {n:NAAM.thomas,t:`<b>Het slachtoffer.</b><br>${NAAM.thomas} lag op het laatste vakje dat overbleef.`,bg:'#e6bf55',look:{skin:'#e7b48e',hair:'#2f2320',st:'short',shirt:'#c98a1c'},v:1}],
  woorden:[
-  {k:"onder",t:"ergens lager op de plattegrond dan die persoon, hoe ver ook, in welke kolom of ruimte dan ook",v:[[0, 0, 0], [0, 2, 0], [1, 1, 1]]},
+  {k:"onder",t:"in een lagere rij, niet per se in dezelfde ruimte",v:[[0, 0, 0], [0, 2, 0], [1, 1, 1]]},
   {k:"op dezelfde diagonaal",t:"schuin vanaf die persoon, hoe ver ook, in welke ruimte dan ook",v:[[1, 0, 1], [0, 2, 0], [1, 0, 1]]},
   {k:"precies N kolommen",t:"van kolom 1 naar kolom 3 is precies 2 kolommen. In welke rij dan ook; links of rechts staat erbij",v:[[0, 0, 1], [2, 0, 1], [0, 0, 1]]},
   {k:"precies N rijen",t:"van rij 1 naar rij 3 is precies 2 rijen. In welke kolom dan ook; boven of onder staat erbij",v:[[1, 1, 1], [0, 0, 0], [0, 2, 0]]},
   {k:"in dezelfde ruimte als",t:"ergens in de ruimte waar die persoon ook is"},
   {k:"kenmerk",t:"iemand wordt omschreven, bijvoorbeeld 'de man met het grijze haar'. Kijk op de foto wie dat is"}],
- regels:"<b>Regels:</b> één persoon per rij en per kolom. Je mag op de barkrukken, het bed, de hoekbank, het kleed en de loungebank staan, maar niet op de kledingkast, de koelkast, het kookeiland, de plant, de plantenbak of de tv. De gearceerde vakjes buiten het huis tellen niet mee. De tuin is ook een ruimte. De moordenaar was als enige alleen met het slachtoffer in een ruimte.",
+ regels:"<b>Regels:</b> elke persoon bevond zich in een andere rij en kolom. Je mag op de barkrukken, het bed, de hoekbank, het kleed en de loungebank staan, maar niet op de kledingkast, de koelkast, het kookeiland, de plant, de plantenbak of de tv. De gearceerde vakjes buiten het huis tellen niet mee. De tuin is ook een ruimte. Wie alleen met het slachtoffer in dezelfde ruimte was, is de moordenaar.",
  sol:'WzUsNCwyLDUsMSwxLDMsMiw0LDAsMCwzXQ==',dader:'Mg==',
  kamerDader:'de keuken'};
 const NIETOP=new Set(["aanrecht", "barbecue", "bureau", "dressoir", "droogrek", "eettafel", "fietsenrek", "kapstok", "kast", "koelkast", "kookeiland", "paraplubak", "parasol", "plant", "plantenbak", "salontafel", "schoenenrek", "schuurtje", "speelgoedkist", "staandeklok", "trampolinetuin", "tv", "wasmachine"]);

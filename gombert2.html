@@ -176,11 +176,11 @@ const ZAAK={
   {n:NAAM.peter,t:`${NAAM.peter} was <b>in kolom 5.</b>`,bg:'#94a5b2',look:{skin:'#ecc4a2',hair:'#b9b9bd',st:'short',shirt:'#2c3f5f',glasses:'round',older:1}},
   {n:NAAM.judith,t:`<b>Het slachtoffer.</b><br>${NAAM.judith} lag op het laatste vakje dat overbleef.`,bg:'#dd8a6f',look:{skin:'#f3c7a8',hair:'#a8432c',st:'bob',shirt:'#7a2f45',ring:'dot'},v:1}],
  woorden:[
-  {k:'bij een raam',t:'een van de vier kanten van het vakje heeft een raam',v:[[0, 0, 0], [0, 1, 0], [0, 0, 0]]},
-  {k:'naast',t:'direct boven, onder, links of rechts, in dezelfde ruimte',v:[[0, 1, 0], [1, 2, 1], [0, 1, 0]]},
-  {k:'rechts van',t:"ergens rechts van die persoon, hoe ver ook, in welke rij of ruimte dan ook",v:[[0, 0, 1], [0, 2, 1], [0, 0, 1]]},
+  {k:'bij een raam',t:'op een vakje dat aan een raam grenst',v:[[0, 0, 0], [0, 1, 0], [0, 0, 0]]},
+  {k:'naast',t:'direct boven, onder, links of rechts en in dezelfde ruimte',v:[[0, 1, 0], [1, 2, 1], [0, 1, 0]]},
+  {k:'rechts van',t:"in een kolom verder naar rechts, niet per se in dezelfde ruimte",v:[[0, 0, 1], [0, 2, 1], [0, 0, 1]]},
   {k:'rij en kolom',t:'de nummers staan boven en links van de plattegrond',v:[[0, 0, 0], [0, 1, 0], [0, 0, 0]]}],
- regels:'<b>Regels:</b> één persoon per rij en per kolom. Je mag op de bank, het kleed, de loungebank en de stoelen staan, maar niet op het aanrecht, de eettafel, het fietsenrek, de plant, de plantenbak of de tv. De gearceerde vakjes buiten het huis tellen niet mee. De tuin is ook een ruimte. De moordenaar was als enige alleen met het slachtoffer in een ruimte.',
+ regels:'<b>Regels:</b> elke persoon bevond zich in een andere rij en kolom. Je mag op de bank, het kleed, de loungebank en de stoelen staan, maar niet op het aanrecht, de eettafel, het fietsenrek, de plant, de plantenbak of de tv. De gearceerde vakjes buiten het huis tellen niet mee. De tuin is ook een ruimte. Wie alleen met het slachtoffer in dezelfde ruimte was, is de moordenaar.',
  sol:'WzIsMCw1LDMsNCwyLDEsNSwzLDQsMCwxXQ==',dader:'MA==',
  kamerDader:'de woonkamer'};
 const NIETOP=new Set(['aanrecht', 'bad', 'barbecue', 'bureau', 'eettafel', 'fietsenrek', 'kast', 'koelkast', 'plant', 'plantenbak', 'salontafel', 'toilet', 'tv']);

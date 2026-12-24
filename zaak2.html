@@ -179,10 +179,10 @@ const ZAAK={
   {n:NAAM.rintje,t:`${NAAM.rintje} was <b>rechts van ${NAAM.tymen}.</b>`,bg:'#9cc79a',look:{skin:'#f4cfb0',hair:'#e8bf5c',st:'quiff',shirt:'#8b5a3c',wide:1}},
   {n:NAAM.tymen,kort:'Ty',t:`<b>Het slachtoffer.</b><br>${NAAM.tymen} lag op het laatste vakje dat overbleef.`,bg:'#f2c4cc',v:1,look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#2f8a8a',kid:1}}],
  woorden:[
-  {k:'naast',t:'direct boven, onder, links of rechts, in dezelfde ruimte',v:[[0,1,0],[1,2,1],[0,1,0]]},
-  {k:'rechts van',t:"ergens rechts van die persoon, hoe ver ook, in welke rij of ruimte dan ook",v:[[0,0,1],[0,2,1],[0,0,1]]},
+  {k:'naast',t:'direct boven, onder, links of rechts en in dezelfde ruimte',v:[[0,1,0],[1,2,1],[0,1,0]]},
+  {k:'rechts van',t:"in een kolom verder naar rechts, niet per se in dezelfde ruimte",v:[[0,0,1],[0,2,1],[0,0,1]]},
   {k:'in dezelfde ruimte als',t:'ergens in de ruimte waar die persoon ook is',v:[[1,1,1],[1,2,1],[1,1,1]]}],
- regels:'<b>Regels:</b> één persoon per rij en per kolom. Je mag op de stoelen, de bank, het kleed en de tuinstoelen staan, maar niet op tafels, de tv, de plant, de koelkast, de barbecue of de plantenbak. De vakjes buiten het huis en de tuin tellen niet mee. De tuin is ook een ruimte. De moordenaar was als enige alleen met het slachtoffer in een ruimte.',
+ regels:'<b>Regels:</b> elke persoon bevond zich in een andere rij en kolom. Je mag op de stoelen, de bank, het kleed en de tuinstoelen staan, maar niet op tafels, de tv, de plant, de koelkast, de barbecue of de plantenbak. De vakjes buiten het huis en de tuin tellen niet mee. De tuin is ook een ruimte. Wie alleen met het slachtoffer in dezelfde ruimte was, is de moordenaar.',
  // oplossing en dader (versleuteld, zodat je niet kunt spieken)
  sol:'WzQsMSwxLDIsMiwwLDAsNCwzLDNd',dader:'Mw==',
  kamerDader:'de keuken'};

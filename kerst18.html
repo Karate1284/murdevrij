@@ -180,12 +180,12 @@ const ZAAK={
   {n:NAAM.marijn,t:`${NAAM.marijn} was <b>precies 2 kolommen links van ${NAAM.ting}.</b>`,bg:'#8fb3d9',look:{skin:'#f4c9a6',hair:'#d9822b',st:'short',shirt:'#3f6fb5'}},
   {n:NAAM.dionne,t:`<b>Het slachtoffer.</b><br>${NAAM.dionne} lag op het laatste vakje dat overbleef.`,bg:'#a9dcc3',look:{skin:'#e8b894',hair:'#3f2a20',st:'long',krul:1,shirt:'#f7f7f4',stip:1,band:'#f0c233'},v:1}],
  woorden:[
-  {k:"rechts van",t:"ergens rechts van die persoon, hoe ver ook, in welke rij of ruimte dan ook",v:[[0, 0, 1], [0, 2, 1], [0, 0, 1]]},
+  {k:"rechts van",t:"in een kolom verder naar rechts, niet per se in dezelfde ruimte",v:[[0, 0, 1], [0, 2, 1], [0, 0, 1]]},
   {k:"op dezelfde diagonaal",t:"schuin vanaf die persoon, hoe ver ook, in welke ruimte dan ook",v:[[1, 0, 1], [0, 2, 0], [1, 0, 1]]},
   {k:"precies N kolommen",t:"van kolom 1 naar kolom 3 is precies 2 kolommen. In welke rij dan ook; links of rechts staat erbij",v:[[0, 0, 1], [2, 0, 1], [0, 0, 1]]},
   {k:"precies N rijen",t:"van rij 1 naar rij 3 is precies 2 rijen. In welke kolom dan ook; boven of onder staat erbij",v:[[1, 1, 1], [0, 0, 0], [0, 2, 0]]},
   {k:"kenmerk",t:"iemand wordt omschreven, bijvoorbeeld 'de vrouw met de ronde bril'. Kijk op de foto wie dat is"}],
- regels:"<b>Regels:</b> één persoon per rij en per kolom. Je mag op de bank, de deurmat, de stoel en de tuinstoel staan, maar niet op het aanrecht, de eettafel, de kapstok, de kerstboom, de sneeuwpop, de stapel cadeaus, de tv of de vuurkorf. De gearceerde vakjes buiten het huis tellen niet mee. De tuin is ook een ruimte. De moordenaar was als enige alleen met het slachtoffer in een ruimte.",
+ regels:"<b>Regels:</b> elke persoon bevond zich in een andere rij en kolom. Je mag op de bank, de deurmat, de stoel en de tuinstoel staan, maar niet op het aanrecht, de eettafel, de kapstok, de kerstboom, de sneeuwpop, de stapel cadeaus, de tv of de vuurkorf. De gearceerde vakjes buiten het huis tellen niet mee. De tuin is ook een ruimte. Wie alleen met het slachtoffer in dezelfde ruimte was, is de moordenaar.",
  sol:'WzEsMyw0LDEsMywyLDIsMCwwLDRd',dader:'MA==',
  kamerDader:'de keuken'};
 const NIETOP=new Set(["aanrecht", "barbecue", "bureau", "dressoir", "droogrek", "eettafel", "fietsenrek", "kapstok", "kast", "kerstboom", "koelkast", "kookeiland", "paraplubak", "parasol", "plant", "plantenbak", "rendier", "salontafel", "schoenenrek", "schuurtje", "sneeuwpop", "speelgoedkist", "staandeklok", "stapelcadeaus", "trampolinetuin", "tv", "vuurkorf", "wasmachine"]);

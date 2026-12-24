@@ -180,11 +180,11 @@ const ZAAK={
   {n:NAAM.rintje,t:`${NAAM.rintje} was <b>boven ${NAAM.theo}.</b>`,bg:'#f2c4cc',look:{skin:'#f4cfb0',hair:'#e8bf5c',st:'quiff',shirt:'#8b5a3c',wide:1}},
   {n:NAAM.ting,t:`<b>Het slachtoffer.</b><br>${NAAM.ting} lag op het laatste vakje dat overbleef.`,bg:'#b49ad6',look:{skin:'#efcfae',hair:'#2a1d1a',st:'long',shirt:'#e8e1f2'},v:1}],
  woorden:[
-  {k:"boven",t:"ergens hoger op de plattegrond dan die persoon, hoe ver ook, in welke kolom of ruimte dan ook",v:[[1, 1, 1], [0, 2, 0], [0, 0, 0]]},
+  {k:"boven",t:"in een hogere rij, niet per se in dezelfde ruimte",v:[[1, 1, 1], [0, 2, 0], [0, 0, 0]]},
   {k:"precies N kolommen",t:"van kolom 1 naar kolom 3 is precies 2 kolommen. In welke rij dan ook; links of rechts staat erbij",v:[[0, 0, 1], [2, 0, 1], [0, 0, 1]]},
   {k:"precies N rijen",t:"van rij 1 naar rij 3 is precies 2 rijen. In welke kolom dan ook; boven of onder staat erbij",v:[[1, 1, 1], [0, 0, 0], [0, 2, 0]]},
   {k:"kenmerk",t:"iemand wordt omschreven, bijvoorbeeld 'de man met het bruine jasje'. Kijk op de foto wie dat is"}],
- regels:"<b>Regels:</b> één persoon per rij en per kolom. Je mag op de bank, het bed, het kleed, het stapelbed en de stoel staan, maar niet op het aanrecht, de eettafel, de kerstboom, de kledingkast of de stapel cadeaus. De gearceerde vakjes buiten het huis tellen niet mee. De moordenaar was als enige alleen met het slachtoffer in een ruimte.",
+ regels:"<b>Regels:</b> elke persoon bevond zich in een andere rij en kolom. Je mag op de bank, het bed, het kleed, het stapelbed en de stoel staan, maar niet op het aanrecht, de eettafel, de kerstboom, de kledingkast of de stapel cadeaus. De gearceerde vakjes buiten het huis tellen niet mee. Wie alleen met het slachtoffer in dezelfde ruimte was, is de moordenaar.",
  sol:'WzIsNCw0LDIsMSwwLDAsMSwzLDNd',dader:'MA==',
  kamerDader:'de keuken'};
 const NIETOP=new Set(["aanrecht", "barbecue", "bureau", "dressoir", "droogrek", "eettafel", "fietsenrek", "kapstok", "kast", "kerstboom", "koelkast", "kookeiland", "paraplubak", "parasol", "plant", "plantenbak", "rendier", "salontafel", "schoenenrek", "schuurtje", "sneeuwpop", "speelgoedkist", "staandeklok", "stapelcadeaus", "trampolinetuin", "tv", "vuurkorf", "wasmachine"]);

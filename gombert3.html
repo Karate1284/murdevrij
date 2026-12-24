@@ -176,12 +176,12 @@ const ZAAK={
   {n:NAAM.peter,t:`${NAAM.peter} was <b>links van ${NAAM.kelly}.</b> ${NAAM.peter} was <b>in dezelfde ruimte als de man in het okergele shirt.</b>`,bg:'#94a5b2',look:{skin:'#ecc4a2',hair:'#b9b9bd',st:'short',shirt:'#2c3f5f',glasses:'round',older:1}},
   {n:NAAM.kelly,t:`<b>Het slachtoffer.</b><br>${NAAM.kelly} lag op het laatste vakje dat overbleef.`,bg:'#f28f80',look:{skin:'#f4cdb0',hair:'#e3c26b',st:'side',tail:1,shirt:'#f3f0ea',ring:'gold'},v:1}],
  woorden:[
-  {k:"links van",t:"ergens links van die persoon, hoe ver ook, in welke rij of ruimte dan ook",v:[[1, 0, 0], [1, 2, 0], [1, 0, 0]]},
+  {k:"links van",t:"in een kolom verder naar links, niet per se in dezelfde ruimte",v:[[1, 0, 0], [1, 2, 0], [1, 0, 0]]},
   {k:"precies N kolommen",t:"van kolom 1 naar kolom 3 is precies 2 kolommen. In welke rij dan ook; links of rechts staat erbij",v:[[0, 0, 1], [2, 0, 1], [0, 0, 1]]},
   {k:"precies N rijen",t:"van rij 1 naar rij 3 is precies 2 rijen. In welke kolom dan ook; boven of onder staat erbij",v:[[1, 1, 1], [0, 0, 0], [0, 2, 0]]},
   {k:"in dezelfde ruimte als",t:"ergens in de ruimte waar die persoon ook is"},
   {k:"kenmerk",t:"iemand wordt omschreven, bijvoorbeeld 'de man in het okergele shirt'. Kijk op de foto wie dat is"}],
- regels:"<b>Regels:</b> één persoon per rij en per kolom. Je mag op de bank, het bed, de kleden, de slaapbank en de stoelen staan, maar niet op het aanrecht, het bureau, de eettafel, de kledingkast, de planten of de tv. De gearceerde vakjes buiten het huis tellen niet mee. De moordenaar was als enige alleen met het slachtoffer in een ruimte.",
+ regels:"<b>Regels:</b> elke persoon bevond zich in een andere rij en kolom. Je mag op de bank, het bed, de kleden, de slaapbank en de stoelen staan, maar niet op het aanrecht, het bureau, de eettafel, de kledingkast, de planten of de tv. De gearceerde vakjes buiten het huis tellen niet mee. Wie alleen met het slachtoffer in dezelfde ruimte was, is de moordenaar.",
  sol:'WzQsMiwwLDEsNSw0LDIsNSwxLDAsMywzXQ==',dader:'Mg==',
  kamerDader:'de logeerkamer'};
 const NIETOP=new Set(["aanrecht", "barbecue", "bureau", "dressoir", "droogrek", "eettafel", "fietsenrek", "kapstok", "kast", "koelkast", "kookeiland", "paraplubak", "parasol", "plant", "plantenbak", "salontafel", "schoenenrek", "schuurtje", "speelgoedkist", "staandeklok", "trampolinetuin", "tv", "wasmachine"]);

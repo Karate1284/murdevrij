@@ -177,13 +177,13 @@ const ZAAK={
   {n:NAAM.tymen,t:`${NAAM.tymen} was <b>rechts van ${NAAM.ting}.</b> ${NAAM.tymen} was <b>op dezelfde diagonaal als de vrouw met de gestreepte sjaal.</b>`,bg:'#6fcfcb',look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#3f9a5a',kid:1,cap:'#c8453e'}},
   {n:NAAM.niek,t:`<b>Het slachtoffer.</b><br>${NAAM.niek} lag op het laatste vakje dat overbleef.`,bg:'#a34a5c',look:{skin:'#efc6a3',hair:'#5a3b26',st:'quiff',shirt:'#26262b',zon:1},v:1}],
  woorden:[
-  {k:"onder",t:"ergens lager op de plattegrond dan die persoon, hoe ver ook, in welke kolom of ruimte dan ook",v:[[0, 0, 0], [0, 2, 0], [1, 1, 1]]},
-  {k:"rechts van",t:"ergens rechts van die persoon, hoe ver ook, in welke rij of ruimte dan ook",v:[[0, 0, 1], [0, 2, 1], [0, 0, 1]]},
+  {k:"onder",t:"in een lagere rij, niet per se in dezelfde ruimte",v:[[0, 0, 0], [0, 2, 0], [1, 1, 1]]},
+  {k:"rechts van",t:"in een kolom verder naar rechts, niet per se in dezelfde ruimte",v:[[0, 0, 1], [0, 2, 1], [0, 0, 1]]},
   {k:"op dezelfde diagonaal",t:"schuin vanaf die persoon, hoe ver ook, in welke ruimte dan ook",v:[[1, 0, 1], [0, 2, 0], [1, 0, 1]]},
   {k:"precies N kolommen",t:"van kolom 1 naar kolom 3 is precies 2 kolommen. In welke rij dan ook; links of rechts staat erbij",v:[[0, 0, 1], [2, 0, 1], [0, 0, 1]]},
   {k:"precies N rijen",t:"van rij 1 naar rij 3 is precies 2 rijen. In welke kolom dan ook; boven of onder staat erbij",v:[[1, 1, 1], [0, 0, 0], [0, 2, 0]]},
   {k:"kenmerk",t:"iemand wordt omschreven, bijvoorbeeld 'de vrouw met de gestreepte sjaal'. Kijk op de foto wie dat is"}],
- regels:"<b>Regels:</b> één persoon per rij en per kolom. Je mag op de stoelen, het bed, de deurmat, de hoekbank, het kleed en de loungebank staan, maar niet op de kapstok, de kledingkast, de koelkast, het kookeiland, de plant, de plantenbak, het schoenenrek, het schuurtje of de tv. De gearceerde vakjes buiten het huis tellen niet mee. De tuin is ook een ruimte. De moordenaar was als enige alleen met het slachtoffer in een ruimte.",
+ regels:"<b>Regels:</b> elke persoon bevond zich in een andere rij en kolom. Je mag op de stoelen, het bed, de deurmat, de hoekbank, het kleed en de loungebank staan, maar niet op de kapstok, de kledingkast, de koelkast, het kookeiland, de plant, de plantenbak, het schoenenrek, het schuurtje of de tv. De gearceerde vakjes buiten het huis tellen niet mee. De tuin is ook een ruimte. Wie alleen met het slachtoffer in dezelfde ruimte was, is de moordenaar.",
  sol:'WzAsNiwzLDMsMiw0LDEsMSw1LDUsNCwyLDYsMF0=',dader:'NA==',
  kamerDader:'de tuin'};
 const NIETOP=new Set(["aanrecht", "barbecue", "bureau", "dressoir", "droogrek", "eettafel", "fietsenrek", "kapstok", "kast", "koelkast", "kookeiland", "paraplubak", "parasol", "plant", "plantenbak", "salontafel", "schoenenrek", "schuurtje", "speelgoedkist", "staandeklok", "trampolinetuin", "tv", "wasmachine"]);
