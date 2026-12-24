@@ -1,0 +1,87 @@
+/* Computerscherm: een hele puzzel in beeld, zonder scrollen.
+   Links de personen met aanwijzingen, midden de plattegrond, rechts knoppen en spelregels.
+   Op telefoons en heel lage vensters geldt deze opmaak niet. De grens staat ook in scherm.js.
+   --rij (hoogte per persoon), --kl (letters links) en --kr (letters rechts) komen uit scherm.js. */
+@media(min-width:981px) and (min-height:500px){
+ body{display:flow-root;height:100vh;height:100dvh;overflow:hidden}
+ .book{height:calc(100vh - 16px);height:calc(100dvh - 16px);max-width:none;width:max-content;min-width:min(100% - 16px,1180px);max-width:calc(100% - 16px);margin:8px auto;padding:8px 16px 12px;
+  background:var(--paper);display:grid;gap:0 18px;justify-content:center;
+  grid-template-columns:minmax(250px,480px) min(100vh - 88px,46vw,100vw - 624px) minmax(274px,440px);
+  grid-template-rows:52px repeat(5,auto) minmax(0,1fr)}
+ .page.l,.page.r,.kopje{display:contents}
+ h1{grid-area:1/1;align-self:center;font-size:clamp(20px,1.8vw,30px);line-height:1.05}
+ .sub{grid-area:1/2;align-self:center;text-align:center;margin:0;font-size:clamp(14px,1.15vw,18px);line-height:1.2}
+
+ /* navigatie rechtsboven, op de regel van de titel */
+ #nav-boven{display:none}
+ .znav,.znav.onder{grid-area:1/3;align-self:center;margin:0;padding:0;max-width:none;gap:6px}
+ .znav a{font-size:13px;min-height:36px;padding:0 9px;white-space:nowrap}
+
+ /* personen onder elkaar, aanwijzing ernaast */
+ .cast{grid-area:2/1/-1/2;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;align-content:stretch;gap:8px;min-height:0;justify-items:stretch}
+ .p{display:flex;flex-direction:row;align-items:center;gap:16px;padding-left:6px}
+ .pol{flex:none;width:clamp(48px,calc(var(--rij,80px) - 32px),min(150px,8vw));padding:4px 4px 0}
+ .pol .nm{font-size:clamp(15px,calc(var(--rij,80px)*.17),22px);line-height:1;padding:2px 0 3px;white-space:nowrap;margin:0 -6px}
+ .p.sel .pol{transform:none}
+ .bang{font-size:24px;top:-6px}
+ .done{width:20px;height:20px;font-size:12px;left:-6px;top:-4px}
+ .bub{flex:1;width:auto;margin:0;padding:5px 10px;font-size:calc(15px*var(--kl,1));line-height:1.25;text-align:left}
+ .bub:before,.bub:after{left:auto;top:50%;transform:translateY(-50%)}
+ .bub:before{left:-12px;border-width:9px 12px 9px 0;border-color:transparent var(--line) transparent transparent}
+ .bub:after{left:-9px;border-width:7px 10px 7px 0;border-color:transparent #fff transparent transparent}
+
+ .board{grid-area:2/2/-1/3;min-height:0}
+ .board svg{width:100%;height:100%;max-width:none}
+
+ /* rechterkolom */
+ .tools,.hint,.notes,.verdict,.spoiler,.spel,.stap,.regelblok{grid-column:3}
+ .tools{grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+ .tools button{font-size:calc(14px*var(--kr,1));min-height:38px;padding:0 6px}
+ .hint{grid-row:3;margin:8px 0 0;font-size:calc(13.5px*var(--kr,1));line-height:1.25;min-height:3.75em}
+ .notes{grid-row:4;width:100%;max-width:none;margin:8px 0 0}
+ .scrap.b{transform:none;padding:12px 14px 10px;display:flex;align-items:baseline;gap:10px}
+ .who-lbl{font-size:calc(21px*var(--kr,1));margin:0;white-space:nowrap}
+ .who-sel{font-size:calc(22px*var(--kr,1));flex:1}
+ .verdict{grid-row:5;margin-top:8px;padding:8px 12px;font-size:calc(15px*var(--kr,1));line-height:1.3}
+ .verdict .big{font-size:28px}
+ .spoiler{grid-row:6;margin:2px 0 0;font-size:calc(13.5px*var(--kr,1))}
+ .spoiler summary{min-height:32px}
+ .spoiler p{margin:6px 0}
+ .spel,.regelblok{grid-row:7;min-height:0;overflow:auto;margin:4px 0 0}
+ .gloss{grid-template-columns:minmax(0,1fr);gap:6px;margin:0}
+ .gb{padding:5px 10px;border-width:1.5px}
+ .gb h3{font-size:calc(15px*var(--kr,1));margin:0 0 1px}
+ .gb p{font-size:calc(13.5px*var(--kr,1));line-height:1.22}
+ .gb svg{width:calc(42px*var(--kr,1));height:calc(42px*var(--kr,1))}
+ .rules{margin:8px 0 0;font-size:calc(13.5px*var(--kr,1));line-height:1.28}
+ /* de uitslag komt op de plek van de hint */
+ .hint:has(~.verdict.show){display:none}
+ /* is de puzzel opgelost of staat de oplossing open, dan zijn de spelregels even niet nodig */
+ .verdict.win~.spoiler:not([open]){display:none}
+ .book:has(.verdict.win) .spel,.book:has(.spoiler[open]) .spel{visibility:hidden}
+
+ /* kerst: geen ruimte voor de slinger boven de titel, de lampjes hangen al in de plattegrond */
+ .slinger{display:none}
+
+ /* oefenpuzzel */
+ .stap{grid-row:2;width:100%;max-width:none;margin:0;padding:10px 14px}
+ .stap h2{font-size:calc(19px*var(--kr,1))}
+ .stap p{font-size:calc(15px*var(--kr,1));line-height:1.3}
+ .stap .tools{display:flex;margin-top:8px}
+ .stap .tools button,.stap .tools a{padding:0 12px;min-height:38px;font-size:14px}
+ .regelblok{margin-top:12px}
+}
+/* laag venster, zoals op een laptop: uitleg achter het woord en een bredere rechterkolom */
+@media(min-width:981px) and (min-height:500px) and (max-height:820px){
+ .book{width:auto;grid-template-columns:minmax(250px,1fr) min(100vh - 104px,44vw,100vw - 624px) minmax(274px,1.25fr)}
+ .book{padding-top:4px;padding-bottom:8px;grid-template-rows:46px repeat(5,auto) minmax(0,1fr)}
+ .bub{padding:3px 10px;line-height:1.2}.verdict{padding:5px 12px;margin-top:6px}
+ .gb{padding:2px 8px}.gloss{gap:4px}
+ .gb div{line-height:1.15;font-size:calc(13.5px*var(--kr,1))}.gb h3,.gb p{display:inline;line-height:inherit}.gb h3::after{content:": "}
+ .gb svg{width:34px;height:34px}
+ .tools{gap:6px}.tools button{min-height:32px}
+ .hint{min-height:2.5em;margin-top:6px}
+ .scrap.b{padding:8px 12px 7px}.scrap .tape{display:none}
+ .spoiler{margin:0}.spoiler summary{min-height:26px}
+ .spel{margin-top:2px}.rules{margin-top:5px;line-height:1.22}
+}

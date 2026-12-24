@@ -123,6 +123,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
  .page.l,.page.r{display:contents}.kopje{order:1}.board,.stap{width:100%}.stap{order:2}.board{order:3}.sub{margin:4px 0 14px;font-size:16px}
  .cast{order:4;margin-top:26px}.regelblok{order:5}h1{font-size:28px}}
 </style>
+<link rel="stylesheet" href="scherm.css">
 </head>
 <body>
 <nav class="znav" aria-label="Zaken"><a class="home" href="index.html">← Alle puzzels</a><a href="uitleg.html">Alle spelregels</a></nav>
@@ -313,5 +314,6 @@ $('stap').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 drawGloss();ga(0);
 }
 </script>
+<script src="scherm.js"></script>
 </body>
 </html>
