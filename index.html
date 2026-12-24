@@ -3,115 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Murdevrij: het moordboek van de familie</title>
-<meta name="claude:search" content="Een moordboek met 32 speelbare Murdoku-puzzels, een logische raadsel- en sudoku-achtige puzzel. Je klapt het boek open, kiest een zaak, plaatst de personen in het plattegrondraster en vindt de dader. Rustige papieren boekstijl met een uitlegpagina met de spelregels.">
+<title>Murdevrij: moordpuzzels van de familie</title>
+<meta name="claude:search" content="Een scrollpagina met 32 speelbare Murdoku-puzzels, een logische raadsel- en sudoku-achtige puzzel. Je begint bovenaan bij puzzel 1 en ze worden naar beneden toe steeds moeilijker. Per puzzel plaats je de personen op een plattegrond en vind je de dader. Papieren stijl met een bordeaux kop.">
 <link rel="stylesheet" href="lettertypen.css">
 <style>
-:root{--desk:#d9cdb9;--paper:#fbf6ec;--ink:#2b2023;--mute:#6f6168;--wine:#5e1630;--gold:#e0a526;
+:root{--desk:#e9dfcf;--paper:#fbf6ec;--ink:#2b2023;--mute:#6f6168;--wine:#5e1630;--gold:#e0a526;--groen:#2d7a3e;
  --hand:'Patrick Hand','Comic Sans MS',cursive;--sans:Nunito,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 var(--sans);min-height:100vh;
- display:flex;flex-direction:column;align-items:center;padding:20px 12px 40px}
-.boek{width:100%;max-width:1040px;position:relative}
-.cover{background:var(--wine);color:#f6e7c8;border-radius:10px;padding:60px 28px;text-align:center;
- box-shadow:0 18px 40px rgba(60,40,20,.35),inset 0 0 0 8px rgba(224,165,38,.25)}
-.cover h1{font:900 clamp(44px,9vw,84px)/1 var(--sans);margin:0 0 12px;letter-spacing:-1px}
-.cover p{font:italic 500 19px var(--sans);margin:0 auto 32px;max-width:420px}
-.knop{font:800 17px var(--sans);background:var(--gold);color:#3b2300;border:0;border-radius:8px;padding:12px 26px;cursor:pointer;text-decoration:none;display:inline-block}
-.knop.zacht{background:transparent;border:2px solid currentColor;color:var(--wine)}
-.spread{display:none;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:8px;
- box-shadow:0 18px 40px rgba(60,40,20,.3);position:relative;animation:in .35s ease}
-@keyframes in{from{opacity:0;transform:rotateY(-14deg)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.spread{animation:none}}
-.spread::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:36px;margin-left:-18px;pointer-events:none;
- background:linear-gradient(90deg,transparent,rgba(60,40,20,.13) 50%,transparent)}
-.pg{padding:36px 36px 40px;min-height:480px}
-.pg+.pg{border-left:1px solid rgba(60,40,20,.12)}
-@media(max-width:760px){.spread{grid-template-columns:1fr}.spread::after{display:none}.pg{padding:26px 20px;min-height:0}.pg+.pg{border-left:0;border-top:2px dashed rgba(60,40,20,.2)}}
-h2{font:900 30px/1.1 var(--sans);color:var(--wine);margin:0 0 6px}
-h3{font:800 19px var(--sans);margin:0}
-.k{display:block;color:inherit;text-decoration:none;background:#fffdf8;border:1px solid rgba(60,40,20,.15);border-radius:6px;padding:12px 14px;margin:12px 0;box-shadow:0 2px 5px rgba(60,40,20,.12);position:relative}
-a.k:hover,a.k:focus-visible{box-shadow:0 4px 12px rgba(60,40,20,.25)}
-.k .zn{font:15px var(--hand);color:var(--mute)}
-.k p{margin:4px 0 0;font-size:14.5px}.k .go{margin-top:8px;font-weight:800;color:var(--wine);font-size:14px}
-.k.leeg{opacity:.55}
-.stamp{position:absolute;right:10px;top:8px;border:2px solid #2d7a3e;color:#2d7a3e;font:800 12px var(--sans);padding:2px 7px;border-radius:4px;transform:rotate(6deg)}
-.nav[hidden]{display:none}
-.nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
-.nav button{font:800 15px var(--sans);background:var(--paper);border:1px solid rgba(60,40,20,.25);border-radius:8px;padding:9px 16px;cursor:pointer;color:var(--ink)}
-.nav button:disabled{opacity:.35;cursor:default}.nav{position:sticky;bottom:0;background:linear-gradient(transparent,var(--desk) 30%);padding:14px 0 6px}
-.nav button{min-height:48px}
-@media(max-width:760px){body{font-size:17px}.k{padding:16px}.k p{font-size:16px}.k .go{font-size:16px}h2{font-size:28px}.nav button{padding:10px 18px}}
-.nav .p{font:15px var(--hand);color:var(--mute)}
-ul.inh{list-style:none;padding:0;margin:14px 0}
-ul.inh li{margin:0}ul.inh button{all:unset;cursor:pointer;display:flex;justify-content:space-between;width:100%;padding:10px 4px;border-bottom:1px dotted rgba(60,40,20,.35);font-weight:700}
-.mute{color:var(--mute);font-size:14.5px}
-.reg li{margin:6px 0}
+html{color-scheme:light}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.45 var(--sans)}
+header{background:var(--wine);color:#f6e7c8;padding:36px 20px 30px;text-align:center}
+h1{font:900 clamp(44px,11vw,72px)/1 var(--sans);margin:0 0 10px;letter-spacing:-1px}
+header p{margin:0 auto;max-width:460px}
+.knoppen{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 0}
+.knop{font:800 17px/1.2 var(--sans);min-height:50px;display:inline-flex;align-items:center;padding:0 22px;border-radius:10px;text-decoration:none;background:var(--gold);color:#3b2300}
+.knop.zacht{background:transparent;color:#f6e7c8;box-shadow:inset 0 0 0 2px #f6e7c8}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.balk{max-width:320px;height:10px;border-radius:5px;background:rgba(246,231,200,.25);margin:24px auto 8px;overflow:hidden}
+.balk i{display:block;height:100%;background:var(--gold)}
+header small{font-size:15px}
+main{max-width:720px;margin:0 auto;padding:8px 14px 48px}
+h2{font:900 26px/1.1 var(--sans);color:var(--wine);margin:30px 4px 12px}
+h2 span{font:500 16px var(--sans);color:var(--mute);margin-left:6px}
+.k{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--paper);color:inherit;text-decoration:none;
+ border-radius:12px;padding:14px;margin:0 0 12px;box-shadow:0 2px 6px rgba(60,40,20,.16);scroll-margin-top:12px}
+.k:hover{box-shadow:0 5px 14px rgba(60,40,20,.26)}
+.nr{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:900 26px/1 var(--sans);background:var(--wine);color:#f6e7c8}
+.k.op .nr{background:var(--groen);color:#fff}
+.k.nu{box-shadow:0 0 0 3px var(--gold),0 5px 14px rgba(60,40,20,.2)}
+h3{font:800 20px/1.2 var(--sans);margin:0}
+.k p{margin:3px 0 0;font-size:15px;color:var(--mute)}
+.k .huis{font:17px/1.2 var(--hand);color:var(--ink)}
+.go{font:800 15px var(--sans);color:var(--wine);white-space:nowrap}
+.k.op .go{color:var(--groen)}
+@media(max-width:440px){.k{grid-template-columns:50px minmax(0,1fr);gap:12px}.nr{width:50px;height:50px;font-size:22px}.go{grid-column:2}}
+footer{text-align:center;color:var(--mute);font-size:15px;padding:0 20px 36px}
 </style>
 </head>
 <body>
-<div class="boek" id="boek">
- <section class="cover" id="cover">
-  <h1>Murdevrij</h1>
-  <p>Moordzaken in de huizen van de familie. Klap het boek open en zoek de dader.</p>
-  <button class="knop" id="open">Open het boek</button>
- </section>
- <div id="spreads"></div>
- <nav class="nav" id="nav" hidden aria-label="Bladeren">
-  <button id="prev">← Vorige</button><span class="p" id="pn"></span><button id="next">Volgende →</button>
- </nav>
-</div>
+<header>
+ <h1>Murdevrij</h1>
+ <p>Moordpuzzels in de huizen van de familie. Begin bij puzzel 1 en scrol naar beneden. Ze worden steeds moeilijker.</p>
+ <div class="knoppen"><a class="knop" id="start" href="zaak1.html">Begin met puzzel 1</a><a class="knop zacht" href="uitleg.html">Spelregels</a></div>
+ <div class="balk"><i id="balk" style="width:0"></i></div>
+ <small id="stand"></small>
+</header>
+<main id="lijst"></main>
+<footer>Je voortgang blijft in deze browser bewaard.</footer>
 <script src="zaken.js"></script>
 <script>
 {
 const M=window.MURDEVRIJ,$=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let opg=[];try{opg=JSON.parse(localStorage.getItem(M.opgelostSleutel))||[]}catch(e){}
-const huizen=M.huizen.filter(h=>M.zaken.some(z=>z.huis==h.id&&z.bestand));
-const rest=M.huizen.filter(h=>!huizen.includes(h));
-const kaart=z=>`<a class="k" href="${esc(z.bestand)}"><span class="zn">Zaak ${esc(z.nr)} · ${esc(huis(z))}</span>
- ${opg.includes(z.id)?'<span class="stamp">OPGELOST</span>':''}<h3>${esc(z.titel)}</h3><p>${esc(z.sub)}</p>
- <div class="go">${opg.includes(z.id)?'Nog eens spelen':'Speel'} →</div></a>`;
-const klaar=M.zaken.filter(z=>z.bestand),n=klaar.filter(z=>opg.includes(z.id)).length;
-const P=[],start={};
-P.push(`<h2>Zo werkt het</h2><p>Bij elke zaak lees je wat de verdachten zeggen. Daarmee zet je iedereen op de plattegrond.</p>
- <ol class="reg"><li>Precies één persoon per rij en per kolom.</li><li>Niet op tafels, kasten, planten en dergelijke.</li><li>De dader is de enige die alleen met het slachtoffer in een kamer was.</li></ol>
- <p><a class="knop zacht" href="uitleg.html">Lees alle spelregels</a></p>`);
-P.push('INH');
-const huis=z=>M.huizen.find(h=>h.id==z.huis).naam,niv=[1,2,3,4].filter(n=>klaar.some(z=>z.niveau==n));
-niv.forEach(n=>{const zs=klaar.filter(z=>z.niveau==n);start[n]=P.length;
- for(let j=0;j<zs.length;j+=2)P.push(`<h2>${M.niveaus[n]}</h2><p class="mute">Niveau ${n}${j?', vervolg':''}</p>${zs.slice(j,j+2).map(kaart).join('')}`);
- if(P.length%2)P.push('')});
-start.rest=P.length;
-if(rest.length)P.push(`<h2>Binnenkort</h2><p class="mute">Deze huizen krijgen later hun eigen zaken.</p><ul class="inh">${rest.map(h=>`<li><button disabled><span>${esc(h.naam)}</span><span>in de maak</span></button></li>`).join('')}</ul>`);
-P[1]=`<h2>Inhoud</h2><p class="mute">Opgelost: ${n} van ${klaar.length}</p><ul class="inh">
- ${niv.map(n=>{const zs=klaar.filter(z=>z.niveau==n);return`<li><button data-p="${start[n]}"><span>${M.niveaus[n]}</span><span>${zs.filter(z=>opg.includes(z.id)).length} van ${zs.length} opgelost · blz. ${start[n]+1}</span></button></li>`}).join('')}
- ${rest.length?`<li><button data-p="${start.rest}"><span>Binnenkort</span><span>blz. ${start.rest+1}</span></button></li>`:''}</ul>
- <p class="mute">Je voortgang blijft in deze browser bewaard.</p>`;
-const tot=P.length,smal=()=>innerWidth<=760;
-let cur=-1; // -1 = kaft; anders index van linker (of enige) pagina
-function toon(i){
- if(i>=0){i=Math.max(0,Math.min(tot-1,i));if(!smal())i-=i%2}
- cur=i;$('cover').style.display=i<0?'':'none';$('nav').hidden=i<0;
- const sp=$('spreads');
- if(i<0){sp.innerHTML='';}
- else{const ps=smal()?[i]:[i,i+1].filter(x=>x<tot);
-  sp.innerHTML=`<section class="spread" style="display:grid">${ps.map(x=>`<div class="pg">${P[x]}</div>`).join('')}</section>`;
-  $('pn').textContent=smal()?`Blz. ${i+1} van ${tot}`:`Blz. ${i+1}–${Math.min(i+2,tot)} van ${tot}`;
-  $('prev').disabled=false;$('prev').textContent=i==0?'← Kaft':'← Vorige';
-  $('next').disabled=i+(smal()?1:2)>=tot;try{sessionStorage.setItem('mv-blz',i)}catch(e){}}
- scrollTo(0,0)}
-const stap=()=>smal()?1:2;
-$('open').onclick=()=>toon(0);
-$('prev').onclick=()=>toon(cur==0?-1:cur-stap());$('next').onclick=()=>toon(cur+stap());
-$('spreads').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)toon(+b.dataset.p)});
-addEventListener('keydown',e=>{if(cur<0)return;if(e.key=='ArrowRight'&&!$('next').disabled)toon(cur+stap());if(e.key=='ArrowLeft')$('prev').click()});
-let x0=null,y0=0;
-addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
-addEventListener('touchend',e=>{if(x0===null||cur<0)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
- if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2){if(dx<0&&!$('next').disabled)toon(cur+stap());else if(dx>0)$('prev').click()}},{passive:true});
-let w=smal();addEventListener('resize',()=>{if(smal()!==w){w=smal();toon(cur)}});
-let b=-1;try{const v=sessionStorage.getItem('mv-blz');if(v!==null)b=+v}catch(e){}toon(b);
+const L=M.zaken.filter(z=>z.bestand),op=z=>opg.includes(z.id),huis=z=>M.huizen.find(h=>h.id==z.huis).naam,n=L.filter(op).length,nu=L.find(z=>!op(z));
+$('stand').textContent=`${n} van ${L.length} opgelost`;$('balk').style.width=100*n/L.length+'%';
+if(nu&&n){$('start').href=nu.bestand;$('start').textContent='Verder met puzzel '+nu.puzzel}
+if(!nu)$('start').textContent='Alles opgelost! Nog eens?';
+$('lijst').innerHTML=[1,2,3,4].map(v=>{const zs=L.filter(z=>z.niveau==v);return zs.length?`<h2>${M.niveaus[v]}<span>puzzel ${zs[0].puzzel} t/m ${zs.at(-1).puzzel}</span></h2>`+zs.map(z=>
+ `<a class="k${op(z)?' op':''}${z==nu?' nu':''}" id="${esc(z.id)}" href="${esc(z.bestand)}"><span class="nr">${z.puzzel}</span><span><h3>${esc(z.titel)}</h3><p class="huis">${esc(huis(z))}</p><p>${esc(z.sub)}</p></span><span class="go">${op(z)?'✓ Opgelost':'Speel →'}</span></a>`).join(''):''}).join('');
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'center'});
 }
 </script>
 </body>

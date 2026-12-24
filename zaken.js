@@ -58,3 +58,5 @@ window.MURDEVRIJ={
 };
 // volgorde in het boek en van de vorige/volgende-knoppen: van makkelijk naar moeilijk, per niveau in huisvolgorde
 window.MURDEVRIJ.zaken.sort((a,b)=>a.niveau-b.niveau);
+// het nummer dat spelers zien: puzzel 1 t/m 32 in deze volgorde (nr blijft het zaaknummer uit de prompts)
+window.MURDEVRIJ.zaken.forEach((z,i)=>z.puzzel=i+1);
