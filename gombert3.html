@@ -154,7 +154,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 /* ===================== NAMEN =====================
    Spelling van alle namen staat alleen hier. Pas je een naam aan, dan verandert
    hij overal: polaroids, aanwijzingen, plattegrond en uitslag. */
-const NAAM={lennart:"Lennard",thomas:"Thomas",tymen:"Tymen",judith:"Judith",peter:"Peter",kelly:"Kelly"};
+const NAAM={lennart:"Lennard",thomas:"Thomas",tymen:"Tymen",ting:"Ting Ting",peter:"Peter",kelly:"Kelly"};
 
 /* ===================== ZAAKGEGEVENS =====================
    Alleen dit blok verschilt per zaak. Rijen en kolommen tellen vanaf 0.
@@ -172,8 +172,8 @@ const ZAAK={
  mensen:[
   {n:NAAM.lennart,t:`${NAAM.lennart} was <b>precies 2 kolommen rechts van ${NAAM.peter}.</b>`,bg:'#7fb3b3',look:{skin:'#f3c09a',hair:'#2c2b2e',st:'short',shirt:'#437b80'}},
   {n:NAAM.thomas,t:`${NAAM.thomas} was <b>precies 5 rijen boven ${NAAM.tymen}.</b>`,bg:'#e6bf55',look:{skin:'#e7b48e',hair:'#2f2320',st:'short',shirt:'#c98a1c'}},
-  {n:NAAM.tymen,t:`${NAAM.tymen} was <b>links van de vrouw met het roodbruine haar.</b>`,bg:'#6fcfcb',look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#3f9a5a',kid:1,cap:'#c8453e'}},
-  {n:NAAM.judith,t:`${NAAM.judith} was <b>precies 2 rijen boven ${NAAM.lennart}.</b>`,bg:'#dd8a6f',look:{skin:'#f3c7a8',hair:'#a8432c',st:'bob',shirt:'#7a2f45',ring:'dot'}},
+  {n:NAAM.tymen,t:`${NAAM.tymen} was <b>links van de vrouw met het lange zwarte haar.</b>`,bg:'#6fcfcb',look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#3f9a5a',kid:1,cap:'#c8453e'}},
+  {n:NAAM.ting,kort:"TT",t:`${NAAM.ting} was <b>precies 2 rijen boven ${NAAM.lennart}.</b>`,bg:'#b49ad6',look:{skin:'#efcfae',hair:'#2a1d1a',st:'long',shirt:'#e8e1f2'}},
   {n:NAAM.peter,t:`${NAAM.peter} was <b>links van ${NAAM.kelly}.</b> ${NAAM.peter} was <b>in dezelfde ruimte als de man in het okergele shirt.</b>`,bg:'#94a5b2',look:{skin:'#ecc4a2',hair:'#b9b9bd',st:'short',shirt:'#2c3f5f',glasses:'round',older:1}},
   {n:NAAM.kelly,t:`<b>Het slachtoffer.</b><br>${NAAM.kelly} lag op het laatste vakje dat overbleef.`,bg:'#f28f80',look:{skin:'#f4cdb0',hair:'#e3c26b',st:'side',tail:1,shirt:'#f3f0ea',ring:'gold'},v:1}],
  woorden:[

@@ -154,7 +154,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 /* ===================== NAMEN =====================
    Spelling van alle namen staat alleen hier. Pas je een naam aan, dan verandert
    hij overal: polaroids, aanwijzingen, plattegrond en uitslag. */
-const NAAM={peter:"Peter",rintje:"Rintje",rob:"Rob",theo:"Theo",judith:"Judith"};
+const NAAM={peter:"Peter",rintje:"Rintje",rob:"Rob",theo:"Theo",ting:"Ting Ting"};
 
 /* ===================== ZAAKGEGEVENS =====================
    Alleen dit blok verschilt per zaak. Rijen en kolommen tellen vanaf 0.
@@ -174,7 +174,7 @@ const ZAAK={
   {n:NAAM.rintje,t:`${NAAM.rintje} zat <b>op het bankje.</b>`,bg:'#f2c4cc',look:{skin:'#f4cfb0',hair:'#e8bf5c',st:'quiff',shirt:'#8b5a3c',wide:1}},
   {n:NAAM.rob,t:`${NAAM.rob} was <b>in kolom 3.</b>`,bg:'#9cc79a',look:{skin:'#eec19e',hair:'#7d7a78',st:'side',shirt:'#3c7a4e',older:1}},
   {n:NAAM.theo,t:`${NAAM.theo} was <b>onder ${NAAM.rob}.</b>`,bg:'#f2a063',look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#f3efe4',kid:1,dino:1}},
-  {n:NAAM.judith,t:`<b>Het slachtoffer.</b><br>${NAAM.judith} lag op het laatste vakje dat overbleef.`,bg:'#dd8a6f',look:{skin:'#f3c7a8',hair:'#a8432c',st:'bob',shirt:'#7a2f45',ring:'dot'},v:1}],
+  {n:NAAM.ting,kort:"TT",t:`<b>Het slachtoffer.</b><br>${NAAM.ting} lag op het laatste vakje dat overbleef.`,bg:'#b49ad6',look:{skin:'#efcfae',hair:'#2a1d1a',st:'long',shirt:'#e8e1f2'},v:1}],
  woorden:[
   {k:"onder",t:"in een lagere rij, niet per se in dezelfde ruimte",v:[[0, 0, 0], [0, 2, 0], [1, 1, 1]]}],
  regels:"<b>Regels:</b> elke persoon bevond zich in een andere rij en kolom. Je mag op de bank, het bankje, de stoelen en het kleed staan, maar niet op het aanrecht, het dressoir, de eettafel, de parasol, de plantenbak of de staande klok. De gearceerde vakjes buiten het huis tellen niet mee. De tuin is ook een ruimte. Wie alleen met het slachtoffer in dezelfde ruimte was, is de moordenaar.",
