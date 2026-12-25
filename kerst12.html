@@ -158,7 +158,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 /* ===================== NAMEN =====================
    Spelling van alle namen staat alleen hier. Pas je een naam aan, dan verandert
    hij overal: polaroids, aanwijzingen, plattegrond en uitslag. */
-const NAAM={rob:"Rob",judith:"Judith",lennart:"Lennart",theo:"Theo",ting:"Ting Ting",kelly:"Kelly"};
+const NAAM={rob:"Rob",judith:"Judith",lennart:"Lennard",theo:"Theo",ting:"Ting Ting",kelly:"Kelly"};
 
 /* ===================== ZAAKGEGEVENS =====================
    Alleen dit blok verschilt per zaak. Rijen en kolommen tellen vanaf 0.
@@ -176,7 +176,7 @@ const ZAAK={
  mensen:[
   {n:NAAM.rob,t:`${NAAM.rob} was <b>precies 4 kolommen rechts van de vrouw met het roodbruine haar.</b>`,bg:'#9cc79a',look:{skin:'#eec19e',hair:'#7d7a78',st:'side',shirt:'#3c7a4e',older:1}},
   {n:NAAM.judith,t:`${NAAM.judith} was <b>op dezelfde diagonaal als ${NAAM.rob}.</b>`,bg:'#dd8a6f',look:{skin:'#f3c7a8',hair:'#a8432c',st:'bob',shirt:'#7a2f45',ring:'dot'}},
-  {n:NAAM.lennart,t:`${NAAM.lennart} was <b>op dezelfde diagonaal als de man met het grijze haar.</b>`,bg:'#a3a64a',look:{skin:'#f1c8a4',hair:'#d9b45a',st:'short',shirt:'#27406b',glasses:'rect',beard:'#c9a24e'}},
+  {n:NAAM.lennart,t:`${NAAM.lennart} was <b>op dezelfde diagonaal als de man met het grijze haar.</b>`,bg:'#7fb3b3',look:{skin:'#f3c09a',hair:'#2c2b2e',st:'lok',shirt:'#437b80',jas:'#2d2e39'}},
   {n:NAAM.theo,t:`${NAAM.theo} was <b>in dezelfde ruimte als ${NAAM.judith}.</b>`,bg:'#f2a063',look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#f3efe4',kid:1,dino:1}},
   {n:NAAM.ting,t:`${NAAM.ting} was <b>precies 3 rijen boven ${NAAM.judith}.</b>`,bg:'#b49ad6',look:{skin:'#efcfae',hair:'#2a1d1a',st:'long',shirt:'#e8e1f2'}},
   {n:NAAM.kelly,t:`<b>Het slachtoffer.</b><br>${NAAM.kelly} lag op het laatste vakje dat overbleef.`,bg:'#f28f80',look:{skin:'#f4cdb0',hair:'#e3c26b',st:'side',tail:1,shirt:'#f3f0ea',ring:'gold'},v:1}],
@@ -219,6 +219,7 @@ function face(p,uid){
  if(L.st=='short')front=`<path d="M30 44 Q28 18 50 17 Q72 18 70 44 Q66 30 58 29 Q46 33 36 29 Q31 34 30 44Z" fill="${h}"/>`;
  if(L.st=='side')front=`<path d="M30 44 Q27 20 50 19 Q73 20 70 44 Q68 32 62 29 Q48 27 40 31 Q33 34 30 44Z" fill="${h}"/><path d="M33 31 Q44 24 60 27" stroke="${shade(h)}" stroke-width="2" fill="none"/>`;
  if(L.st=='quiff')front=`<path d="M30 44 Q27 22 44 14 Q52 10 60 15 Q73 20 70 44 Q67 31 58 29 Q46 31 36 30 Q31 35 30 44Z" fill="${h}"/>`;
+ if(L.st=='lok')front=`<path d="M29 47L28 39L25 37Q29 35 29 31L26 27Q32 27 34 23Q38 18 44 18L42 14Q48 18 54 17L60 18L59 13Q64 16 65 20L70 19Q67 21 70 25Q73 29 72 33L76 36Q72 36 72 40L71 47Q69 43 68 36L65 32L64 36Q62 32 59 29Q55 34 51 35L53 31Q47 36 41 37L43 33Q39 35 36 40L35 36Q31 41 29 47Z" fill="${h}"/><path d="M35 28Q41 22 49 24M54 24Q60 22 64 27" stroke="#55545a" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
  if(L.st=='long'||L.st=='bob')front=`<path d="M29 42 Q30 19 50 18 Q70 19 71 42 Q64 30 52 28 Q42 34 29 42Z" fill="${h}"/>`;
  const wr=L.older?`<path d="M38 58 q3 2 6 0 M56 58 q3 2 6 0" stroke="#b88a6c" stroke-width="1.2" fill="none"/>`:'';
  return `<rect width="100" height="100" fill="${p.bg}"/>${L.kid?'<g transform="translate(14 22) scale(.72)">':''}
@@ -238,6 +239,7 @@ function face(p,uid){
 }
 
 function xtra(L){let s='';
+ if(L.jas)s+=`<path d="M40 74Q50 84 60 74L58 100H42Z" fill="${L.jas}"/><path d="M43 74Q50 80 57 74L57 70H43Z" fill="${L.skin}"/><path d="M41 71L31 77L36 88L43 84L45 100M59 71L69 77L64 88L57 84L55 100" fill="${L.shirt}" stroke="${shade(L.shirt)}" stroke-width="1.6" stroke-linejoin="round"/>`;
  if(L.krul){const c=L.st=='long'?[[25,34],[21,46],[21,59],[23,72],[27,84],[75,34],[79,46],[79,59],[77,72],[73,84]]:[[26,34],[22,45],[23,57],[28,66],[74,34],[78,45],[77,57],[72,66]];
   s+=c.concat([[32,24],[42,18],[54,17],[66,22]]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7.5" fill="${L.hair}"/>`).join('')}
  if(L.band)s+=`<path d="M28 33 Q50 14 72 33 L70 26 Q50 7 30 26Z" fill="${L.band}" stroke="#3b2d30" stroke-width="1.5"/>`;
