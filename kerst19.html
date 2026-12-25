@@ -152,6 +152,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 <nav class="znav onder" id="nav-onder" aria-label="Vorige en volgende puzzel"></nav>
 <script src="zaken.js"></script>
 <script src="spel.js"></script>
+<script src="voorbeeld.js"></script>
 <script src="kerst.js"></script>
 <script src="kersttekening.js"></script>
 <script>
@@ -175,7 +176,7 @@ const ZAAK={
  deuren:[[1,1,'S'],[1,2,'E'],[1,3,'S'],[3,5,'S'],[5,2,'E']],
  mensen:[
   {n:NAAM.dionne,t:`${NAAM.dionne} was <b>precies 2 kolommen rechts van het jongetje met het dinoshirt.</b>`,bg:'#a9dcc3',look:{skin:'#e8b894',hair:'#3f2a20',st:'long',krul:1,shirt:'#f7f7f4',stip:1,band:'#f0c233'}},
-  {n:NAAM.patty,t:`${NAAM.patty} was <b>precies 2 kolommen rechts van de vrouw met de grote oorringen.</b>`,bg:'#c9b8e6',look:{skin:'#f6d3ba',hair:'#efe3b8',st:'short',shirt:'#4d5a78',lip:1,sjaal:1}},
+  {n:NAAM.patty,t:`${NAAM.patty} was <b>precies 2 kolommen rechts van de vrouw met het speldje in het haar.</b>`,bg:'#c9b8e6',look:{skin:'#f6d3ba',hair:'#efe3b8',st:'short',shirt:'#4d5a78',lip:1,sjaal:1}},
   {n:NAAM.niek,t:`${NAAM.niek} was <b>precies 3 rijen boven ${NAAM.theo}.</b> ${NAAM.niek} was <b>precies 3 kolommen links van ${NAAM.dionne}.</b>`,bg:'#a34a5c',look:{skin:'#efc6a3',hair:'#5a3b26',st:'quiff',shirt:'#26262b',zon:1}},
   {n:NAAM.theo,t:`${NAAM.theo} was <b>niet in dezelfde ruimte als ${NAAM.kelly}.</b>`,bg:'#f2a063',look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#f3efe4',kid:1,dino:1}},
   {n:NAAM.kelly,t:`${NAAM.kelly} was <b>onder het jongetje met het dinoshirt.</b>`,bg:'#f28f80',look:{skin:'#f4cdb0',hair:'#e3c26b',st:'side',tail:1,shirt:'#f3f0ea',ring:'gold'}},
@@ -213,6 +214,7 @@ const autoX=k=>auto&&Object.values(pos).some(p=>{const [a,b]=p.split(','),[r,c]=
 
 /* --- portret (voorlopige tekening) --- */
 function face(p,uid){
+ const vb=VB.gezicht(p.n);if(vb)return vb;
  const L=p.look,h=L.hair,s=L.skin;let back='',front='';
  if(L.st=='long')back=`<path d="M27 44 Q24 20 50 17 Q76 20 73 44 L77 92 L23 92 Z" fill="${h}"/>`;
  if(L.st=='bob')back=`<path d="M26 46 Q24 18 50 16 Q76 18 74 46 L76 68 Q66 72 60 66 L40 66 Q34 72 24 68 Z" fill="${h}"/>`;

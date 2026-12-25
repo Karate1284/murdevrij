@@ -152,6 +152,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 <nav class="znav onder" id="nav-onder" aria-label="Vorige en volgende puzzel"></nav>
 <script src="zaken.js"></script>
 <script src="spel.js"></script>
+<script src="voorbeeld.js"></script>
 <script src="kerst.js"></script>
 <script src="kersttekening.js"></script>
 <script>
@@ -211,6 +212,7 @@ const autoX=k=>auto&&Object.values(pos).some(p=>{const [a,b]=p.split(','),[r,c]=
 
 /* --- portret (voorlopige tekening) --- */
 function face(p,uid){
+ const vb=VB.gezicht(p.n);if(vb)return vb;
  const L=p.look,h=L.hair,s=L.skin;let back='',front='';
  if(L.st=='long')back=`<path d="M27 44 Q24 20 50 17 Q76 20 73 44 L77 92 L23 92 Z" fill="${h}"/>`;
  if(L.st=='bob')back=`<path d="M26 46 Q24 18 50 16 Q76 18 74 46 L76 68 Q66 72 60 66 L40 66 Q34 72 24 68 Z" fill="${h}"/>`;

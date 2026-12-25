@@ -149,6 +149,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 <nav class="znav onder" id="nav-onder" aria-label="Vorige en volgende puzzel"></nav>
 <script src="zaken.js"></script>
 <script src="spel.js"></script>
+<script src="voorbeeld.js"></script>
 <script>
 /* ===================== NAMEN =====================
    Spelling van alle namen staat alleen hier. Pas je een naam aan, dan verandert
@@ -171,7 +172,7 @@ const ZAAK={
  mensen:[
   {n:NAAM.michiel,t:`${NAAM.michiel} was <b>in dezelfde ruimte als ${NAAM.rintje}.</b>`,bg:'#d8c3a0',look:{skin:'#f1c4a0',hair:'#3a2a22',st:'short',shirt:'#6f8fb0',cap:'#8d9096',beard:'#3a2a22'}},
   {n:NAAM.sam,t:`${NAAM.sam} was <b>in kolom 4.</b>`,bg:'#f6bf98',look:{skin:'#f4cdb0',hair:'#7a4526',st:'bob',krul:1,shirt:'#d9a321',glasses:'round',mont:'#8a5a2b'}},
-  {n:NAAM.lennart,t:`${NAAM.lennart} was <b>in dezelfde ruimte als ${NAAM.rintje}.</b>`,bg:'#7fb3b3',look:{skin:'#f3c09a',hair:'#2c2b2e',st:'lok',shirt:'#437b80',jas:'#2d2e39'}},
+  {n:NAAM.lennart,t:`${NAAM.lennart} was <b>in dezelfde ruimte als ${NAAM.rintje}.</b>`,bg:'#7fb3b3',look:{skin:'#f3c09a',hair:'#2c2b2e',st:'short',shirt:'#437b80'}},
   {n:NAAM.kelly,t:`${NAAM.kelly} was <b>onder ${NAAM.lennart}.</b>`,bg:'#f28f80',look:{skin:'#f4cdb0',hair:'#e3c26b',st:'side',tail:1,shirt:'#f3f0ea',ring:'gold'}},
   {n:NAAM.rintje,t:`${NAAM.rintje} was <b>op het kleed.</b>`,bg:'#f2c4cc',look:{skin:'#f4cfb0',hair:'#e8bf5c',st:'quiff',shirt:'#8b5a3c',wide:1}},
   {n:NAAM.patty,t:`<b>Het slachtoffer.</b><br>${NAAM.patty} lag op het laatste vakje dat overbleef.`,bg:'#c9b8e6',look:{skin:'#f6d3ba',hair:'#efe3b8',st:'short',shirt:'#4d5a78',lip:1,sjaal:1},v:1}],
@@ -205,13 +206,13 @@ const autoX=k=>auto&&Object.values(pos).some(p=>{const [a,b]=p.split(','),[r,c]=
 
 /* --- portret (voorlopige tekening) --- */
 function face(p,uid){
+ const vb=VB.gezicht(p.n);if(vb)return vb;
  const L=p.look,h=L.hair,s=L.skin;let back='',front='';
  if(L.st=='long')back=`<path d="M27 44 Q24 20 50 17 Q76 20 73 44 L77 92 L23 92 Z" fill="${h}"/>`;
  if(L.st=='bob')back=`<path d="M26 46 Q24 18 50 16 Q76 18 74 46 L76 68 Q66 72 60 66 L40 66 Q34 72 24 68 Z" fill="${h}"/>`;
  if(L.st=='short')front=`<path d="M30 44 Q28 18 50 17 Q72 18 70 44 Q66 30 58 29 Q46 33 36 29 Q31 34 30 44Z" fill="${h}"/>`;
  if(L.st=='side')front=`<path d="M30 44 Q27 20 50 19 Q73 20 70 44 Q68 32 62 29 Q48 27 40 31 Q33 34 30 44Z" fill="${h}"/><path d="M33 31 Q44 24 60 27" stroke="${shade(h)}" stroke-width="2" fill="none"/>`;
  if(L.st=='quiff')front=`<path d="M30 44 Q27 22 44 14 Q52 10 60 15 Q73 20 70 44 Q67 31 58 29 Q46 31 36 30 Q31 35 30 44Z" fill="${h}"/>`;
- if(L.st=='lok')front=`<path d="M29 47L28 39L25 37Q29 35 29 31L26 27Q32 27 34 23Q38 18 44 18L42 14Q48 18 54 17L60 18L59 13Q64 16 65 20L70 19Q67 21 70 25Q73 29 72 33L76 36Q72 36 72 40L71 47Q69 43 68 36L65 32L64 36Q62 32 59 29Q55 34 51 35L53 31Q47 36 41 37L43 33Q39 35 36 40L35 36Q31 41 29 47Z" fill="${h}"/><path d="M35 28Q41 22 49 24M54 24Q60 22 64 27" stroke="#55545a" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
  if(L.st=='long'||L.st=='bob')front=`<path d="M29 42 Q30 19 50 18 Q70 19 71 42 Q64 30 52 28 Q42 34 29 42Z" fill="${h}"/>`;
  const wr=L.older?`<path d="M38 58 q3 2 6 0 M56 58 q3 2 6 0" stroke="#b88a6c" stroke-width="1.2" fill="none"/>`:'';
  return `<rect width="100" height="100" fill="${p.bg}"/>${L.kid?'<g transform="translate(14 22) scale(.72)">':''}
@@ -231,7 +232,6 @@ function face(p,uid){
 }
 
 function xtra(L){let s='';
- if(L.jas)s+=`<path d="M40 74Q50 84 60 74L58 100H42Z" fill="${L.jas}"/><path d="M43 74Q50 80 57 74L57 70H43Z" fill="${L.skin}"/><path d="M41 71L31 77L36 88L43 84L45 100M59 71L69 77L64 88L57 84L55 100" fill="${L.shirt}" stroke="${shade(L.shirt)}" stroke-width="1.6" stroke-linejoin="round"/>`;
  if(L.krul){const c=L.st=='long'?[[25,34],[21,46],[21,59],[23,72],[27,84],[75,34],[79,46],[79,59],[77,72],[73,84]]:[[26,34],[22,45],[23,57],[28,66],[74,34],[78,45],[77,57],[72,66]];
   s+=c.concat([[32,24],[42,18],[54,17],[66,22]]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7.5" fill="${L.hair}"/>`).join('')}
  if(L.band)s+=`<path d="M28 33 Q50 14 72 33 L70 26 Q50 7 30 26Z" fill="${L.band}" stroke="#3b2d30" stroke-width="1.5"/>`;
