@@ -1,8 +1,8 @@
 /* Personages en meubels, ongewijzigd uitgeknipt uit Marijns afbeeldingen van Zaak 3 (De klusdag) en Zaak 4 (Oudejaarsavond).
- Lennard en Kelly komen van hun eigen kaartjes (map kaartjes).
+ Lennard, Kelly, Patty en Niek komen van hun eigen kaartjes (map kaartjes).
    p-naam.png = portret, m-soort.png = meubel. Wat er niet in staat, houdt de oude tekening tot Marijn een afbeelding aanlevert. */
 window.VB=(()=>{
- const P={Marijn:'marijn',Michiel:'michiel',Rob:'rob',Theo:'theo',Judith:'judith','Ting Ting':'ting',Thomas:'thomas',Tymen:'tymen',Rintje:'rintje',Lennard:'lennard',Kelly:'kelly'};
+ const P={Marijn:'marijn',Michiel:'michiel',Rob:'rob',Theo:'theo',Judith:'judith','Ting Ting':'ting',Thomas:'thomas',Tymen:'tymen',Rintje:'rintje',Lennard:'lennard',Kelly:'kelly',Patty:'patty',Niek:'niek'};
  const M={}; // meubels staan nog niet op de site
  // soort op de pagina -> uitgeknipt meubel; barkrukken krijgen dezelfde stoel, want "een stoel" in de aanwijzingen telt ze mee
  const ZELFDE={barkruk:'stoel'};
