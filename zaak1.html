@@ -142,6 +142,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 <nav class="znav onder" id="nav-onder" aria-label="Vorige en volgende puzzel"></nav>
 <script src="zaken.js"></script>
 <script src="spel.js"></script>
+<script src="stem.js"></script>
 <script src="voorbeeld.js"></script>
 <script>
 /* ===================== ZAAKGEGEVENS =====================
@@ -183,6 +184,7 @@ const Z=ZAAK,N=Z.N,S=84,X0=46,Y0=46,END=X0+S*N,V=Z.mensen.findIndex(p=>p.v);
 const nummer=window.MURDEVRIJ?.zaken.find(z=>z.id==Z.id)?.puzzel??Z.nr;
 const $=id=>document.getElementById(id);
 document.title='Murdevrij: puzzel '+nummer;
+STEM.open('puzzel-'+String(window.MURDEVRIJ?.zaken.find(z=>z.id==Z.id)?.stem??nummer).padStart(2,'0'));
 $('ttl').textContent=nummer+'. '+Z.titel;$('sub').textContent=Z.sub;$('rules').innerHTML=Z.regels;
 const room=(r,c)=>Z.kaart[r][c];
 const at={};for(const d of Z.dingen)for(let i=0;i<(d.h||1);i++)for(let j=0;j<(d.w||1);j++)at[(d.r+i)+','+(d.c+j)]=d.t;
@@ -327,12 +329,12 @@ $('chk').addEventListener('click',()=>{
  const n=Object.keys(pos).length;
  if(n<M){v.innerHTML=`Je hebt pas ${n} van de ${M} personen geplaatst.`;return}
  const rs=new Set(),cs=new Set();for(const i in pos){const [r,c]=pos[i].split(',');rs.add(r);cs.add(c)}
- if(rs.size<M||cs.size<M){v.innerHTML='Er staan twee personen in dezelfde rij of kolom.';return}
+ if(rs.size<M||cs.size<M){v.innerHTML='Er staan twee personen in dezelfde rij of kolom.';STEM.fout();return}
  const wrong=Z.mensen.filter((p,i)=>pos[i]!=sol[2*i]+','+sol[2*i+1]).length;
- if(wrong){v.innerHTML=`Nog niet goed: ${wrong} van de ${M} personen ${wrong==1?'staat':'staan'} verkeerd. Lees de aanwijzingen nog eens.`;return}
+ if(wrong){v.innerHTML=`Nog niet goed: ${wrong} van de ${M} personen ${wrong==1?'staat':'staan'} verkeerd. Lees de aanwijzingen nog eens.`;STEM.fout();return}
  if(gok===''){v.innerHTML='Iedereen staat op de goede plek! Vul nu in wie de moordenaar is.';return}
- if(+gok!==dader){v.innerHTML=`Iedereen staat goed, maar ${Z.mensen[gok].n} is niet de moordenaar. Kijk wie er alleen met ${Z.mensen[V].n} was.`;return}
- v.className='verdict show win';SPEL.juich();
+ if(+gok!==dader){v.innerHTML=`Iedereen staat goed, maar ${Z.mensen[gok].n} is niet de moordenaar. Kijk wie er alleen met ${Z.mensen[V].n} was.`;STEM.fout(Z.mensen[gok].n);return}
+ v.className='verdict show win';SPEL.juich();STEM.goed(Z.mensen[dader].n,3200);
  try{const k=window.MURDEVRIJ?.opgelostSleutel||'murdevrij-opgelost',a=JSON.parse(localStorage.getItem(k))||[];if(!a.includes(Z.id)){a.push(Z.id);localStorage.setItem(k,JSON.stringify(a))}}catch(e){}
  v.innerHTML=`Opgelost! De moordenaar is <div class="big">${Z.mensen[dader].n}</div>${Z.mensen[dader].n} was als enige alleen met ${Z.mensen[V].n} in ${Z.kamerDader}.`;
 });

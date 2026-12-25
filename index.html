@@ -66,6 +66,7 @@ footer{text-align:center;color:var(--mute);font-size:15px;padding:0 20px 36px}
 <footer>Je voortgang blijft in deze browser bewaard.</footer>
 <script src="zaken.js"></script>
 <script src="spel.js"></script>
+<script src="stem.js"></script>
 <script src="kerst.js"></script>
 <script src="kersttekening.js"></script>
 <script>
@@ -88,6 +89,9 @@ const kies=kerst=>{toon(kerst);history.replaceState(null,'',kerst?'#kerst':locat
 $('tab-alle').addEventListener('click',()=>kies(false));$('tab-kerst').addEventListener('click',()=>kies(true));
 document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key!='ArrowLeft'&&e.key!='ArrowRight')return;const k=$('tab-alle').tabIndex==0;kies(k);$(k?'tab-kerst':'tab-alle').focus()});
 toon(/^#(kerst|ks\d+)$/.test(location.hash));
+// het welkom klinkt één keer per bezoek
+let gehoord=false;try{gehoord=sessionStorage.getItem('murdevrij-welkom')}catch(e){}
+if(!gehoord)STEM.open('welkom',()=>{try{sessionStorage.setItem('murdevrij-welkom','1')}catch(e){}});
 if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'center'});
 }
 </script>

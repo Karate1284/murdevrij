@@ -140,6 +140,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 </section>
 </div>
 <script src="voorbeeld.js"></script>
+<script src="stem.js"></script>
 <script>
 /* ===================== ZAAKGEGEVENS ===================== */
 const ZAAK={
@@ -310,10 +311,10 @@ $('stap').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  if(b.dataset.a=='verder')ga(stap+1);
  else if(b.dataset.a=='terug')ga(stap-1);
  else if(b.dataset.a=='opnieuw')ga(0);
- else if(+b.dataset.wie===Z.dader)ga(stap+1);
- else{const p=Z.mensen[b.dataset.wie],[r,c]=Z.sol[b.dataset.wie].split(',');fout=`${p.n} was in de ${Z.kamers[room(r,c)].n.toLowerCase()}, en daar lag Rob niet. Wie was er wel bij Rob?`;drawStap()}
+ else if(+b.dataset.wie===Z.dader){ga(stap+1);STEM.goed(Z.mensen[Z.dader].n)}
+ else{const p=Z.mensen[b.dataset.wie],[r,c]=Z.sol[b.dataset.wie].split(',');fout=`${p.n} was in de ${Z.kamers[room(r,c)].n.toLowerCase()}, en daar lag Rob niet. Wie was er wel bij Rob?`;drawStap();STEM.fout(p.n)}
 });
-drawGloss();ga(0);
+drawGloss();ga(0);STEM.open('puzzel-oefen');
 }
 </script>
 <script src="scherm.js"></script>
