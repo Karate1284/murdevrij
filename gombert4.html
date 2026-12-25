@@ -171,20 +171,22 @@ const ZAAK={
  ramen:[[0,0,'W'],[0,3,'N'],[0,6,'N'],[1,6,'E'],[2,6,'E'],[4,0,'W']],
  deuren:[[1,3,'E'],[2,0,'S'],[2,3,'S'],[2,4,'S'],[4,0,'S'],[4,2,'E'],[4,3,'S']],
  mensen:[
-  {n:NAAM.kelly,t:`${NAAM.kelly} was <b>in kolom 5.</b>`,bg:'#f28f80',look:{skin:'#f4cdb0',hair:'#e3c26b',st:'side',tail:1,shirt:'#f3f0ea',ring:'gold'}},
-  {n:NAAM.ting,kort:'TT',t:`${NAAM.ting} was <b>rechts van ${NAAM.rintje}.</b>`,bg:'#b49ad6',look:{skin:'#efcfae',hair:'#2a1d1a',st:'long',shirt:'#e8e1f2'}},
-  {n:NAAM.theo,kort:'Th',t:`${NAAM.theo} was <b>onder ${NAAM.marijn}.</b>`,bg:'#f2a063',look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#f3efe4',kid:1,dino:1}},
-  {n:NAAM.marijn,t:`${NAAM.marijn} was <b>precies twee kolommen rechts van ${NAAM.ting}.</b>`,bg:'#8fb3d9',look:{skin:'#f4c9a6',hair:'#d9822b',st:'short',shirt:'#3f6fb5'}},
-  {n:NAAM.rob,t:`${NAAM.rob} was <b>in dezelfde ruimte als ${NAAM.ting}.</b>`,bg:'#9cc79a',look:{skin:'#eec19e',hair:'#7d7a78',st:'side',shirt:'#3c7a4e',older:1}},
-  {n:NAAM.rintje,t:`${NAAM.rintje} was <b>precies drie rijen onder ${NAAM.kelly}.</b>`,bg:'#f2c4cc',look:{skin:'#f4cfb0',hair:'#e8bf5c',st:'quiff',shirt:'#8b5a3c',wide:1}},
-  {n:NAAM.lennart,t:`<b>Het slachtoffer.</b><br>${NAAM.lennart} lag <b>precies één kolom rechts van ${NAAM.ting}.</b>`,bg:'#7fb3b3',look:{skin:'#f3c09a',hair:'#2c2b2e',st:'short',shirt:'#437b80'},v:1}],
+  {n:NAAM.kelly,t:`${NAAM.kelly} zat <b>op een stoel.</b> ${NAAM.kelly} was <b>alleen in een ruimte.</b>`,bg:'#f28f80',look:{skin:'#f4cdb0',hair:'#e3c26b',st:'side',tail:1,shirt:'#f3f0ea',ring:'gold'}},
+  {n:NAAM.ting,kort:'TT',t:`${NAAM.ting} was <b>in kolom 2.</b>`,bg:'#b49ad6',look:{skin:'#efcfae',hair:'#2a1d1a',st:'long',shirt:'#e8e1f2'}},
+  {n:NAAM.theo,kort:'Th',t:`${NAAM.theo} was <b>in de logeerkamer.</b>`,bg:'#f2a063',look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#f3efe4',kid:1,dino:1}},
+  {n:NAAM.marijn,t:`${NAAM.marijn} was <b>links van de vrouw met het speldje in het haar.</b> ${NAAM.marijn} was <b>in een hoek van een ruimte.</b>`,bg:'#8fb3d9',look:{skin:'#f4c9a6',hair:'#d9822b',st:'short',shirt:'#3f6fb5'}},
+  {n:NAAM.rob,t:`${NAAM.rob} was <b>in dezelfde ruimte als de vrouw met het lange zwarte haar.</b>`,bg:'#9cc79a',look:{skin:'#eec19e',hair:'#7d7a78',st:'side',shirt:'#3c7a4e',older:1}},
+  {n:NAAM.rintje,t:`${NAAM.rintje} was <b>de enige persoon bij een raam.</b>`,bg:'#f2c4cc',look:{skin:'#f4cfb0',hair:'#e8bf5c',st:'quiff',shirt:'#8b5a3c',wide:1}},
+  {n:NAAM.lennart,t:`<b>Het slachtoffer.</b><br>${NAAM.lennart} lag op het laatste vakje dat overbleef.`,bg:'#7fb3b3',look:{skin:'#f3c09a',hair:'#2c2b2e',st:'short',shirt:'#437b80'},v:1}],
  woorden:[
-  {k:'rij en kolom',t:'de nummers staan boven en links van de plattegrond',v:[[0, 0, 0], [0, 1, 0], [0, 0, 0]]},
-  {k:'rechts van',t:"in een kolom verder naar rechts, niet per se in dezelfde ruimte",v:[[0, 0, 1], [0, 2, 1], [0, 0, 1]]},
-  {k:'onder',t:"in een lagere rij, niet per se in dezelfde ruimte",v:[[0, 0, 0], [0, 2, 0], [1, 1, 1]]},
-  {k:'precies N kolommen',t:'twee kolommen verderop, in welke rij dan ook (ook: drie kolommen, of links)',v:[[2, 0, 1], [0, 0, 0], [0, 0, 0]]},
-  {k:'in dezelfde ruimte als',t:'ergens in de ruimte waar die persoon ook is',v:[[1, 1, 1], [1, 2, 1], [1, 1, 1]]},
-  {k:'precies N rijen',t:'twee rijen lager dan die persoon, in welke kolom dan ook (ook: drie rijen, of boven)',v:[[0, 2, 0], [0, 0, 0], [0, 1, 0]]}],
+  {k:"bij een raam",t:"op een vakje dat aan een raam grenst"},
+  {k:"hoek",t:"waar twee muren van een ruimte samenkomen. Een doorgang telt als muur"},
+  {k:"rij en kolom",t:"de nummers staan boven en links van de plattegrond"},
+  {k:"links van",t:"in een kolom verder naar links, niet per se in dezelfde ruimte",v:[[1, 0, 0], [1, 2, 0], [1, 0, 0]]},
+  {k:"in dezelfde ruimte als",t:"ergens in de ruimte waar die persoon ook is"},
+  {k:"alleen",t:"er was niemand anders in de ruimte, ook het slachtoffer niet"},
+  {k:"de enige persoon",t:"dat gold voor niemand anders, ook niet voor het slachtoffer"},
+  {k:"kenmerk",t:"iemand wordt omschreven, bijvoorbeeld 'de vrouw met het speldje in het haar'. Kijk op de foto wie dat is"}],
  regels:'<b>Regels:</b> elke persoon bevond zich in een andere rij en kolom. Je mag op de bank, het bed, het kleed, de loungebank, de slaapbank en de stoelen staan, maar niet op het aanrecht, het bureau, de eettafel, het fietsenrek, de kledingkast, de plant, de plantenbak of de tv. De gearceerde vakjes buiten het huis tellen niet mee. De tuin is ook een ruimte. Wie alleen met het slachtoffer in dezelfde ruimte was, is de moordenaar.',
  sol:'WzEsNCw2LDEsMyw1LDIsMyw1LDYsNCwwLDAsMl0=',dader:'Mw==',
  kamerDader:'de woonkamer'};
@@ -333,10 +335,10 @@ function drawCast(){
  <div class="bub">${p.t}</div></button>`).join('');
 }
 function drawGloss(){
- $('gloss').innerHTML=Z.woorden.map(g=>{let s='';g.v.forEach((row,r)=>row.forEach((v,c)=>{const x=1+c*20,y=1+r*20;
+ $('gloss').innerHTML=Z.woorden.map(g=>{let s='';(g.v||[]).forEach((row,r)=>row.forEach((v,c)=>{const x=1+c*20,y=1+r*20;
   s+=`<rect x="${x}" y="${y}" width="20" height="20" fill="${v==2?'#e6d6c0':'#fff'}" stroke="#8d8189"/>`;
   if(v==1)s+=`<path d="M${x+5} ${y+10}l4 4l7-8" stroke="#3d8a4f" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}));
-  return`<div class="gb"><div><h3>${g.k}</h3><p>${g.t}</p></div><svg viewBox="0 0 62 62" aria-hidden="true">${s}</svg></div>`}).join('');
+  return`<div class="gb"><div><h3>${g.k}</h3><p>${g.t}</p></div>${s?`<svg viewBox="0 0 62 62" aria-hidden="true">${s}</svg>`:''}</div>`}).join('');
 }
 function drawWho(){
  $('who').innerHTML='<option value="">kies...</option>'+Z.mensen.map((p,i)=>p.v?'':`<option value="${i}"${String(gok)===String(i)?' selected':''}>${p.n}</option>`).join('');
