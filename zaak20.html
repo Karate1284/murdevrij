@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Murdevrij: puzzel 43</title>
-<meta name="claude:search" content="Familie-Murdoku, puzzel 43: De paasbrunch (De Oker). Een moordmysterie als logische puzzel op een plattegrond van 7 bij 7. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
+<title>Murdevrij: puzzel 39</title>
+<meta name="claude:search" content="Familie-Murdoku, puzzel 39: De paasbrunch (De Oker). Een moordmysterie als logische puzzel op een plattegrond van 7 bij 7. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
 <link rel="stylesheet" href="lettertypen.css">
 <style>
 /* ===== Murdevrij huisstijl (zie STIJL.md) ===== */
@@ -154,7 +154,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 /* ===================== NAMEN =====================
    Spelling van alle namen staat alleen hier. Pas je een naam aan, dan verandert
    hij overal: polaroids, aanwijzingen, plattegrond en uitslag. */
-const NAAM={rob:"Rob",judith:"Judith",patty:"Patty",rintje:"Rintje",thomas:"Thomas",theo:"Theo",tymen:"Tymen"};
+const NAAM={rob:"Rob",judith:"Judith",patty:"Patty",janpeter:"Jan Peter",thomas:"Thomas",theo:"Theo",tymen:"Tymen"};
 
 /* ===================== ZAAKGEGEVENS =====================
    Alleen dit blok verschilt per zaak. Rijen en kolommen tellen vanaf 0.
@@ -172,8 +172,8 @@ const ZAAK={
  mensen:[
   {n:NAAM.rob,t:`${NAAM.rob} was <b>boven de vrouw met het roodbruine haar.</b>`,bg:'#9cc79a',look:{skin:'#eec19e',hair:'#7d7a78',st:'side',shirt:'#3c7a4e',older:1}},
   {n:NAAM.judith,t:`${NAAM.judith} was <b>precies 2 kolommen rechts van de man in het okergele shirt.</b> ${NAAM.judith} was <b>precies 2 rijen boven ${NAAM.tymen}.</b>`,bg:'#dd8a6f',look:{skin:'#f3c7a8',hair:'#a8432c',st:'bob',shirt:'#7a2f45',ring:'dot'}},
-  {n:NAAM.patty,t:`${NAAM.patty} was <b>precies 6 kolommen rechts van ${NAAM.rintje}.</b>`,bg:'#c9b8e6',look:{skin:'#f6d3ba',hair:'#efe3b8',st:'short',shirt:'#4d5a78',lip:1,sjaal:1}},
-  {n:NAAM.rintje,t:`${NAAM.rintje} was <b>niet in dezelfde ruimte als ${NAAM.tymen}.</b>`,bg:'#f2c4cc',look:{skin:'#f4cfb0',hair:'#e8bf5c',st:'quiff',shirt:'#8b5a3c',wide:1}},
+  {n:NAAM.patty,t:`${NAAM.patty} was <b>precies 6 kolommen rechts van ${NAAM.janpeter}.</b>`,bg:'#c9b8e6',look:{skin:'#f6d3ba',hair:'#efe3b8',st:'short',shirt:'#4d5a78',lip:1,sjaal:1}},
+  {n:NAAM.janpeter,kort:"JP",t:`${NAAM.janpeter} was <b>niet in dezelfde ruimte als ${NAAM.tymen}.</b>`,bg:'#cfc8bb',look:{}},
   {n:NAAM.thomas,kort:"Tho",t:`${NAAM.thomas} was <b>op dezelfde diagonaal als ${NAAM.judith}.</b>`,bg:'#e6bf55',look:{skin:'#e7b48e',hair:'#2f2320',st:'short',shirt:'#c98a1c'}},
   {n:NAAM.theo,kort:"The",t:`${NAAM.theo} was <b>precies 4 kolommen rechts van ${NAAM.rob}.</b> ${NAAM.theo} was <b>niet in dezelfde ruimte als het jongetje met de rode pet.</b>`,bg:'#f2a063',look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#f3efe4',kid:1,dino:1}},
   {n:NAAM.tymen,t:`<b>Het slachtoffer.</b><br>${NAAM.tymen} lag op het laatste vakje dat overbleef.`,bg:'#6fcfcb',look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#3f9a5a',kid:1,cap:'#c8453e'},v:1}],

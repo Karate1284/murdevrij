@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Murdevrij: puzzel 5</title>
-<meta name="claude:search" content="Familie-Murdoku, puzzel 5: De zondagse brunch (De Oker). Een moordmysterie als logische puzzel op een plattegrond van 4 bij 4. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
+<title>Murdevrij: puzzel 4</title>
+<meta name="claude:search" content="Familie-Murdoku, puzzel 4: De zondagse brunch (De Oker). Een moordmysterie als logische puzzel op een plattegrond van 4 bij 4. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
 <link rel="stylesheet" href="lettertypen.css">
 <style>
 /* ===== Murdevrij huisstijl (zie STIJL.md) ===== */
@@ -154,7 +154,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 /* ===================== NAMEN =====================
    Spelling van alle namen staat alleen hier. Pas je een naam aan, dan verandert
    hij overal: polaroids, aanwijzingen, plattegrond en uitslag. */
-const NAAM={rob:"Rob",judith:"Judith",thomas:"Thomas",rintje:"Rintje"};
+const NAAM={rob:"Rob",judith:"Judith",janpeter:"Jan Peter",rintje:"Rintje"};
 
 /* ===================== ZAAKGEGEVENS =====================
    Alleen dit blok verschilt per zaak. Rijen en kolommen tellen vanaf 0.
@@ -172,7 +172,7 @@ const ZAAK={
  mensen:[
   {n:NAAM.rob,t:`${NAAM.rob} was <b>naast de koelkast.</b>`,bg:'#9cc79a',look:{skin:'#eec19e',hair:'#7d7a78',st:'side',shirt:'#3c7a4e',older:1}},
   {n:NAAM.judith,t:`${NAAM.judith} was <b>bij een raam.</b>`,bg:'#dd8a6f',look:{skin:'#f3c7a8',hair:'#a8432c',st:'bob',shirt:'#7a2f45',ring:'dot'}},
-  {n:NAAM.thomas,t:`${NAAM.thomas} zat <b>op de hoekbank.</b>`,bg:'#e6bf55',look:{skin:'#e7b48e',hair:'#2f2320',st:'short',shirt:'#c98a1c'}},
+  {n:NAAM.janpeter,kort:"JP",t:`${NAAM.janpeter} zat <b>op de hoekbank.</b>`,bg:'#cfc8bb',look:{}},
   {n:NAAM.rintje,t:`<b>Het slachtoffer.</b><br>${NAAM.rintje} lag op het laatste vakje dat overbleef.`,bg:'#f2c4cc',look:{skin:'#f4cfb0',hair:'#e8bf5c',st:'quiff',shirt:'#8b5a3c',wide:1},v:1}],
  woorden:[
   {k:"naast",t:"direct boven, onder, links of rechts en in dezelfde ruimte",v:[[0, 1, 0], [1, 2, 1], [0, 1, 0]]},

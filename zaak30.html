@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Murdevrij: puzzel 21</title>
-<meta name="claude:search" content="Familie-Murdoku, puzzel 21: Het kinderfeestje (Barentszstraat). Een moordmysterie als logische puzzel op een plattegrond van 5 bij 5. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
+<title>Murdevrij: puzzel 19</title>
+<meta name="claude:search" content="Familie-Murdoku, puzzel 19: Het kinderfeestje (Barentszstraat). Een moordmysterie als logische puzzel op een plattegrond van 5 bij 5. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
 <link rel="stylesheet" href="lettertypen.css">
 <style>
 /* ===== Murdevrij huisstijl (zie STIJL.md) ===== */
@@ -154,7 +154,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 /* ===================== NAMEN =====================
    Spelling van alle namen staat alleen hier. Pas je een naam aan, dan verandert
    hij overal: polaroids, aanwijzingen, plattegrond en uitslag. */
-const NAAM={dionne:"Dionne",thomas:"Thomas",ting:"Ting Ting",tymen:"Tymen",peter:"Peter"};
+const NAAM={dionne:"Dionne",thomas:"Thomas",ting:"Ting Ting",tymen:"Tymen",janpeter:"Jan Peter"};
 
 /* ===================== ZAAKGEGEVENS =====================
    Alleen dit blok verschilt per zaak. Rijen en kolommen tellen vanaf 0.
@@ -170,11 +170,11 @@ const ZAAK={
  ramen:[[1,4,'N'],[2,4,'E'],[4,0,'W'],[4,2,'S'],[4,4,'E']],
  deuren:[[1,1,'S'],[3,4,'S']],
  mensen:[
-  {n:NAAM.dionne,t:`${NAAM.dionne} was <b>boven ${NAAM.peter}.</b>`,bg:'#a9dcc3',look:{skin:'#e8b894',hair:'#3f2a20',st:'long',krul:1,shirt:'#f7f7f4',stip:1,band:'#f0c233'}},
+  {n:NAAM.dionne,t:`${NAAM.dionne} was <b>boven ${NAAM.janpeter}.</b>`,bg:'#a9dcc3',look:{skin:'#e8b894',hair:'#3f2a20',st:'long',krul:1,shirt:'#f7f7f4',stip:1,band:'#f0c233'}},
   {n:NAAM.thomas,t:`${NAAM.thomas} zat <b>op de bank.</b>`,bg:'#e6bf55',look:{skin:'#e7b48e',hair:'#2f2320',st:'short',shirt:'#c98a1c'}},
   {n:NAAM.ting,kort:"TT",t:`${NAAM.ting} was <b>in kolom 3.</b>`,bg:'#b49ad6',look:{skin:'#efcfae',hair:'#2a1d1a',st:'long',shirt:'#e8e1f2'}},
   {n:NAAM.tymen,t:`${NAAM.tymen} was <b>in dezelfde ruimte als ${NAAM.thomas}.</b>`,bg:'#6fcfcb',look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#3f9a5a',kid:1,cap:'#c8453e'}},
-  {n:NAAM.peter,t:`<b>Het slachtoffer.</b><br>${NAAM.peter} lag op het laatste vakje dat overbleef.`,bg:'#94a5b2',look:{skin:'#ecc4a2',hair:'#b9b9bd',st:'short',shirt:'#2c3f5f',glasses:'round',older:1},v:1}],
+  {n:NAAM.janpeter,kort:"JP",t:`<b>Het slachtoffer.</b><br>${NAAM.janpeter} lag op het laatste vakje dat overbleef.`,bg:'#cfc8bb',look:{},v:1}],
  woorden:[
   {k:"boven",t:"in een hogere rij, niet per se in dezelfde ruimte",v:[[1, 1, 1], [0, 2, 0], [0, 0, 0]]},
   {k:"in dezelfde ruimte als",t:"ergens in de ruimte waar die persoon ook is"}],

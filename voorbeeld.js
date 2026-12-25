@@ -12,7 +12,8 @@ window.VB=(()=>{
   Object.values(P).map(p=>`<symbol id="${id('p-'+p)}" viewBox="0 0 100 100"><image href="p-${p}.png" width="100" height="100"/></symbol>`).join('')}${
   Object.entries(M).map(([m,[w,h]])=>`<symbol id="${id('m-'+m)}" viewBox="0 0 ${w} ${h}"><image href="m-${m}.png" width="${w}" height="${h}"/></symbol>`).join('')}</svg>`);
  return{
-  gezicht:n=>P[n]?`<use href="#${id('p-'+P[n])}" width="100" height="100"/>`:'',
+  // Jan Peter heeft nog geen kaartje: een neutraal silhouet, tot p-janpeter.png er is en hierboven in P staat
+  gezicht:n=>n=='Jan Peter'&&!P[n]?'<circle cx="50" cy="42" r="19" fill="#8f887c"/><path d="M14 100c0-24 15-35 36-35s36 11 36 35z" fill="#8f887c"/>':P[n]?`<use href="#${id('p-'+P[n])}" width="100" height="100"/>`:'',
   meubel(t,x,y,w,h,v){
    let m=ZELFDE[t]||t;
    if(t=='tafel')m=w>h?'feesttafel':'eettafel';                 // zaak 3 en 4

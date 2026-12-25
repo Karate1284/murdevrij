@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Murdevrij: puzzel 13</title>
-<meta name="claude:search" content="Familie-Murdoku, puzzel 13: De regenachtige middag (Tiny house). Een moordmysterie als logische puzzel op een plattegrond van 5 bij 5. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
+<title>Murdevrij: puzzel 12</title>
+<meta name="claude:search" content="Familie-Murdoku, puzzel 12: De regenachtige middag (Tiny house). Een moordmysterie als logische puzzel op een plattegrond van 5 bij 5. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
 <link rel="stylesheet" href="lettertypen.css">
 <style>
 /* ===== Murdevrij huisstijl (zie STIJL.md) ===== */
@@ -154,7 +154,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 /* ===================== NAMEN =====================
    Spelling van alle namen staat alleen hier. Pas je een naam aan, dan verandert
    hij overal: polaroids, aanwijzingen, plattegrond en uitslag. */
-const NAAM={karen:"Karen",sam:"Sam",michiel:"Michiel",rintje:"Rintje",kelly:"Kelly"};
+const NAAM={karen:"Karen",sam:"Sam",michiel:"Michiel",janpeter:"Jan Peter",kelly:"Kelly"};
 
 /* ===================== ZAAKGEGEVENS =====================
    Alleen dit blok verschilt per zaak. Rijen en kolommen tellen vanaf 0.
@@ -173,7 +173,7 @@ const ZAAK={
   {n:NAAM.karen,t:`${NAAM.karen} was <b>naast de plant.</b>`,bg:'#efe08a',look:{skin:'#f3cbaa',hair:'#c9a76b',st:'bob',shirt:'#2f8f8a'}},
   {n:NAAM.sam,t:`${NAAM.sam} was <b>bij een raam.</b>`,bg:'#f6bf98',look:{skin:'#f4cdb0',hair:'#7a4526',st:'bob',krul:1,shirt:'#d9a321',glasses:'round',mont:'#8a5a2b'}},
   {n:NAAM.michiel,t:`${NAAM.michiel} zat <b>op de stoel.</b>`,bg:'#d8c3a0',look:{skin:'#f1c4a0',hair:'#3a2a22',st:'short',shirt:'#6f8fb0',cap:'#8d9096',beard:'#3a2a22'}},
-  {n:NAAM.rintje,t:`${NAAM.rintje} was <b>naast de tv.</b>`,bg:'#f2c4cc',look:{skin:'#f4cfb0',hair:'#e8bf5c',st:'quiff',shirt:'#8b5a3c',wide:1}},
+  {n:NAAM.janpeter,kort:"JP",t:`${NAAM.janpeter} was <b>naast de tv.</b>`,bg:'#cfc8bb',look:{}},
   {n:NAAM.kelly,t:`<b>Het slachtoffer.</b><br>${NAAM.kelly} lag op het laatste vakje dat overbleef.`,bg:'#f28f80',look:{skin:'#f4cdb0',hair:'#e3c26b',st:'side',tail:1,shirt:'#f3f0ea',ring:'gold'},v:1}],
  woorden:[
   {k:"naast",t:"direct boven, onder, links of rechts en in dezelfde ruimte",v:[[0, 1, 0], [1, 2, 1], [0, 1, 0]]},

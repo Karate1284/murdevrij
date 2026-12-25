@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Murdevrij: puzzel 37</title>
-<meta name="claude:search" content="Familie-Murdoku, puzzel 37: De grote klusdag (Tiny house). Een moordmysterie als logische puzzel op een plattegrond van 6 bij 6. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
+<title>Murdevrij: puzzel 34</title>
+<meta name="claude:search" content="Familie-Murdoku, puzzel 34: De grote klusdag (Tiny house). Een moordmysterie als logische puzzel op een plattegrond van 6 bij 6. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
 <link rel="stylesheet" href="lettertypen.css">
 <style>
 /* ===== Murdevrij huisstijl (zie STIJL.md) ===== */
@@ -154,7 +154,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 /* ===================== NAMEN =====================
    Spelling van alle namen staat alleen hier. Pas je een naam aan, dan verandert
    hij overal: polaroids, aanwijzingen, plattegrond en uitslag. */
-const NAAM={karen:"Karen",michiel:"Michiel",rob:"Rob",thomas:"Thomas",lennart:"Lennard",marijn:"Marijn"};
+const NAAM={karen:"Karen",michiel:"Michiel",rob:"Rob",janpeter:"Jan Peter",lennart:"Lennard",marijn:"Marijn"};
 
 /* ===================== ZAAKGEGEVENS =====================
    Alleen dit blok verschilt per zaak. Rijen en kolommen tellen vanaf 0.
@@ -173,7 +173,7 @@ const ZAAK={
   {n:NAAM.karen,t:`${NAAM.karen} was <b>precies 2 rijen onder de man met het grijze haar.</b> ${NAAM.karen} zat <b>op de bank.</b>`,bg:'#efe08a',look:{skin:'#f3cbaa',hair:'#c9a76b',st:'bob',shirt:'#2f8f8a'}},
   {n:NAAM.michiel,t:`${NAAM.michiel} was <b>precies 2 kolommen links van ${NAAM.marijn}.</b>`,bg:'#d8c3a0',look:{skin:'#f1c4a0',hair:'#3a2a22',st:'short',shirt:'#6f8fb0',cap:'#8d9096',beard:'#3a2a22'}},
   {n:NAAM.rob,t:`${NAAM.rob} was <b>in een ruimte met minstens 2 personen.</b>`,bg:'#9cc79a',look:{skin:'#eec19e',hair:'#7d7a78',st:'side',shirt:'#3c7a4e',older:1}},
-  {n:NAAM.thomas,t:`${NAAM.thomas} was <b>precies 5 kolommen links van de man met het rode haar.</b>`,bg:'#e6bf55',look:{skin:'#e7b48e',hair:'#2f2320',st:'short',shirt:'#c98a1c'}},
+  {n:NAAM.janpeter,kort:"JP",t:`${NAAM.janpeter} was <b>precies 5 kolommen links van de man met het rode haar.</b>`,bg:'#cfc8bb',look:{}},
   {n:NAAM.lennart,t:`${NAAM.lennart} was <b>op dezelfde diagonaal als ${NAAM.marijn}.</b>`,bg:'#7fb3b3',look:{skin:'#f3c09a',hair:'#2c2b2e',st:'short',shirt:'#437b80'}},
   {n:NAAM.marijn,t:`<b>Het slachtoffer.</b><br>${NAAM.marijn} lag op het laatste vakje dat overbleef.`,bg:'#8fb3d9',look:{skin:'#f4c9a6',hair:'#d9822b',st:'short',shirt:'#3f6fb5'},v:1}],
  woorden:[

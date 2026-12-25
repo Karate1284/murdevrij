@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Murdevrij: puzzel 11</title>
-<meta name="claude:search" content="Familie-Murdoku, puzzel 11: Het eerste bezoek (Tiny house). Een moordmysterie als logische puzzel op een plattegrond van 4 bij 4. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
+<title>Murdevrij: puzzel 10</title>
+<meta name="claude:search" content="Familie-Murdoku, puzzel 10: Het eerste bezoek (Tiny house). Een moordmysterie als logische puzzel op een plattegrond van 4 bij 4. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
 <link rel="stylesheet" href="lettertypen.css">
 <style>
 /* ===== Murdevrij huisstijl (zie STIJL.md) ===== */
@@ -154,7 +154,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 /* ===================== NAMEN =====================
    Spelling van alle namen staat alleen hier. Pas je een naam aan, dan verandert
    hij overal: polaroids, aanwijzingen, plattegrond en uitslag. */
-const NAAM={karen:"Karen",marijn:"Marijn",judith:"Judith",rob:"Rob"};
+const NAAM={karen:"Karen",janpeter:"Jan Peter",judith:"Judith",rob:"Rob"};
 
 /* ===================== ZAAKGEGEVENS =====================
    Alleen dit blok verschilt per zaak. Rijen en kolommen tellen vanaf 0.
@@ -171,7 +171,7 @@ const ZAAK={
  deuren:[[1,3,'S'],[2,1,'E']],
  mensen:[
   {n:NAAM.karen,t:`${NAAM.karen} was <b>op het kleed.</b>`,bg:'#efe08a',look:{skin:'#f3cbaa',hair:'#c9a76b',st:'bob',shirt:'#2f8f8a'}},
-  {n:NAAM.marijn,t:`${NAAM.marijn} was <b>naast het aanrecht.</b>`,bg:'#8fb3d9',look:{skin:'#f4c9a6',hair:'#d9822b',st:'short',shirt:'#3f6fb5'}},
+  {n:NAAM.janpeter,kort:"JP",t:`${NAAM.janpeter} was <b>naast het aanrecht.</b>`,bg:'#cfc8bb',look:{}},
   {n:NAAM.judith,t:`${NAAM.judith} was <b>naast de plantenbak.</b>`,bg:'#dd8a6f',look:{skin:'#f3c7a8',hair:'#a8432c',st:'bob',shirt:'#7a2f45',ring:'dot'}},
   {n:NAAM.rob,t:`<b>Het slachtoffer.</b><br>${NAAM.rob} lag op het laatste vakje dat overbleef.`,bg:'#9cc79a',look:{skin:'#eec19e',hair:'#7d7a78',st:'side',shirt:'#3c7a4e',older:1},v:1}],
  woorden:[

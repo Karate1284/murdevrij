@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Murdevrij: puzzel 31</title>
-<meta name="claude:search" content="Familie-Murdoku, puzzel 31: Sinterklaasavond (De Oker). Een moordmysterie als logische puzzel op een plattegrond van 6 bij 6. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
+<title>Murdevrij: puzzel 28</title>
+<meta name="claude:search" content="Familie-Murdoku, puzzel 28: Sinterklaasavond (De Oker). Een moordmysterie als logische puzzel op een plattegrond van 6 bij 6. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
 <link rel="stylesheet" href="lettertypen.css">
 <style>
 /* ===== Murdevrij huisstijl (zie STIJL.md) ===== */
@@ -154,7 +154,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 /* ===================== NAMEN =====================
    Spelling van alle namen staat alleen hier. Pas je een naam aan, dan verandert
    hij overal: polaroids, aanwijzingen, plattegrond en uitslag. */
-const NAAM={rob:"Rob",judith:"Judith",marijn:"Marijn",ting:"Ting Ting",theo:"Theo",sam:"Sam"};
+const NAAM={rob:"Rob",judith:"Judith",janpeter:"Jan Peter",ting:"Ting Ting",theo:"Theo",sam:"Sam"};
 
 /* ===================== ZAAKGEGEVENS =====================
    Alleen dit blok verschilt per zaak. Rijen en kolommen tellen vanaf 0.
@@ -172,9 +172,9 @@ const ZAAK={
  mensen:[
   {n:NAAM.rob,t:`${NAAM.rob} was <b>links van ${NAAM.judith}.</b> ${NAAM.rob} was <b>naast de koelkast.</b>`,bg:'#9cc79a',look:{skin:'#eec19e',hair:'#7d7a78',st:'side',shirt:'#3c7a4e',older:1}},
   {n:NAAM.judith,t:`${NAAM.judith} was <b>precies 2 rijen onder ${NAAM.ting}.</b>`,bg:'#dd8a6f',look:{skin:'#f3c7a8',hair:'#a8432c',st:'bob',shirt:'#7a2f45',ring:'dot'}},
-  {n:NAAM.marijn,t:`${NAAM.marijn} was <b>precies 5 kolommen rechts van het jongetje met het dinoshirt.</b>`,bg:'#8fb3d9',look:{skin:'#f4c9a6',hair:'#d9822b',st:'short',shirt:'#3f6fb5'}},
+  {n:NAAM.janpeter,kort:"JP",t:`${NAAM.janpeter} was <b>precies 5 kolommen rechts van het jongetje met het dinoshirt.</b>`,bg:'#cfc8bb',look:{}},
   {n:NAAM.ting,kort:"TT",t:`${NAAM.ting} was <b>op dezelfde diagonaal als het jongetje met het dinoshirt.</b>`,bg:'#b49ad6',look:{skin:'#efcfae',hair:'#2a1d1a',st:'long',shirt:'#e8e1f2'}},
-  {n:NAAM.theo,t:`${NAAM.theo} was <b>precies 5 rijen onder ${NAAM.marijn}.</b>`,bg:'#f2a063',look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#f3efe4',kid:1,dino:1}},
+  {n:NAAM.theo,t:`${NAAM.theo} was <b>precies 5 rijen onder ${NAAM.janpeter}.</b>`,bg:'#f2a063',look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#f3efe4',kid:1,dino:1}},
   {n:NAAM.sam,t:`<b>Het slachtoffer.</b><br>${NAAM.sam} lag op het laatste vakje dat overbleef.`,bg:'#f6bf98',look:{skin:'#f4cdb0',hair:'#7a4526',st:'bob',krul:1,shirt:'#d9a321',glasses:'round',mont:'#8a5a2b'},v:1}],
  woorden:[
   {k:"naast",t:"direct boven, onder, links of rechts en in dezelfde ruimte",v:[[0, 1, 0], [1, 2, 1], [0, 1, 0]]},

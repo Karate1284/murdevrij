@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Murdevrij: puzzel 38</title>
-<meta name="claude:search" content="Familie-Murdoku, puzzel 38: Aftellen in het klein (Tiny house). Een moordmysterie als logische puzzel op een plattegrond van 5 bij 5. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
+<title>Murdevrij: puzzel 35</title>
+<meta name="claude:search" content="Familie-Murdoku, puzzel 35: Aftellen in het klein (Tiny house). Een moordmysterie als logische puzzel op een plattegrond van 5 bij 5. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
 <link rel="stylesheet" href="lettertypen.css">
 <style>
 /* ===== Murdevrij huisstijl (zie STIJL.md) ===== */
@@ -154,7 +154,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 /* ===================== NAMEN =====================
    Spelling van alle namen staat alleen hier. Pas je een naam aan, dan verandert
    hij overal: polaroids, aanwijzingen, plattegrond en uitslag. */
-const NAAM={karen:"Karen",sam:"Sam",ting:"Ting Ting",judith:"Judith",rintje:"Rintje"};
+const NAAM={karen:"Karen",janpeter:"Jan Peter",ting:"Ting Ting",judith:"Judith",rintje:"Rintje"};
 
 /* ===================== ZAAKGEGEVENS =====================
    Alleen dit blok verschilt per zaak. Rijen en kolommen tellen vanaf 0.
@@ -171,7 +171,7 @@ const ZAAK={
  deuren:[[1,1,'E'],[1,1,'S'],[2,1,'E'],[2,2,'S'],[4,1,'E']],
  mensen:[
   {n:NAAM.karen,t:`${NAAM.karen} was <b>op dezelfde diagonaal als ${NAAM.ting}.</b> ${NAAM.karen} was <b>precies 3 rijen onder ${NAAM.judith}.</b>`,bg:'#efe08a',look:{skin:'#f3cbaa',hair:'#c9a76b',st:'bob',shirt:'#2f8f8a'}},
-  {n:NAAM.sam,t:`${NAAM.sam} was <b>precies 2 rijen onder de vrouw met het lange zwarte haar.</b>`,bg:'#f6bf98',look:{skin:'#f4cdb0',hair:'#7a4526',st:'bob',krul:1,shirt:'#d9a321',glasses:'round',mont:'#8a5a2b'}},
+  {n:NAAM.janpeter,kort:"JP",t:`${NAAM.janpeter} was <b>precies 2 rijen onder de vrouw met het lange zwarte haar.</b>`,bg:'#cfc8bb',look:{}},
   {n:NAAM.ting,t:`${NAAM.ting} was <b>op dezelfde diagonaal als ${NAAM.judith}.</b>`,bg:'#b49ad6',look:{skin:'#efcfae',hair:'#2a1d1a',st:'long',shirt:'#e8e1f2'}},
   {n:NAAM.judith,t:`${NAAM.judith} was <b>precies 3 kolommen links van de man met het bruine jasje.</b>`,bg:'#dd8a6f',look:{skin:'#f3c7a8',hair:'#a8432c',st:'bob',shirt:'#7a2f45',ring:'dot'}},
   {n:NAAM.rintje,t:`<b>Het slachtoffer.</b><br>${NAAM.rintje} lag op het laatste vakje dat overbleef.`,bg:'#f2c4cc',look:{skin:'#f4cfb0',hair:'#e8bf5c',st:'quiff',shirt:'#8b5a3c',wide:1},v:1}],

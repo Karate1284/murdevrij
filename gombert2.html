@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Murdevrij: puzzel 16</title>
-<meta name="claude:search" content="Familie-Murdoku, puzzel 16: De pizza-avond aan de Gombertstraat in Zwolle. Een moordmysterie als logische puzzel op een plattegrond van 6 bij 6. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
+<title>Murdevrij: puzzel 15</title>
+<meta name="claude:search" content="Familie-Murdoku, puzzel 15: De pizza-avond aan de Gombertstraat in Zwolle. Een moordmysterie als logische puzzel op een plattegrond van 6 bij 6. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
 <link rel="stylesheet" href="lettertypen.css">
 <style>
 /* ===== Murdevrij huisstijl (zie STIJL.md) ===== */
@@ -154,7 +154,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 /* ===================== NAMEN =====================
    Spelling van alle namen staat alleen hier. Pas je een naam aan, dan verandert
    hij overal: polaroids, aanwijzingen, plattegrond en uitslag. */
-const NAAM={lennart:'Lennard',kelly:'Kelly',marijn:'Marijn',rintje:'Rintje',peter:'Peter',patty:'Patty'};
+const NAAM={lennart:'Lennard',kelly:'Kelly',marijn:'Marijn',rintje:'Rintje',janpeter:"Jan Peter",patty:'Patty'};
 
 /* ===================== ZAAKGEGEVENS =====================
    Alleen dit blok verschilt per zaak. Rijen en kolommen tellen vanaf 0.
@@ -174,7 +174,7 @@ const ZAAK={
   {n:NAAM.kelly,t:`${NAAM.kelly} was <b>naast het fietsenrek.</b>`,bg:'#f28f80',look:{skin:'#f4cdb0',hair:'#e3c26b',st:'side',tail:1,shirt:'#f3f0ea',ring:'gold'}},
   {n:NAAM.marijn,t:`${NAAM.marijn} zat <b>op de loungebank.</b>`,bg:'#8fb3d9',look:{skin:'#f4c9a6',hair:'#d9822b',st:'short',shirt:'#3f6fb5'}},
   {n:NAAM.rintje,t:`${NAAM.rintje} was <b>rechts van ${NAAM.marijn}.</b>`,bg:'#f2c4cc',look:{skin:'#f4cfb0',hair:'#e8bf5c',st:'quiff',shirt:'#8b5a3c',wide:1}},
-  {n:NAAM.peter,t:`${NAAM.peter} was <b>in kolom 5.</b>`,bg:'#94a5b2',look:{skin:'#ecc4a2',hair:'#b9b9bd',st:'short',shirt:'#2c3f5f',glasses:'round',older:1}},
+  {n:NAAM.janpeter,kort:"JP",t:`${NAAM.janpeter} was <b>in kolom 5.</b>`,bg:'#cfc8bb',look:{}},
   {n:NAAM.patty,t:`<b>Het slachtoffer.</b><br>${NAAM.patty} lag op het laatste vakje dat overbleef.`,bg:'#c9b8e6',look:{skin:'#f6d3ba',hair:'#efe3b8',st:'short',shirt:'#4d5a78',lip:1,sjaal:1},v:1}],
  woorden:[
   {k:'bij een raam',t:'op een vakje dat aan een raam grenst',v:[[0, 0, 0], [0, 1, 0], [0, 0, 0]]},

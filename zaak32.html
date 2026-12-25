@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Murdevrij: puzzel 46</title>
-<meta name="claude:search" content="Familie-Murdoku, puzzel 46: De lange tafel (Barentszstraat). Een moordmysterie als logische puzzel op een plattegrond van 7 bij 7. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
+<title>Murdevrij: puzzel 42</title>
+<meta name="claude:search" content="Familie-Murdoku, puzzel 42: De lange tafel (Barentszstraat). Een moordmysterie als logische puzzel op een plattegrond van 7 bij 7. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
 <link rel="stylesheet" href="lettertypen.css">
 <style>
 /* ===== Murdevrij huisstijl (zie STIJL.md) ===== */
@@ -154,7 +154,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 /* ===================== NAMEN =====================
    Spelling van alle namen staat alleen hier. Pas je een naam aan, dan verandert
    hij overal: polaroids, aanwijzingen, plattegrond en uitslag. */
-const NAAM={peter:"Peter",niek:"Niek",patty:"Patty",rintje:"Rintje",marijn:"Marijn",rob:"Rob",dionne:"Dionne"};
+const NAAM={janpeter:"Jan Peter",niek:"Niek",patty:"Patty",rintje:"Rintje",marijn:"Marijn",rob:"Rob",dionne:"Dionne"};
 
 /* ===================== ZAAKGEGEVENS =====================
    Alleen dit blok verschilt per zaak. Rijen en kolommen tellen vanaf 0.
@@ -170,10 +170,10 @@ const ZAAK={
  ramen:[[0,0,'W'],[0,3,'N'],[3,0,'W'],[5,0,'W'],[5,6,'E'],[6,3,'S'],[6,6,'S']],
  deuren:[[1,2,'E'],[2,1,'S'],[2,2,'S'],[2,3,'E'],[2,4,'S'],[3,6,'S'],[5,2,'S']],
  mensen:[
-  {n:NAAM.peter,t:`${NAAM.peter} was <b>in dezelfde ruimte als ${NAAM.niek}.</b>`,bg:'#94a5b2',look:{skin:'#ecc4a2',hair:'#b9b9bd',st:'short',shirt:'#2c3f5f',glasses:'round',older:1}},
+  {n:NAAM.janpeter,kort:"JP",t:`${NAAM.janpeter} was <b>in dezelfde ruimte als ${NAAM.niek}.</b>`,bg:'#cfc8bb',look:{}},
   {n:NAAM.niek,t:`${NAAM.niek} was <b>precies 2 rijen onder de man met het bruine jasje.</b>`,bg:'#a34a5c',look:{skin:'#efc6a3',hair:'#5a3b26',st:'quiff',shirt:'#26262b',zon:1}},
   {n:NAAM.patty,t:`${NAAM.patty} was <b>op dezelfde diagonaal als ${NAAM.rob}.</b>`,bg:'#c9b8e6',look:{skin:'#f6d3ba',hair:'#efe3b8',st:'short',shirt:'#4d5a78',lip:1,sjaal:1}},
-  {n:NAAM.rintje,t:`${NAAM.rintje} was <b>op dezelfde diagonaal als ${NAAM.rob}.</b> ${NAAM.rintje} was <b>precies 5 kolommen rechts van de man met de ronde bril.</b>`,bg:'#f2c4cc',look:{skin:'#f4cfb0',hair:'#e8bf5c',st:'quiff',shirt:'#8b5a3c',wide:1}},
+  {n:NAAM.rintje,t:`${NAAM.rintje} was <b>op dezelfde diagonaal als ${NAAM.rob}.</b> ${NAAM.rintje} was <b>precies 5 kolommen rechts van ${NAAM.janpeter}.</b>`,bg:'#f2c4cc',look:{skin:'#f4cfb0',hair:'#e8bf5c',st:'quiff',shirt:'#8b5a3c',wide:1}},
   {n:NAAM.marijn,t:`${NAAM.marijn} was <b>precies 2 kolommen rechts van ${NAAM.niek}.</b>`,bg:'#8fb3d9',look:{skin:'#f4c9a6',hair:'#d9822b',st:'short',shirt:'#3f6fb5'}},
   {n:NAAM.rob,t:`${NAAM.rob} was <b>precies 3 rijen onder de vrouw met de haarband.</b>`,bg:'#9cc79a',look:{skin:'#eec19e',hair:'#7d7a78',st:'side',shirt:'#3c7a4e',older:1}},
   {n:NAAM.dionne,t:`<b>Het slachtoffer.</b><br>${NAAM.dionne} lag op het laatste vakje dat overbleef.`,bg:'#a9dcc3',look:{skin:'#e8b894',hair:'#3f2a20',st:'long',krul:1,shirt:'#f7f7f4',stip:1,band:'#f0c233'},v:1}],
@@ -182,7 +182,7 @@ const ZAAK={
   {k:"precies N kolommen",t:"van kolom 1 naar kolom 3 is precies 2 kolommen. In welke rij dan ook; links of rechts staat erbij",v:[[0, 0, 1], [2, 0, 1], [0, 0, 1]]},
   {k:"precies N rijen",t:"van rij 1 naar rij 3 is precies 2 rijen. In welke kolom dan ook; boven of onder staat erbij",v:[[1, 1, 1], [0, 0, 0], [0, 2, 0]]},
   {k:"in dezelfde ruimte als",t:"ergens in de ruimte waar die persoon ook is"},
-  {k:"kenmerk",t:"iemand wordt omschreven, bijvoorbeeld 'de man met de ronde bril'. Kijk op de foto wie dat is"}],
+  {k:"kenmerk",t:"iemand wordt omschreven, bijvoorbeeld 'de man met het bruine jasje'. Kijk op de foto wie dat is"}],
  regels:"<b>Regels:</b> elke persoon bevond zich in een andere rij en kolom. Je mag op de bank, het bed, de deurmat, het kleed, de stoelen en de tuinstoelen staan, maar niet op het aanrecht, de eettafel, de kapstok, de kledingkast, de plantenbak, de salontafel, de trampoline of de tv. De gearceerde vakjes buiten het huis tellen niet mee. De tuin is ook een ruimte. Wie alleen met het slachtoffer in dezelfde ruimte was, is de moordenaar.",
  sol:'WzUsMCw0LDEsMSwyLDIsNSw2LDMsMyw0LDAsNl0=',dader:'Mw==',
  kamerDader:'de tuin'};

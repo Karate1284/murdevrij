@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Murdevrij: puzzel 26</title>
-<meta name="claude:search" content="Familie-Murdoku, puzzel 26: De logeerpartij (Tiny house). Een moordmysterie als logische puzzel op een plattegrond van 6 bij 6. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
+<title>Murdevrij: puzzel 24</title>
+<meta name="claude:search" content="Familie-Murdoku, puzzel 24: De logeerpartij (Tiny house). Een moordmysterie als logische puzzel op een plattegrond van 6 bij 6. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
 <link rel="stylesheet" href="lettertypen.css">
 <style>
 /* ===== Murdevrij huisstijl (zie STIJL.md) ===== */
@@ -154,7 +154,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 /* ===================== NAMEN =====================
    Spelling van alle namen staat alleen hier. Pas je een naam aan, dan verandert
    hij overal: polaroids, aanwijzingen, plattegrond en uitslag. */
-const NAAM={karen:"Karen",rintje:"Rintje",marijn:"Marijn",dionne:"Dionne",sam:"Sam",judith:"Judith"};
+const NAAM={karen:"Karen",janpeter:"Jan Peter",marijn:"Marijn",dionne:"Dionne",sam:"Sam",judith:"Judith"};
 
 /* ===================== ZAAKGEGEVENS =====================
    Alleen dit blok verschilt per zaak. Rijen en kolommen tellen vanaf 0.
@@ -171,7 +171,7 @@ const ZAAK={
  deuren:[[1,2,'E'],[2,1,'S'],[2,2,'S'],[3,5,'S'],[4,3,'E']],
  mensen:[
   {n:NAAM.karen,t:`${NAAM.karen} was <b>naast de kledingkast.</b>`,bg:'#efe08a',look:{skin:'#f3cbaa',hair:'#c9a76b',st:'bob',shirt:'#2f8f8a'}},
-  {n:NAAM.rintje,t:`${NAAM.rintje} was <b>in dezelfde ruimte als ${NAAM.dionne}.</b>`,bg:'#f2c4cc',look:{skin:'#f4cfb0',hair:'#e8bf5c',st:'quiff',shirt:'#8b5a3c',wide:1}},
+  {n:NAAM.janpeter,kort:"JP",t:`${NAAM.janpeter} was <b>in dezelfde ruimte als ${NAAM.dionne}.</b>`,bg:'#cfc8bb',look:{}},
   {n:NAAM.marijn,t:`${NAAM.marijn} was <b>naast de salontafel.</b>`,bg:'#8fb3d9',look:{skin:'#f4c9a6',hair:'#d9822b',st:'short',shirt:'#3f6fb5'}},
   {n:NAAM.dionne,t:`${NAAM.dionne} was <b>in kolom 2.</b>`,bg:'#a9dcc3',look:{skin:'#e8b894',hair:'#3f2a20',st:'long',krul:1,shirt:'#f7f7f4',stip:1,band:'#f0c233'}},
   {n:NAAM.sam,t:`${NAAM.sam} was <b>links van ${NAAM.dionne}.</b>`,bg:'#f6bf98',look:{skin:'#f4cdb0',hair:'#7a4526',st:'bob',krul:1,shirt:'#d9a321',glasses:'round',mont:'#8a5a2b'}},

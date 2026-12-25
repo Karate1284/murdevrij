@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Murdevrij: kerstpuzzel 12</title>
-<meta name="claude:search" content="Familie-Murdoku, kerstpuzzel 12: Tweede kerstdag (De Oker). Een moordmysterie als logische puzzel op een plattegrond van 6 bij 6. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
+<title>Murdevrij: kerstpuzzel 11</title>
+<meta name="claude:search" content="Familie-Murdoku, kerstpuzzel 11: Tweede kerstdag (De Oker). Een moordmysterie als logische puzzel op een plattegrond van 6 bij 6. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
 <link rel="stylesheet" href="lettertypen.css">
 <style>
 /* ===== Murdevrij huisstijl (zie STIJL.md) ===== */
@@ -159,7 +159,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 /* ===================== NAMEN =====================
    Spelling van alle namen staat alleen hier. Pas je een naam aan, dan verandert
    hij overal: polaroids, aanwijzingen, plattegrond en uitslag. */
-const NAAM={rob:"Rob",judith:"Judith",lennart:"Lennard",theo:"Theo",ting:"Ting Ting",kelly:"Kelly"};
+const NAAM={rob:"Rob",judith:"Judith",janpeter:"Jan Peter",theo:"Theo",ting:"Ting Ting",kelly:"Kelly"};
 
 /* ===================== ZAAKGEGEVENS =====================
    Alleen dit blok verschilt per zaak. Rijen en kolommen tellen vanaf 0.
@@ -177,7 +177,7 @@ const ZAAK={
  mensen:[
   {n:NAAM.rob,t:`${NAAM.rob} was <b>precies 4 kolommen rechts van de vrouw met het roodbruine haar.</b>`,bg:'#9cc79a',look:{skin:'#eec19e',hair:'#7d7a78',st:'side',shirt:'#3c7a4e',older:1}},
   {n:NAAM.judith,t:`${NAAM.judith} was <b>op dezelfde diagonaal als ${NAAM.rob}.</b>`,bg:'#dd8a6f',look:{skin:'#f3c7a8',hair:'#a8432c',st:'bob',shirt:'#7a2f45',ring:'dot'}},
-  {n:NAAM.lennart,t:`${NAAM.lennart} was <b>op dezelfde diagonaal als de man met het grijze haar.</b>`,bg:'#7fb3b3',look:{skin:'#f3c09a',hair:'#2c2b2e',st:'short',shirt:'#437b80'}},
+  {n:NAAM.janpeter,kort:"JP",t:`${NAAM.janpeter} was <b>op dezelfde diagonaal als de man met het grijze haar.</b>`,bg:'#cfc8bb',look:{}},
   {n:NAAM.theo,t:`${NAAM.theo} was <b>in dezelfde ruimte als ${NAAM.judith}.</b>`,bg:'#f2a063',look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#f3efe4',kid:1,dino:1}},
   {n:NAAM.ting,t:`${NAAM.ting} was <b>precies 3 rijen boven ${NAAM.judith}.</b>`,bg:'#b49ad6',look:{skin:'#efcfae',hair:'#2a1d1a',st:'long',shirt:'#e8e1f2'}},
   {n:NAAM.kelly,t:`<b>Het slachtoffer.</b><br>${NAAM.kelly} lag op het laatste vakje dat overbleef.`,bg:'#f28f80',look:{skin:'#f4cdb0',hair:'#e3c26b',st:'side',tail:1,shirt:'#f3f0ea',ring:'gold'},v:1}],

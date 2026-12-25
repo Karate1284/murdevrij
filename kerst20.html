@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Murdevrij: kerstpuzzel 20</title>
-<meta name="claude:search" content="Familie-Murdoku, kerstpuzzel 20: Het laatste kerstkransje (De Troffel). Een moordmysterie als logische puzzel op een plattegrond van 7 bij 7. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
+<title>Murdevrij: kerstpuzzel 18</title>
+<meta name="claude:search" content="Familie-Murdoku, kerstpuzzel 18: Het laatste kerstkransje (De Troffel). Een moordmysterie als logische puzzel op een plattegrond van 7 bij 7. Lees de aanwijzingen, zet iedereen op de plattegrond, één per rij en kolom, en ontmasker de moordenaar.">
 <link rel="stylesheet" href="lettertypen.css">
 <style>
 /* ===== Murdevrij huisstijl (zie STIJL.md) ===== */
@@ -159,7 +159,7 @@ h1{font:900 clamp(30px,4.2vw,46px)/1.08 var(--sans);color:var(--wine);margin:0;l
 /* ===================== NAMEN =====================
    Spelling van alle namen staat alleen hier. Pas je een naam aan, dan verandert
    hij overal: polaroids, aanwijzingen, plattegrond en uitslag. */
-const NAAM={peter:"Peter",thomas:"Thomas",ting:"Ting Ting",tymen:"Tymen",theo:"Theo",rintje:"Rintje",marijn:"Marijn"};
+const NAAM={janpeter:"Jan Peter",thomas:"Thomas",ting:"Ting Ting",tymen:"Tymen",theo:"Theo",rintje:"Rintje",marijn:"Marijn"};
 
 /* ===================== ZAAKGEGEVENS =====================
    Alleen dit blok verschilt per zaak. Rijen en kolommen tellen vanaf 0.
@@ -175,12 +175,12 @@ const ZAAK={
  ramen:[[0,0,'W'],[0,3,'N'],[0,6,'N'],[1,6,'E'],[3,0,'W'],[4,6,'E'],[5,6,'E']],
  deuren:[[1,1,'S'],[1,2,'E'],[1,3,'E'],[1,6,'S'],[2,2,'E'],[2,4,'S'],[3,3,'E'],[4,2,'S']],
  mensen:[
-  {n:NAAM.peter,t:`${NAAM.peter} was <b>op dezelfde diagonaal als ${NAAM.tymen}.</b>`,bg:'#94a5b2',look:{skin:'#ecc4a2',hair:'#b9b9bd',st:'short',shirt:'#2c3f5f',glasses:'round',older:1}},
-  {n:NAAM.thomas,t:`${NAAM.thomas} was <b>precies 3 kolommen rechts van ${NAAM.peter}.</b>`,bg:'#e6bf55',look:{skin:'#e7b48e',hair:'#2f2320',st:'short',shirt:'#c98a1c'}},
-  {n:NAAM.ting,t:`${NAAM.ting} was <b>precies 2 rijen boven ${NAAM.peter}.</b>`,bg:'#b49ad6',look:{skin:'#efcfae',hair:'#2a1d1a',st:'long',shirt:'#e8e1f2'}},
+  {n:NAAM.janpeter,kort:"JP",t:`${NAAM.janpeter} was <b>op dezelfde diagonaal als ${NAAM.tymen}.</b>`,bg:'#cfc8bb',look:{}},
+  {n:NAAM.thomas,t:`${NAAM.thomas} was <b>precies 3 kolommen rechts van ${NAAM.janpeter}.</b>`,bg:'#e6bf55',look:{skin:'#e7b48e',hair:'#2f2320',st:'short',shirt:'#c98a1c'}},
+  {n:NAAM.ting,t:`${NAAM.ting} was <b>precies 2 rijen boven ${NAAM.janpeter}.</b>`,bg:'#b49ad6',look:{skin:'#efcfae',hair:'#2a1d1a',st:'long',shirt:'#e8e1f2'}},
   {n:NAAM.tymen,t:`${NAAM.tymen} was <b>op dezelfde diagonaal als de man met het rode haar.</b> ${NAAM.tymen} was <b>niet in dezelfde ruimte als de man met het bruine jasje.</b>`,bg:'#6fcfcb',look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#3f9a5a',kid:1,cap:'#c8453e'}},
   {n:NAAM.theo,t:`${NAAM.theo} was <b>precies 4 kolommen links van ${NAAM.tymen}.</b>`,bg:'#f2a063',look:{skin:'#efcfae',hair:'#241815',st:'short',shirt:'#f3efe4',kid:1,dino:1}},
-  {n:NAAM.rintje,t:`${NAAM.rintje} was <b>op dezelfde diagonaal als het jongetje met het dinoshirt.</b> ${NAAM.rintje} was <b>precies 2 kolommen rechts van ${NAAM.peter}.</b>`,bg:'#f2c4cc',look:{skin:'#f4cfb0',hair:'#e8bf5c',st:'quiff',shirt:'#8b5a3c',wide:1}},
+  {n:NAAM.rintje,t:`${NAAM.rintje} was <b>op dezelfde diagonaal als het jongetje met het dinoshirt.</b> ${NAAM.rintje} was <b>precies 2 kolommen rechts van ${NAAM.janpeter}.</b>`,bg:'#f2c4cc',look:{skin:'#f4cfb0',hair:'#e8bf5c',st:'quiff',shirt:'#8b5a3c',wide:1}},
   {n:NAAM.marijn,t:`<b>Het slachtoffer.</b><br>${NAAM.marijn} lag op het laatste vakje dat overbleef.`,bg:'#8fb3d9',look:{skin:'#f4c9a6',hair:'#d9822b',st:'short',shirt:'#3f6fb5'},v:1}],
  woorden:[
   {k:"op dezelfde diagonaal",t:"schuin vanaf die persoon, hoe ver ook, in welke ruimte dan ook",v:[[1, 0, 1], [0, 2, 0], [1, 0, 1]]},
