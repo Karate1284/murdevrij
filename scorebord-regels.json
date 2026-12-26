@@ -1,0 +1,17 @@
+{
+  "rules": {
+    "scores": {
+      ".read": true,
+      "$speler": {
+        ".validate": "$speler.length <= 20",
+        "$puzzel": {
+          ".write": "!data.exists() && newData.exists()",
+          ".validate": "$puzzel.matches(/^(md|gb|ks|murdle)[0-9]{1,3}$/) && newData.hasChildren(['n', 't'])",
+          "n": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20" },
+          "t": { ".validate": "newData.isNumber() && newData.val() <= now + 300000" },
+          "$anders": { ".validate": false }
+        }
+      }
+    }
+  }
+}

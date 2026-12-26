@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scorebord van Murdevrij</title>
+<link rel="stylesheet" href="lettertypen.css">
+<style>
+:root{--desk:#e9dfcf;--paper:#fbf6ec;--ink:#2b2023;--mute:#6f6168;--wine:#5e1630;--gold:#e0a526;--groen:#2d7a3e;
+ --hand:'Patrick Hand','Comic Sans MS',cursive;--sans:Nunito,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.45 var(--sans)}
+header{background:var(--wine);color:#f6e7c8;padding:36px 20px 30px;text-align:center}
+h1{font:900 clamp(44px,11vw,72px)/1 var(--sans);margin:0 0 10px;letter-spacing:-1px}
+header p{margin:0 auto;max-width:460px}
+.knoppen{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 0}
+.knop{font:800 17px/1.2 var(--sans);min-height:50px;display:inline-flex;align-items:center;padding:0 22px;border-radius:10px;text-decoration:none;background:var(--gold);color:#3b2300}
+.knop.zacht{background:transparent;color:#f6e7c8;box-shadow:inset 0 0 0 2px #f6e7c8}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.balk{max-width:320px;height:10px;border-radius:5px;background:rgba(246,231,200,.25);margin:24px auto 8px;overflow:hidden}
+.balk i{display:block;height:100%;background:var(--gold)}
+header small{font-size:15px}
+main{max-width:720px;margin:0 auto;padding:8px 14px 48px}
+h2{font:900 26px/1.1 var(--sans);color:var(--wine);margin:30px 4px 12px}
+h2 span{font:500 16px var(--sans);color:var(--mute);margin-left:6px}
+.k{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--paper);color:inherit;text-decoration:none;
+ border-radius:12px;padding:14px;margin:0 0 12px;box-shadow:0 2px 6px rgba(60,40,20,.16);scroll-margin-top:12px}
+.k:hover{box-shadow:0 5px 14px rgba(60,40,20,.26)}
+.nr{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:900 26px/1 var(--sans);background:var(--wine);color:#f6e7c8}
+.k.op .nr{background:var(--groen);color:#fff}
+.k.nu{box-shadow:0 0 0 3px var(--gold),0 5px 14px rgba(60,40,20,.2)}
+h3{font:800 20px/1.2 var(--sans);margin:0}
+.k p{margin:3px 0 0;font-size:15px;color:var(--mute)}
+.k .huis{font:17px/1.2 var(--hand);color:var(--ink)}
+.go{font:800 15px var(--sans);color:var(--wine);white-space:nowrap}
+.k.op .go{color:var(--groen)}
+@media(max-width:440px){.k{grid-template-columns:50px minmax(0,1fr);gap:12px}.nr{width:50px;height:50px;font-size:22px}.go{grid-column:2}}
+.speler{margin:14px auto 0;font-size:16px}.speler button{font:800 16px var(--sans);min-height:44px;padding:0 6px;border:0;background:none;color:#f6e7c8;text-decoration:underline;cursor:pointer}
+
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 0}
+.tab{font:800 17px/1.2 var(--sans);min-height:54px;padding:8px 6px;border-radius:12px;border:2px solid var(--wine);background:var(--paper);color:var(--wine);cursor:pointer}
+.tab[aria-selected=true]{background:var(--wine);color:#f6e7c8}
+.tab:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.periode{margin:18px 4px 10px;color:var(--mute)}
+ol{list-style:none;margin:0;padding:0}
+.s{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--paper);border-radius:12px;padding:12px 16px 12px 12px;margin:0 0 10px;box-shadow:0 2px 6px rgba(60,40,20,.16)}
+.s .nr{width:50px;height:50px;font-size:22px}
+.s.een .nr{background:var(--gold);color:#3b2300}
+.s.ik{box-shadow:0 0 0 3px var(--gold)}
+.s h3{overflow-wrap:anywhere}.s p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+.s b{font:900 28px/1 var(--sans);color:var(--wine);text-align:right}.s b small{display:block;font:700 14px/1.2 var(--sans);color:var(--mute)}
+.leeg,.let{background:var(--paper);border-radius:12px;padding:18px}
+.let{margin:16px 0 0;font-size:16px}
+.uitleg{margin:24px 4px 0;font-size:16px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+ <h1>Scorebord</h1>
+ <p>Los puzzels op en verdien punten. Hoe moeilijker, hoe meer.</p>
+ <div class="knoppen"><a class="knop zacht" href="index.html">← Terug naar Murdevrij</a></div>
+ <p class="speler" id="speler"></p>
+</header>
+<main>
+ <div class="tabs" role="tablist" aria-label="Periode">
+  <button class="tab" role="tab" data-p="week" aria-controls="bord">Deze week</button>
+  <button class="tab" role="tab" data-p="maand" aria-controls="bord">Deze maand</button>
+  <button class="tab" role="tab" data-p="altijd" aria-controls="bord">Altijd</button>
+ </div>
+ <div id="bord" role="tabpanel"></div>
+ <p class="let" id="let" hidden></p>
+ <p class="uitleg">Makkelijk is 1 punt, gemiddeld 2, moeilijk 3 en expert 4. Bij de Murdles zijn 1 t/m 3 goed voor 1 punt, 4 t/m 6 voor 2, 7 t/m 9 voor 3 en nummer 10 voor 4. Elke puzzel telt één keer per naam. De week begint op maandag.</p>
+</main>
+<script src="zaken.js"></script>
+<script src="kerst.js"></script>
+<script src="murdle.js"></script>
+<script src="scorebord.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),esc=SCORE.esc;let scores=SCORE.scores,p='week';
+const dag=d=>d.toLocaleDateString('nl-NL',{day:'numeric',month:'long'});
+// begin van de periode en hoe die heet
+function periode(){
+ const n=new Date(),b=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+ if(p=='altijd')return[0,'Alle punten vanaf het begin'];
+ if(p=='maand'){b.setDate(1);return[+b,b.toLocaleDateString('nl-NL',{month:'long',year:'numeric'})]}
+ b.setDate(b.getDate()-(b.getDay()+6)%7);const e=new Date(b);e.setDate(e.getDate()+6);return[+b,`${dag(b)} t/m ${dag(e)}`]}
+function toon(){
+ const [van,label]=periode(),ik=SCORE.sleutel(SCORE.naam);
+ for(const t of document.querySelectorAll('.tab')){const a=t.dataset.p==p;t.setAttribute('aria-selected',a);t.tabIndex=a?0:-1}
+ const L=Object.entries(scores).map(([k,x])=>{const w=Object.entries(x).filter(([id,s])=>s.t>=van&&SCORE.punten(id));
+  return{k,n:String(Object.values(x)[0]?.n),a:w.length,s:w.reduce((q,[id])=>q+SCORE.punten(id),0)}}).filter(x=>x.s).sort((a,b)=>b.s-a.s||a.n.localeCompare(b.n,'nl'));
+ L.forEach((x,i)=>x.r=i&&x.s==L[i-1].s?L[i-1].r:i+1);
+ $('bord').innerHTML=`<p class="periode">${label[0].toUpperCase()+label.slice(1)}</p>`+(L.length?'<ol>'+L.map(x=>`<li class="s${x.r==1?' een':''}${x.k==ik?' ik':''}"><span class="nr">${x.r}</span><div><h3>${esc(x.n)}</h3><p>${x.a} ${x.a==1?'puzzel':'puzzels'} opgelost</p></div><b>${x.s}<small>${x.s==1?'punt':'punten'}</small></b></li>`).join('')+'</ol>':'<p class="leeg">Nog geen punten in deze periode. Wie wordt de eerste?</p>');
+ const l=!SCORE.GEDEELD?'Je ziet nu alleen de scores van dit apparaat.':SCORE.fout?'De gedeelde scores zijn even niet bereikbaar. Je punten zijn bewaard en worden later verstuurd.':'';
+ $('let').hidden=!l;$('let').textContent=l}
+document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){p=t.dataset.p;toon()}});
+document.querySelector('.tabs').addEventListener('keydown',e=>{const T=[...document.querySelectorAll('.tab')],i=T.indexOf(e.target),d={ArrowLeft:-1,ArrowRight:1}[e.key];if(i<0||!d)return;const t=T[(i+d+3)%3];p=t.dataset.p;toon();t.focus()});
+document.addEventListener('speler',toon);
+toon();SCORE.sync().then(s=>{scores=s;toon()});
+}
+</script>
+</body>
+</html>

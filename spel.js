@@ -12,6 +12,7 @@ window.SPEL={
   return''},
  // juichend publiek met applaus en een vrolijk deuntje, zonder geluidsbestand
  juich(ctx){
+  if(!ctx)window.SCORE?.gewonnen();
   try{
    ctx=ctx||(this.ctx??=new (window.AudioContext||window.webkitAudioContext)());ctx.resume?.();
    const t0=ctx.currentTime+.03,uit=ctx.createGain(),lim=ctx.createDynamicsCompressor();uit.gain.value=.55;uit.connect(lim);lim.connect(ctx.destination);
@@ -28,3 +29,5 @@ window.SPEL={
     g.gain.setValueAtTime(.0001,t0+w);g.gain.linearRampToValueAtTime(.35,t0+w+.015);g.gain.exponentialRampToValueAtTime(.001,t0+w+l);s.connect(g).connect(uit);s.start(t0+w);s.stop(t0+w+l)});
   }catch(e){}}
 };
+// naam en punten voor het scorebord, op elke pagina die spel.js laadt
+document.head.append(Object.assign(document.createElement('script'),{src:'scorebord.js'}));

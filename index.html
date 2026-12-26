@@ -47,6 +47,7 @@ h3{font:800 20px/1.2 var(--sans);margin:0}
 .kerst h2{color:#1f6b3a}.kerst .nr{background:#b3282d;color:#fff}.kerst .k.op .nr{background:var(--groen)}
 .kerst .intro{margin:22px 4px 0}
 .slinger svg{display:block;width:100%;height:44px;margin-top:14px}
+.speler{margin:14px auto 0;font-size:16px}.speler button{font:800 16px var(--sans);min-height:44px;padding:0 6px;border:0;background:none;color:#f6e7c8;text-decoration:underline;cursor:pointer}
 footer{text-align:center;color:var(--mute);font-size:15px;padding:0 20px 36px}
 </style>
 </head>
@@ -54,9 +55,10 @@ footer{text-align:center;color:var(--mute);font-size:15px;padding:0 20px 36px}
 <header>
  <h1>Murdevrij</h1>
  <p>Moordpuzzels in de huizen van de familie. Begin bij puzzel 1 en scrol naar beneden. Ze worden steeds moeilijker.</p>
- <div class="knoppen"><a class="knop" id="start" href="zaak1.html">Begin met puzzel 1</a><a class="knop zacht" href="oefenpuzzel.html">Oefenpuzzel met uitleg</a><a class="knop zacht" href="uitleg.html">Spelregels</a><a class="knop zacht" href="murdle.html">Murdle</a></div>
+ <div class="knoppen"><a class="knop" id="start" href="zaak1.html">Begin met puzzel 1</a><a class="knop zacht" href="oefenpuzzel.html">Oefenpuzzel met uitleg</a><a class="knop zacht" href="uitleg.html">Spelregels</a><a class="knop zacht" href="murdle.html">Murdle</a><a class="knop zacht" href="scorebord.html">Scorebord</a></div>
  <div class="balk"><i id="balk" style="width:0"></i></div>
  <small id="stand"></small>
+ <p class="speler" id="speler"></p>
 </header>
 <div class="tabs" role="tablist" aria-label="Soort puzzels">
  <button class="tab" role="tab" id="tab-alle" aria-controls="lijst" aria-selected="true">Alle puzzels</button>

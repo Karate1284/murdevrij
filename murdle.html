@@ -36,18 +36,21 @@ h3{font:800 20px/1.2 var(--sans);margin:0}
 .go{font:800 15px var(--sans);color:var(--wine);white-space:nowrap}
 .k.op .go{color:var(--groen)}
 @media(max-width:440px){.k{grid-template-columns:50px minmax(0,1fr);gap:12px}.nr{width:50px;height:50px;font-size:22px}.go{grid-column:2}}
+.speler{margin:14px auto 0;font-size:16px}.speler button{font:800 16px var(--sans);min-height:44px;padding:0 6px;border:0;background:none;color:#f6e7c8;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
 <header>
  <h1>Murdle</h1>
  <p>Wie deed het, waarmee en waar? Streep in het raster weg wat niet kan. Ze worden steeds moeilijker.</p>
- <div class="knoppen"><a class="knop" id="start" href="murdle-puzzel.html?nr=1">Begin met Murdle 1</a><a class="knop zacht" href="index.html">← Terug naar Murdevrij</a></div>
+ <div class="knoppen"><a class="knop" id="start" href="murdle-puzzel.html?nr=1">Begin met Murdle 1</a><a class="knop zacht" href="scorebord.html">Scorebord</a><a class="knop zacht" href="index.html">← Terug naar Murdevrij</a></div>
  <div class="balk"><i id="balk" style="width:0"></i></div>
  <small id="stand"></small>
+ <p class="speler" id="speler"></p>
 </header>
 <main id="lijst"></main>
 <script src="murdle.js"></script>
+<script src="scorebord.js"></script>
 <script>
 {
 const L=window.MURDLES,$=id=>document.getElementById(id);
