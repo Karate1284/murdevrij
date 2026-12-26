@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murdle</title>
+<link rel="stylesheet" href="lettertypen.css">
+<style>
+:root{--desk:#e9dfcf;--paper:#fbf6ec;--ink:#2b2023;--mute:#6f6168;--wine:#5e1630;--gold:#e0a526;--groen:#2d7a3e;--lijn:#b9aea2;
+ --hand:'Patrick Hand','Comic Sans MS',cursive;--sans:Nunito,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.45 var(--sans)}
+nav{max-width:1240px;margin:14px auto 0;padding:0 12px;display:flex;flex-wrap:wrap;gap:8px}
+nav a.verder{margin-left:auto}
+[hidden]{display:none!important}
+nav a{font:800 15px/1 var(--sans);min-height:44px;padding:0 16px;display:inline-flex;align-items:center;border-radius:10px;background:var(--wine);color:#fff;text-decoration:none}
+main.vier{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+main{max-width:1240px;margin:12px auto 32px;background:var(--paper);border-radius:8px;padding:28px;box-shadow:0 18px 40px rgba(60,40,20,.25);
+ display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 40px;align-items:start}
+.kop{grid-column:1/-1}
+h1{font:900 clamp(28px,5vw,40px)/1.1 var(--sans);color:var(--wine);margin:0 0 8px}
+.kop p{margin:0 0 6px;max-width:75ch}
+h2{font:900 20px/1.2 var(--sans);color:var(--wine);margin:22px 0 10px}
+.kaart{border:2px solid var(--lijn);border-radius:12px;background:#fff;padding:12px;margin:0 0 10px}
+.kaart h3{font:800 18px/1.2 var(--sans);margin:0}
+.kaart p{margin:4px 0 0;font-size:16px;line-height:1.35}
+.kaart .ken{font-size:14px;font-weight:700;color:var(--mute)}
+.v{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center}
+.v img{width:84px;height:84px;border-radius:8px;display:block}
+.paar{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.paar .kaart{margin:0}
+.paar .top{display:flex;gap:12px;align-items:center}
+svg.i{width:40px;height:40px;flex:none;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;display:block}
+svg.i .f{fill:var(--ink)}
+svg.i.m{fill:var(--ink);stroke:none}
+.aanw{margin:0;padding-left:22px}
+.aanw li{margin:0 0 8px}
+.uitleg{font-size:15px;color:var(--mute);margin:0 0 10px}
+.schuif{overflow-x:auto;max-width:500px}
+.vier .schuif{max-width:680px}
+table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%}
+.vier table{min-width:512px}
+tr>:first-child{position:sticky;left:0;background:var(--paper);z-index:2}
+.groep{font:800 12px/1.6 var(--sans);color:var(--mute);text-align:center}
+td,th{padding:0;border:0 solid var(--lijn);border-width:0 1px 1px 0;font-weight:400}
+th,td.leeg{border:0}
+th img,th svg.i{width:78%;height:auto;aspect-ratio:1;margin:3px auto;display:block;border-radius:5px}
+th svg.i{stroke-width:2.8}
+.dl{border-left:3px solid var(--ink)}.dr{border-right:3px solid var(--ink)}.db{border-top:3px solid var(--ink)}.do{border-bottom:3px solid var(--ink)}
+td button{display:block;width:100%;aspect-ratio:1;border:0;padding:0;background:#fff;font:900 clamp(17px,4.5vw,22px)/1 var(--sans);color:#8a7d83;cursor:pointer;touch-action:manipulation}
+td button:hover{background:#f6ecd6}
+td button[data-s="2"]{background:#dfe8cf;color:var(--groen)}
+.knoppen{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}
+.knop{font:800 16px/1.2 var(--sans);min-height:46px;padding:0 18px;border-radius:10px;border:0;background:var(--gold);color:#3b2300;cursor:pointer}
+.knop.zacht{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--lijn)}
+.gok{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;max-width:500px}
+.gok label{font:800 15px var(--sans)}
+.gok select{display:block;width:100%;min-height:46px;margin-top:4px;padding:0 6px;font:16px var(--sans);border:2px solid var(--lijn);border-radius:10px;background:#fff;color:var(--ink)}
+:is(a,button,select,summary):focus-visible{outline:3px solid var(--gold);outline-offset:2px;position:relative;z-index:1}
+.vier .gok{grid-template-columns:repeat(2,minmax(0,1fr))}
+.uitslag{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#fff;border:2px solid var(--gold);max-width:500px}
+.uitslag:empty{display:none}
+.uitslag.win{border-color:var(--groen)}
+.uitslag b.groot{display:block;font:32px/1.1 var(--hand);color:var(--wine)}
+details{margin:16px 0 0;max-width:500px}summary{cursor:pointer;font-weight:800;min-height:32px}
+@media(max-width:900px){main,main.vier{grid-template-columns:minmax(0,1fr);margin:10px 8px 24px;padding:20px 14px}}
+@media(max-width:480px){.gok,.vier .gok{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><a href="murdle.html">← Alle Murdles</a><a class="verder" id="verder" hidden>Volgende Murdle →</a></nav>
+<main id="main">
+ <div class="kop"><h1 id="titel"></h1><p id="intro"></p><p><b id="vraag"></b></p></div>
+ <div>
+  <h2>Verdachten</h2><div id="wie"></div>
+  <h2>Locaties</h2><div class="paar" id="waar"></div>
+  <h2>Wapens</h2><div class="paar" id="wat"></div>
+  <div id="hoeblok"><h2>Bezigheden</h2><div class="paar" id="hoe"></div></div>
+ </div>
+ <div class="rechts">
+  <h2>Aanwijzingen en bewijsmateriaal</h2>
+  <ul class="aanw" id="aanw"></ul>
+  <h2>Raster</h2>
+  <p class="uitleg">Tik één keer voor een kruisje, twee keer voor een vinkje en drie keer om het vakje leeg te maken.<span id="schuiftip" hidden> Schuif het raster opzij voor de locaties.</span></p>
+  <div class="schuif"><table id="raster"></table></div>
+  <div class="knoppen"><button class="knop zacht" id="wis" type="button">Wis alles</button></div>
+  <h2>Jouw beschuldiging</h2>
+  <div class="gok" id="gok"></div>
+  <div class="knoppen"><button class="knop" id="check" type="button">Controleer</button></div>
+  <div class="uitslag" id="uit" role="status"></div>
+  <details><summary>Oplossing bekijken</summary><div id="opl"></div></details>
+ </div>
+</main>
+<script src="spel.js"></script>
+<script src="stem.js"></script>
+<script src="murdle.js"></script>
+<script src="murdle-iconen.js"></script>
+<script>
+{
+const L=window.MURDLES,nr=Math.min(L.length,Math.max(1,parseInt(new URLSearchParams(location.search).get('nr'))||1));
+const Z=L[nr-1],$=id=>document.getElementById(id),S='murdevrij-'+Z.id,vier=!!Z.hoe;
+// de soorten in de volgorde van het raster
+const KOP={wie:'Verdachten',hoe:'Bezigheden',waar:'Locaties',wat:'Wapens'},VRAAG={wie:'Wie?',wat:'Wat?',waar:'Waar?',hoe:'Bezig met?'};
+const kol=vier?['wie','hoe','waar']:['wie','waar'],rijen=vier?['wat','waar','hoe']:['wat','waar'],soorten=vier?['wie','wat','waar','hoe']:['wie','wat','waar'];
+const ic=o=>o.img?`<img src="${o.img}" alt="">`:MURDLE_MDI[o.i]?`<svg class="i m" viewBox="0 0 24 24" aria-hidden="true">${MURDLE_MDI[o.i]}</svg>`:`<svg class="i" viewBox="0 0 40 40" aria-hidden="true">${MURDLE_ICOON[o.i]}</svg>`;
+document.title=`Murdle ${nr}: ${Z.titel}`;
+$('titel').textContent=`Murdle ${nr}: ${Z.titel}`;$('intro').textContent=Z.intro;
+$('vraag').textContent=vier?'Zoek uit wie het deed, waarmee, waar, en waar de dader mee bezig was.':'Zoek uit wie het deed, waarmee en waar.';
+$('main').classList.toggle('vier',vier);$('hoeblok').hidden=!vier;
+if(L[nr]){$('verder').href='murdle-puzzel.html?nr='+(nr+1);$('verder').hidden=false}
+$('wie').innerHTML=Z.wie.map(o=>`<div class="kaart v">${ic(o)}<div><h3>${o.n}</h3><p>${o.t}</p><p class="ken">${o.k}</p></div></div>`).join('');
+for(const s of soorten.slice(1))$(s).innerHTML=Z[s].map(o=>`<div class="kaart"><div class="top">${ic(o)}<h3>${o.n}</h3></div>${o.t?`<p>${o.t}</p><p class="ken">${o.k}</p>`:''}</div>`).join('');
+$('aanw').innerHTML=Z.aanwijzingen.map((a,i)=>`<li>${i==Z.aanwijzingen.length-1?`<b>${a}</b>`:a}</li>`).join('');
+$('gok').innerHTML=soorten.map(s=>`<label>${VRAAG[s]}<select id="g-${s}"><option value="">Kies…</option>${Z[s].map((o,i)=>`<option value="${i}">${o.n}</option>`).join('')}</select></label>`).join('');
+
+// het raster: elke soort tegen elke andere, in trapvorm zoals in het boekje
+let st={};try{st=JSON.parse(localStorage.getItem(S))||{}}catch(e){}
+const bewaar=()=>{try{localStorage.setItem(S,JSON.stringify(st))}catch(e){}};
+const TEKEN=['','✕','✓'],WOORD=['leeg','kruisje','vinkje'];
+const kop=(o,s)=>`<th scope="${s}" title="${o.n}">${ic(o)}<span hidden>${o.n}</span></th>`;
+const vak=(rs,r,ks,k)=>{const c=[ks==kol[0]&&k==0?'dl':'',k==4?'dr':'',rs==rijen[0]&&r==0?'db':'',r==4?'do':''].join(' ');
+ return`<td class="${c}"><button type="button" data-id="${rs+r+ks+k}" data-l="${Z[rs][r].n}, ${Z[ks][k].n}"></button></td>`};
+$('raster').innerHTML=`<tr><td class="leeg"></td>${kol.map(s=>`<td class="leeg groep" colspan="5">${KOP[s]}</td>`).join('')}</tr><tr><td class="leeg"></td>${kol.map(s=>Z[s].map(o=>kop(o,'col')).join('')).join('')}</tr>`
+ +rijen.map((rs,i)=>{const ks=kol.slice(0,kol.length-i);return Z[rs].map((o,r)=>`<tr>${kop(o,'row')}${ks.map(s=>Z[s].map((_,k)=>vak(rs,r,s,k)).join('')).join('')}${i?`<td class="leeg" colspan="${5*i}"></td>`:''}</tr>`).join('')}).join('');
+const teken=b=>{const s=st[b.dataset.id]||0;b.dataset.s=s;b.textContent=TEKEN[s];b.setAttribute('aria-label',b.dataset.l+': '+WOORD[s])};
+const alle=()=>$('raster').querySelectorAll('button').forEach(teken);
+alle();
+$('raster').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[b.dataset.id]=((st[b.dataset.id]||0)+1)%3;teken(b);bewaar()});
+$('wis').addEventListener('click',()=>{st={};bewaar();alle();for(const s of soorten)$('g-'+s).value='';$('uit').textContent='';$('uit').className='uitslag'});
+
+// past het raster niet in beeld, zeg dan dat je kunt schuiven
+const tip=()=>{const x=document.querySelector('.schuif');$('schuiftip').hidden=x.scrollWidth<=x.clientWidth};tip();addEventListener('resize',tip);
+
+const D=[Z.dader,Z.opl[Z.dader][1],Z.opl[Z.dader][0],Z.opl[Z.dader][2]].slice(0,soorten.length),klein=n=>n[0].toLowerCase()+n.slice(1);
+const uitkomst=`Dader: ${D[0]}. Wapen: ${klein(D[1])}. Locatie: ${D[2]}.`+(vier?` Bezigheid: ${klein(D[3])}.`:'');
+$('check').addEventListener('click',()=>{
+ const g=soorten.map(s=>$('g-'+s).value),u=$('uit');u.className='uitslag';
+ if(g.includes('')){u.textContent='Vul eerst alle vakjes van je beschuldiging in.';return}
+ const n=g.map((v,i)=>Z[soorten[i]][v].n);
+ if(n[0]!=D[0]){u.textContent=`${n[0]} was het niet. Lees de aanwijzingen nog eens.`;STEM.fout(n[0]);return}
+ if(n.some((x,i)=>x!=D[i])){u.textContent=`${D[0]} is de dader, maar de rest klopt nog niet helemaal.`;STEM.stop();return}
+ u.className='uitslag win';u.innerHTML=`<b class="groot">Zaak gesloten!</b>${uitkomst}`;
+ try{const o=new Set(JSON.parse(localStorage.getItem('murdevrij-murdle-opgelost'))||[]);o.add(Z.id);localStorage.setItem('murdevrij-murdle-opgelost',JSON.stringify([...o]))}catch(e){}
+ SPEL.juich();STEM.goed(D[0],3200);
+});
+$('opl').innerHTML=`<p><b>${uitkomst}</b></p><ul>`+Object.entries(Z.opl).map(([n,x])=>`<li>${n}: ${x.map((y,i)=>i?klein(y):y).join(', ')}</li>`).join('')+'</ul>';
+}
+</script>
+</body>
+</html>
