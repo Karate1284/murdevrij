@@ -84,7 +84,7 @@ function toon(kerst){
  $('stand').textContent=`${n} van ${L.length} ${kerst?'kerstpuzzels ':''}opgelost`;$('balk').style.width=100*n/L.length+'%';
  $('start').href=(nu||L[0]).bestand;$('start').textContent=!nu?'Alles opgelost! Nog eens?':(n?'Verder met ':'Begin met ')+w+' '+nu.puzzel;
  $('lijst').className=kerst?'kerst':'';$('lijst').setAttribute('aria-labelledby',kerst?'tab-kerst':'tab-alle');
- $('lijst').innerHTML=(kerst?`<div class="slinger" aria-hidden="true">${KERST.slinger()}</div><p class="intro">Achttien moorden rond de kerstboom. De tafels zijn gedekt, de kaarsen branden, en er is altijd één gast te weinig.</p>`:'')+[1,2,3,4].map(v=>{const zs=L.filter(z=>z.niveau==v);return zs.length?`<h2>${M.niveaus[v]}<span>${w} ${zs[0].puzzel} t/m ${zs.at(-1).puzzel}</span></h2>`+zs.map(z=>
+ $('lijst').innerHTML=(kerst?`<div class="slinger" aria-hidden="true">${KERST.slinger()}</div><p class="intro">Achtenveertig moorden rond de kerstboom. De tafels zijn gedekt, de kaarsen branden, en er is altijd één gast te weinig.</p>`:'')+[1,2,3,4].map(v=>{const zs=L.filter(z=>z.niveau==v);return zs.length?`<h2>${M.niveaus[v]}<span>${w} ${zs[0].puzzel} t/m ${zs.at(-1).puzzel}</span></h2>`+zs.map(z=>
  `<a class="k${op(z)?' op':''}${z==nu?' nu':''}" id="${esc(z.id)}" href="${esc(z.bestand)}"><span class="nr">${z.puzzel}</span><span><h3>${esc(z.titel)}</h3><p class="huis">${esc(huis(z))}</p><p>${esc(z.sub)}</p></span><span class="go">${op(z)?'✓ Opgelost':'Speel →'}</span></a>`).join(''):''}).join('');
 }
 const kies=kerst=>{toon(kerst);history.replaceState(null,'',kerst?'#kerst':location.pathname)};
